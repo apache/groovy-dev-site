@@ -3,7 +3,7 @@
 <!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
 <!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
 <!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
-    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, spring ai, spring ai agent, agents, ai, llm, dsl, ollama, llmao, a2a, agent2agent, camel, whisky, human in the loop'/><meta name='description' content='Spring AI Agent from Groovy: the Java API as is, a prototype graph DSL, a local Ollama model, human-in-the-loop approval and A2A calls to Apache Camel.'/><title>The Apache Groovy programming language - Blogs - Building AI Agents with Groovy&reg; and Spring AI Agent</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, spring ai, spring ai agent, agents, ai, llm, dsl, ollama, llmao, a2a, agent2agent, camel, whisky, human in the loop, streaming, async, await, virtual threads'/><meta name='description' content='Spring AI Agent from Groovy: the Java API as is, a prototype graph DSL, a local Ollama model, human-in-the-loop approval and A2A calls to Apache Camel.'/><title>The Apache Groovy programming language - Blogs - Building AI Agents with Groovy&reg; and Spring AI Agent</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
 </head><body>
     <div id='fork-me'>
         <a href='https://github.com/apache/groovy'>
@@ -63,7 +63,7 @@
                                     </ul>
                                 </div>
                             </div>
-                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Building AI Agents with Groovy&reg; and Spring AI Agent</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_the_java_api_from_groovy' class='anchor-link'>The Java API from Groovy</a></li><li><a href='#_sketching_a_groovy_dsl' class='anchor-link'>Sketching a Groovy DSL</a></li><li><a href='#_a_real_model_with_tools_and_a_typed_answer' class='anchor-link'>A real model, with tools and a typed answer</a></li><li><a href='#_pausing_for_a_human' class='anchor-link'>Pausing for a human</a></li><li><a href='#_agents_on_different_stacks_with_a2a' class='anchor-link'>Agents on different stacks with A2A</a></li><li><a href='#_things_to_know' class='anchor-link'>Things to know</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-ai'>Exploring AI with Groovy&reg;</a></li><li><a href='./whisky-revisited'>Whisky flavor profiles revisited</a></li><li><a href='./gpars-meets-virtual-threads'>GPars meets Virtual Threads</a></li><li><a href='./groovy-flink'>Whiskey Clustering with Groovy&reg; and Apache Flink&reg;</a></li><li><a href='./groovy-text-similarity'>Groovy&reg; Text Similarity</a></li><li><a href='./embabel-agentic-patterns'>Groovy&reg;, Embabel, and Agentic Design Patterns</a></li><li><a href='./whiskey-clustering-with-groovy-and'>Whiskey Clustering with Groovy&reg; and Apache Ignite</a></li><li><a href='./using-groovy-with-apache-wayang'>Using Groovy&reg; with Apache Wayang and Apache Spark&trade;</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Building AI Agents with Groovy&reg; and Spring AI Agent</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Building AI Agents with Groovy&reg; and Spring AI Agent</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_the_java_api_from_groovy' class='anchor-link'>The Java API from Groovy</a></li><li><a href='#_sketching_a_groovy_dsl' class='anchor-link'>Sketching a Groovy DSL</a></li><li><a href='#_a_real_model_with_tools_and_a_typed_answer' class='anchor-link'>A real model, with tools and a typed answer</a></li><li><a href='#_following_a_run_and_running_several_at_once' class='anchor-link'>Following a run, and running several at once</a></li><li><a href='#_pausing_for_a_human' class='anchor-link'>Pausing for a human</a></li><li><a href='#_agents_on_different_stacks_with_a2a' class='anchor-link'>Agents on different stacks with A2A</a></li><li><a href='#_things_to_know' class='anchor-link'>Things to know</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-mina-sshd'>Fanning out across a Fleet with Apache MINA SSHD and Groovy&reg; 6</a></li><li><a href='./groovy-mina'>Streaming Servers with Apache MINA and Groovy&reg; 6</a></li><li><a href='./groovy-ai'>Exploring AI with Groovy&reg;</a></li><li><a href='./gpars-meets-virtual-threads'>GPars meets Virtual Threads</a></li><li><a href='./whisky-revisited'>Whisky flavor profiles revisited</a></li><li><a href='./fizzbuzz-with-groovy-and-emojis'>FizzBuzz with Groovy and Emojis</a></li><li><a href='./groovy-list-processing-cheat-sheet'>Groovy&reg; List Processing Cheat Sheet</a></li><li><a href='./groovy-flink'>Whiskey Clustering with Groovy&reg; and Apache Flink&reg;</a></li><li><a href='./groovy-text-similarity'>Groovy&reg; Text Similarity</a></li><li><a href='./fruity-eclipse-collections'>Fruity Eclipse Collections</a></li><li><a href='./embabel-agentic-patterns'>Groovy&reg;, Embabel, and Agentic Design Patterns</a></li><li><a href='./whiskey-clustering-with-groovy-and'>Whiskey Clustering with Groovy&reg; and Apache Ignite</a></li><li><a href='./using-groovy-with-apache-wayang'>Using Groovy&reg; with Apache Wayang and Apache Spark&trade;</a></li><li><a href='./groovy-async-await'>Async/await for Groovy&reg;</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Building AI Agents with Groovy&reg; and Spring AI Agent</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
 <a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
 <div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
   <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
@@ -75,7 +75,7 @@
 <div class="quoteblock">
 <blockquote>
 <div class="paragraph">
-<p><span class="blue">Spring AI Agent is a new library for building AI agents as typed graphs, with support for Java and Kotlin. Groovy runs on the same JVM, so in this post we see how far Groovy gets with it: first using the Java API as is, then sketching what a Groovy DSL could look like, and finally getting two agents on different stacks to talk to each other.</span></p>
+<p><span class="blue">Spring AI Agent is a new library for building AI agents as typed graphs, with support for Java and Kotlin. Groovy integrates natively with Java but also has excellent DSL capabilities. So, let&#8217;s first use the Java API as is, then sketch what a Groovy DSL could look like to make the experience a little more Python friendy. Finally, we&#8217;ll get two agents on different stacks to talk to each other.</span></p>
 </div>
 </blockquote>
 </div>
@@ -115,6 +115,9 @@ pauses for human approval, and support for the <a href="https://a2a-protocol.org
 </li>
 <li>
 <p>swapping in a hosted model from <a href="https://github.com/apache/tooling-llmao">llmao</a>, the ASF LLM gateway</p>
+</li>
+<li>
+<p>following a run&#8217;s events as they stream, and asking several models at once with <code>async</code>/<code>await</code></p>
 </li>
 <li>
 <p>pausing a run for human approval and resuming it from a checkpoint</p>
@@ -550,6 +553,138 @@ including Ollama&#8217;s own endpoint at <code><a href="http://localhost:11434/v
 </div>
 </div>
 <div class="sect1">
+<h2 id="_following_a_run_and_running_several_at_once">Following a run, and running several at once</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>So far we&#8217;ve called <code>result</code>, which blocks until the agent has finished. Its sibling <code>run</code>
+returns straight away with an <code>AgentRun</code>, whose <code>events()</code> let us follow the run while it happens.
+The events arrive on a <code>Source</code>, a type from the Spring team&#8217;s new stream-source library.
+There are no callbacks and no reactive operators: we read it with a loop, and each
+<code>receiveNext()</code> call blocks until there is something to read.</p>
+</div>
+<div class="paragraph">
+<p>Here is an agent that writes a tasting note, with a loop that prints the tool calls as
+they start and the answer as the model produces it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def agent = modelGraphAgent(WhiskyAgents.chatModel()) {
+    instructions '''You write a two-sentence tasting note for a whisky from the cellar.
+        Look up its profile with the tools first.'''
+    tools new Cellar()
+
+    start &gt;&gt; toolCallLoop() &gt;&gt; end
+}
+
+try (def run = agent.run('Write a tasting note for Highland Park.')) {
+    def events = run.events()
+    def thinking = 0
+    while (events.receiveNext()) {
+        def event = events.next()
+        switch (event) {
+            case ToolCallStartedEvent -&gt; println "[calling ${event.name()} ${event.arguments()}]"
+            case ModelFrameEvent -&gt; {
+                def frame = event.frame()
+                if (frame instanceof ReasoningDelta) thinking++
+                else if (frame instanceof TextDelta) {
+                    if (thinking) println "[$thinking reasoning frames]"
+                    thinking = 0
+                    print frame.text()
+                    System.out.flush()
+                }
+            }
+            default -&gt; {}
+        }
+    }
+    println()
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Java&#8217;s version of this loop uses a record pattern. In Groovy, a <code>switch</code> on the event&#8217;s class does the job.
+The local model reasons before it answers, and that arrives as frames too, which we just count:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Using qwen3:8b via Ollama
+  [tool] profile(Highland Park)
+[calling profile {"distillery":"Highland Park"}]
+[calling distilleries {}]
+  [tool] distilleries()
+[calling profile {"distillery":"HighlandPark"}]
+  [tool] profile(HighlandPark)
+[886 reasoning frames]
+The HighlandPark whisky offers a balanced profile with moderate smoky, sweet, and fruity notes, reflecting its Islands region origin. Its gentle peat character intertwines with subtle caramel sweetness and a hint of dried fruit, creating a harmonious yet understated dram.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The model guessed at the name, was told there was no such distillery, listed the cellar and tried again.
+The last paragraph appeared a few words at a time. The events are an observation channel, read
+on a different thread from the one doing the work, which is why the tool&#8217;s own <code>println</code> and our
+<code>[calling &#8230;&#8203;]</code> line can come out in either order.</p>
+</div>
+<div class="paragraph">
+<p>Blocking calls like these are cheap on virtual threads, and stream-source uses them when they
+are available, falling back to platform threads otherwise. Groovy&#8217;s <code>async</code> and <code>await</code> work
+the same way, so the two sit together with no adapter code. Each <code>async</code> block below starts
+straight away, and inside it we make the ordinary blocking <code>result</code> call:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def question = 'I like fruity whisky with no smoke at all. What should I try?'
+def advisors = WhiskyAgents.chatModels().collectEntries { name, model -&gt; [name, WhiskyAgents.advisor(model)] }
+
+def (answers, nanos) = System.timed {
+    def tasks = advisors.collect { name, advisor -&gt;
+        async { [name, advisor.result(question).output()] }
+    }
+    await Awaitable.all(*tasks)
+}
+
+answers.each { name, recommendation -&gt; println "$name: $recommendation" }
+println "${advisors.size()} model(s) asked in parallel: ${nanos.intdiv(1_000_000)} ms"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>chatModels()</code> returns the local model, plus llmao when a key is set, so each model gets its own advisor.</p>
+</div>
+<div class="paragraph">
+<p>With both available, the two runs interleave:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Using qwen3:8b via Ollama
+Using gemma4-26b via llmao
+  [tool] distilleries()
+Served by gemma4-26b
+  [tool] profile(Laphroaig)
+  [tool] profile(Ardbeg)
+  [tool] profile(Macallan)
+  [tool] profile(Glenfiddich)
+  [tool] profile(Auchentoshan)
+  [tool] profile(HighlandPark)
+  [tool] distilleries()
+Served by qwen3:8b
+  [tool] profile(Macallan)
+  [tool] profile(Auchentoshan)
+  [tool] profile(Glenfiddich)
+Ollama: Recommendation[distillery=Glenfiddich, region=Speyside, reason=High fruity score (3) with no smoke (0), offering a balanced and smooth flavor profile]
+llmao: Recommendation[distillery=Glenfiddich, region=Speyside, reason=It has a high fruity score of 3 and a smoky score of 0, making it perfect for your preference.]
+2 model(s) asked in parallel: 36502 ms</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The hosted model had profiled the whole cellar before the local one finished its first call.
+The two took different routes to the same whisky, and the total is about what the slower
+local model takes when run alone.</p>
+</div>
+<div class="paragraph">
+<p>Our examples run on Java 17, where both libraries use their platform-thread fallback.
+On Java 21 or later the same code runs on virtual threads.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
 <h2 id="_pausing_for_a_human">Pausing for a human</h2>
 <div class="sectionbody">
 <div class="paragraph">
@@ -798,8 +933,8 @@ is a separate subproject with its own toolchain.</p>
 <p>The first <code>@Grab</code> of the library downloads a fair number of jars. Later runs use the local cache.</p>
 </li>
 <li>
-<p>The DSL in this post is a prototype. It has no support yet for parallel nodes with selection policies,
-sessions or streaming, all of which the library offers through its Java and Kotlin APIs.</p>
+<p>The DSL in this post is a prototype. It has no support yet for parallel nodes with selection policies
+or sessions, both of which the library offers through its Java and Kotlin APIs.</p>
 </li>
 </ul>
 </div>
