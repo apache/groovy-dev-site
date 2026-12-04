@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, spring ai, spring ai agent, agents, ai, llm, dsl, ollama, llmao, a2a, agent2agent, camel, whisky, human in the loop'/><meta name='description' content='Spring AI Agent from Groovy: the Java API as is, a prototype graph DSL, a local Ollama model, human-in-the-loop approval and A2A calls to Apache Camel.'/><title>The Apache Groovy programming language - Blogs - Building AI Agents with Groovy&reg; and Spring AI Agent</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Building AI Agents with Groovy&reg; and Spring AI Agent</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_the_java_api_from_groovy' class='anchor-link'>The Java API from Groovy</a></li><li><a href='#_sketching_a_groovy_dsl' class='anchor-link'>Sketching a Groovy DSL</a></li><li><a href='#_a_real_model_with_tools_and_a_typed_answer' class='anchor-link'>A real model, with tools and a typed answer</a></li><li><a href='#_pausing_for_a_human' class='anchor-link'>Pausing for a human</a></li><li><a href='#_agents_on_different_stacks_with_a2a' class='anchor-link'>Agents on different stacks with A2A</a></li><li><a href='#_things_to_know' class='anchor-link'>Things to know</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-ai'>Exploring AI with Groovy&reg;</a></li><li><a href='./whisky-revisited'>Whisky flavor profiles revisited</a></li><li><a href='./gpars-meets-virtual-threads'>GPars meets Virtual Threads</a></li><li><a href='./groovy-flink'>Whiskey Clustering with Groovy&reg; and Apache Flink&reg;</a></li><li><a href='./groovy-text-similarity'>Groovy&reg; Text Similarity</a></li><li><a href='./embabel-agentic-patterns'>Groovy&reg;, Embabel, and Agentic Design Patterns</a></li><li><a href='./whiskey-clustering-with-groovy-and'>Whiskey Clustering with Groovy&reg; and Apache Ignite</a></li><li><a href='./using-groovy-with-apache-wayang'>Using Groovy&reg; with Apache Wayang and Apache Spark&trade;</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Building AI Agents with Groovy&reg; and Spring AI Agent</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-04 10:00PM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">Spring AI Agent is a new library for building AI agents as typed graphs, with support for Java and Kotlin. Groovy runs on the same JVM, so in this post we see how far Groovy gets with it: first using the Java API as is, then sketching what a Groovy DSL could look like, and finally getting two agents on different stacks to talk to each other.</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_spring_ai_agent.png" alt="An agent graph with start, draft, review, soften and end nodes, next to the Groovy DSL code that wires it with the right-shift operator" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>The Spring team recently
+<a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/">announced Spring AI Agent</a>,
+a set of modules on top of Spring AI 2.1 for building agents. The project is incubating in the
+<a href="https://github.com/spring-projects-experimental/spring-ai-agent">spring-projects-experimental</a> organisation,
+with the intention of merging it into Spring AI 3.0.
+JetBrains is a partner in the effort, and their
+<a href="https://blog.jetbrains.com/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership/">accompanying post</a>
+describes the Kotlin extensions and DSL that come with it.</p>
+</div>
+<div class="paragraph">
+<p>An agent in this library is an <code>Agent&lt;I, O&gt;</code>: something with a typed input and a typed output.
+The most flexible kind is the <em>graph agent</em>, where typed nodes are joined by edges,
+and where an edge can carry a condition, a transformation, or both.
+Around that core are tool calling, structured output, subagents, checkpoints for long-running work,
+pauses for human approval, and support for the <a href="https://a2a-protocol.org/">Agent2Agent (A2A)</a> protocol.</p>
+</div>
+<div class="paragraph">
+<p>We&#8217;ll look at:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>using the Java API directly from Groovy</p>
+</li>
+<li>
+<p>a small prototype Groovy DSL for wiring graphs</p>
+</li>
+<li>
+<p>a local model, via <a href="https://ollama.com/">Ollama</a>, calling Groovy tools and returning a record</p>
+</li>
+<li>
+<p>swapping in a hosted model from <a href="https://github.com/apache/tooling-llmao">llmao</a>, the ASF LLM gateway</p>
+</li>
+<li>
+<p>pausing a run for human approval and resuming it from a checkpoint</p>
+</li>
+<li>
+<p>calling an <a href="https://camel.apache.org/">Apache Camel</a> route as a remote agent over A2A</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Spring AI Agent is at version 0.8.0 and its API can be expected to change before it settles.
+The same goes, more so, for the DSL in this post. It is a sketch of what Groovy makes possible,
+covering just what the examples need. The Kotlin DSL that ships with the project is the supported one
+and will have had far more thought put into its corner cases.</p>
+</div>
+<div class="paragraph">
+<p>All the code is in the <a href="https://github.com/paulk-asert/groovy-spring-ai-agent">groovy-spring-ai-agent</a> repo.
+We used Groovy 6.0.1, Spring AI Agent 0.8.0, Spring AI 2.1.0 and JDK 17.
+Following earlier posts, our examples are about Scotch whisky.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_java_api_from_groovy">The Java API from Groovy</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We need one dependency for the agent library and, while we are getting started, a second one
+with a test double for the chat model:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">implementation 'org.springframework.experimental.ai:spring-ai-agent:0.8.0'
+implementation 'org.springframework.experimental.ai:spring-ai-agent-test:0.8.0'</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>No Spring Boot application is needed. The builders can be called from a plain script.</p>
+</div>
+<div class="paragraph">
+<p>Our first agent answers questions about whisky and has one tool that it can call.
+A tool is a method with a <code>@Tool</code> annotation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">class DistilleryTools {
+    @Tool(description = 'Returns the region of a Scotch whisky distillery')
+    String region(String distillery) {
+        [Laphroaig: 'Islay', Macallan: 'Speyside'].get(distillery, 'unknown')
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So that the example runs anywhere and gives the same answer each time, we&#8217;ll use the library&#8217;s
+<code>ScriptedChatModel</code>. It plays back the replies we give it: here a request to call our tool,
+then a final answer.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def chatModel = new ScriptedChatModel()
+    .replyWithToolCall('region', '{"distillery": "Laphroaig"}')
+    .reply('Laphroaig is an Islay distillery.')</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Now the agent itself. The graph has a single node between its start and end, the built-in
+<code>ToolCallLoop</code>, which sends the input to the model, runs any tools the model asks for,
+and repeats until the model gives an answer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def graph = Graph.builder().inputType(String).outputType(String).build { g -&gt;
+    def loop = AgentNodes.subgraph('toolCallLoop', ToolCallLoop.create())
+    g.edge(g.start, loop)
+    g.edge(loop, g.end)
+}
+
+def agent = ModelGraphAgent.builder(graph, chatModel)
+    .name('whisky')
+    .instructions('You answer questions about Scotch whisky.')
+    .tools(new DistilleryTools())
+    .build()
+
+def result = agent.result('Where is Laphroaig made?')
+println result.messages()*.messageType
+println result.output()</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This is the Java API unchanged. Groovy closures stand in for the Java lambdas,
+and the output shows the conversation the agent had on our behalf:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[USER, ASSISTANT, TOOL, ASSISTANT]
+Laphroaig is an Islay distillery.</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The same code works as a single-file script if we swap the build file for two <code>@Grab</code> lines:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@Grab('org.springframework.experimental.ai:spring-ai-agent:0.8.0')
+@Grab('org.springframework.experimental.ai:spring-ai-agent-test:0.8.0')
+import org.springframework.ai.agent.graph.ModelGraphAgent
+// ...</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>There is one thing to get right. Spring AI matches the arguments of a tool call to the method&#8217;s
+parameters by name, and Groovy, like Java, only keeps parameter names in the bytecode when asked.
+Without them the tool above is called with <code>null</code> and answers <code>unknown</code>, with no error to say why.
+For a script, run it with <code>groovy --parameters hello.groovy</code>. For Gradle, add:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">tasks.withType(GroovyCompile).configureEach {
+    groovyOptions.parameters = true
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_sketching_a_groovy_dsl">Sketching a Groovy DSL</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The builder code above is fine, but graphs with more nodes and edges get harder to read,
+which is why the project provides a Kotlin DSL.
+The Kotlin DSL is a layer over the same Java builders, so we can try the same idea in Groovy.
+Here is our first agent again:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def agent = modelGraphAgent(chatModel) {
+    name 'whisky'
+    instructions 'You answer questions about Scotch whisky.'
+    tools new DistilleryTools()
+
+    start &gt;&gt; toolCallLoop() &gt;&gt; end
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The configuration methods are called on a delegate object, a common pattern for Groovy builders.
+The edges use the right-shift operator, which Groovy lets us define for any class.
+Readers who have written Apache Airflow pipelines in Python will recognise the notation.</p>
+</div>
+<div class="paragraph">
+<p>The operator is an extension method on the library&#8217;s <code>Node</code> class. It adds an edge to
+the graph being built and returns its right-hand side, so that edges chain:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static &lt;S, T, R&gt; Node&lt;T, R&gt; rightShift(Node&lt;S, T&gt; self, Node&lt;T, R&gt; next) {
+    current().edge(self, next)
+    next
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The signature says that the output type of the node on the left must be the input type of the node
+on the right. We&#8217;ll come back to that shortly.</p>
+</div>
+<div class="paragraph">
+<p>Packaging the extension methods as an
+<a href="https://groovy-lang.org/metaprogramming.html#_extension_modules">extension module</a>
+makes them available to both dynamic and statically compiled Groovy code.
+The whole DSL is about 300 lines.</p>
+</div>
+<div class="sect2">
+<h3 id="_conditions_and_transformations">Conditions and transformations</h3>
+<div class="paragraph">
+<p>For a more interesting graph, suppose we want one-line tasting notes but don&#8217;t want them to oversell.
+The agent will draft a note, review it, and send it back to the model only if it needs toning down.
+This is the graph in the picture at the top of this post.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">record Review(boolean clean, String text) {}
+
+@CompileStatic
+class Guardrail {
+    static Agent&lt;String, String&gt; build(ChatModel chatModel) {
+        modelGraphAgent(chatModel) {
+            instructions 'You write one-line tasting notes.'
+
+            def draft = toolCallLoop('draft')
+            def review = node('review', String, Review) { text -&gt;
+                new Review(!text.toLowerCase().contains('best'), text)
+            }
+            def soften = node('soften', Review, String) { flagged, ctx -&gt;
+                ctx.call(new UserMessage('Rewrite that without superlatives.')).text
+            }
+
+            start &gt;&gt; draft &gt;&gt; review
+            review.when { it.clean() }.via { it.text() } &gt;&gt; end
+            review &gt;&gt; soften &gt;&gt; end
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A <code>node</code> is given a name, its input and output types, and a closure for its body.
+The closure receives the node&#8217;s input and, if it declares a second parameter, a context
+that it can use to call the model. The <code>review</code> node is ordinary code and needs no model at all.
+Nodes like this are a large part of the appeal of the graph style:
+the model is used where judgement is needed, and plain code is used everywhere else.</p>
+</div>
+<div class="paragraph">
+<p>There are two more pieces of wiring vocabulary.
+A <code>when</code> makes an edge conditional on the output of its source node.
+A <code>via</code> converts that output on its way to the next node, here from a <code>Review</code> to the <code>String</code>
+that the <code>end</code> node expects. An unconditional edge declared after a conditional one acts as the fallback.</p>
+</div>
+<div class="paragraph">
+<p>Running it with a scripted model that first oversells and then behaves:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def model = new ScriptedChatModel()
+    .reply('The best whisky ever made.')
+    .reply('Peaty and medicinal, with a long finish.')
+def softened = build(model).result('Describe Laphroaig 10')
+softened.messages().each { println "${it.messageType}: ${it.text}" }</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>USER: Describe Laphroaig 10
+ASSISTANT: The best whisky ever made.
+USER: Rewrite that without superlatives.
+ASSISTANT: Peaty and medicinal, with a long finish.</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_checking_the_wiring">Checking the wiring</h3>
+<div class="paragraph">
+<p>The class above is annotated with <code>@CompileStatic</code>, and that is where the generic signature of
+the <code>&gt;&gt;</code> operator pays off. If we wire the <code>review</code> node, which produces a <code>Review</code>, straight to
+the <code>end</code> node, which expects a <code>String</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">start &gt;&gt; review &gt;&gt; end</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>the compiler rejects it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[Static type checking] - Cannot call &lt;S,T,R&gt; agentdsl.WiringExtensions#rightShift(Node&lt;S, T&gt;, Node&lt;T, R&gt;)
+with arguments [Node&lt;String, Review&gt;, Node&lt;String, String&gt;]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The types of <code>it</code> in the <code>when</code> and <code>via</code> closures are also inferred, using Groovy&#8217;s
+<a href="https://docs.groovy-lang.org/latest/html/gapi/index.html?groovy/transform/stc/ClosureParams.html">groovy.transform.stc.ClosureParams</a> annotation on the extension methods.</p>
+</div>
+<div class="paragraph">
+<p>It is worth knowing that this check is the compiler&#8217;s alone. In dynamic Groovy the mis-wired graph
+builds and runs, and an agent declared as returning a <code>String</code> hands back a <code>Review</code>.
+Dynamic Groovy is still a good fit for scripts and exploration, but for agents of any size,
+<code>@CompileStatic</code> (or <code>@TypeChecked</code>) is the way to get the "typed graph" part of the library&#8217;s promise.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_a_real_model_with_tools_and_a_typed_answer">A real model, with tools and a typed answer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Time for a real model. We&#8217;ll use one running locally under <a href="https://ollama.com/">Ollama</a>, which
+needs the <code>spring-ai-ollama</code> dependency and no API key:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static ChatModel ollama() {
+    var model = System.getProperty('model', 'qwen3:8b')
+    println "Using $model via Ollama"
+    OllamaChatModel.builder()
+        .ollamaApi(OllamaApi.builder().build())
+        .options(OllamaChatOptions.builder().model(model).temperature(0d).build())
+        .build()
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Our agent recommends a whisky from a small cellar. The cellar is exposed as two tools,
+and the answer should come back as a record instead of free text:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">record Recommendation(String distillery, String region, String reason) {}
+
+class Cellar {
+    static final PROFILES = [
+        Laphroaig   : [region: 'Islay', smoky: 4, sweetness: 2, fruity: 1],
+        Ardbeg      : [region: 'Islay', smoky: 4, sweetness: 1, fruity: 1],
+        Macallan    : [region: 'Speyside', smoky: 1, sweetness: 3, fruity: 3],
+        Glenfiddich : [region: 'Speyside', smoky: 0, sweetness: 3, fruity: 3],
+        Auchentoshan: [region: 'Lowlands', smoky: 0, sweetness: 2, fruity: 2],
+        HighlandPark: [region: 'Islands', smoky: 2, sweetness: 2, fruity: 2],
+    ]
+
+    @Tool(description = 'Lists the distilleries in the cellar')
+    List&lt;String&gt; distilleries() {
+        println '  [tool] distilleries()'
+        PROFILES.keySet().toList()
+    }
+
+    @Tool(description = 'Returns the region and the smoky, sweetness and fruity scores (0 to 4) of a distillery')
+    Map profile(String distillery) {
+        println "  [tool] profile($distillery)"
+        PROFILES[distillery] ?: [error: "no such distillery: $distillery"]
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The agent now has input and output types, and its tool call loop is asked for a <code>Recommendation</code>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static Agent&lt;String, Recommendation&gt; advisor(ChatModel chatModel) {
+    modelGraphAgent(chatModel, String, Recommendation) {
+        name 'whisky-advisor'
+        instructions '''You recommend one whisky from the cellar. Always look up the cellar
+            with the tools before answering; never rely on your own knowledge of whisky.'''
+        tools new Cellar()
+        listener servedModel()
+
+        start &gt;&gt; toolCallLoop(Recommendation) &gt;&gt; end
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>listener</code> line is there because the model asked for isn&#8217;t always the model that answers:
+a gateway can route a request elsewhere. Agents publish events as they run, and a listener for
+model events can read the served model from each response. This one reports each model once:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static AgentListener&lt;ModelEvent&gt; servedModel() {
+    Set&lt;String&gt; seen = []
+    AgentListener.of(ModelEvent) { event -&gt;
+        if (event instanceof ModelCallCompletedEvent) {
+            var model = event.response().metadata.model
+            if (seen.add(model)) println "Served by $model"
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Let&#8217;s ask it something:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def advisor = WhiskyAgents.advisor(WhiskyAgents.ollama())
+
+def result = advisor.result('I like fruity whisky with no smoke at all. What should I try?')
+println result.output()
+println "tokens: ${result.usage().totalTokens}"</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The model lists the cellar, looks at the candidates it likes the sound of, and answers with a record.
+As with any model, the details vary from run to run. This is a typical one:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Using qwen3:8b via Ollama
+  [tool] distilleries()
+Served by qwen3:8b
+  [tool] profile(Macallan)
+  [tool] profile(Auchentoshan)
+  [tool] profile(Glenfiddich)
+Recommendation[distillery=Glenfiddich, region=Speyside, reason=High fruity score (3) with no smoke (0), offering a balanced and smooth flavor profile]
+tokens: 5289</pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_hosted_model_from_the_asf_gateway">A hosted model from the ASF gateway</h3>
+<div class="paragraph">
+<p>Nothing in the agent mentions Ollama. It takes a <code>ChatModel</code>, so a hosted model is a different
+factory method. <a href="https://github.com/apache/tooling-llmao">llmao</a> is the ASF LLM gateway at
+<code>llm.apache.org</code>, giving Apache committers access to Foundation-sanctioned models. It speaks
+the OpenAI protocol, so we add the <code>spring-ai-openai</code> dependency and point it at a different base URL:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static ChatModel llmao() {
+    var env = System.getenv()
+    var model = env.LLMAO_MODEL ?: 'qwen3.8-27b'
+    println "Using $model via llmao"
+    // Qwen3 reasons by default, which can use up the output budget and return an empty answer
+    openAiCompatible('https://llm.apache.org/v1', env.LLMAO_API_KEY, model,
+        [chat_template_kwargs: [enable_thinking: false]])
+}
+
+static ChatModel openAiCompatible(String baseUrl, String apiKey, String model, Map&lt;String, Object&gt; extraBody = [:]) {
+    OpenAiChatModel.builder()
+        .options(OpenAiChatOptions.builder()
+            .baseUrl(baseUrl).apiKey(apiKey).model(model).temperature(0d).extraBody(extraBody).build())
+        .build()
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The examples pick llmao when a key is present and fall back to the local model otherwise:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static ChatModel chatModel() {
+    System.getenv('LLMAO_API_KEY') ? llmao() : ollama()
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>We&#8217;ll see a run using llmao when we combine agents later on.</p>
+</div>
+<div class="paragraph">
+<p>The same <code>openAiCompatible</code> method reaches any other service with an OpenAI-compatible API,
+including Ollama&#8217;s own endpoint at <code><a href="http://localhost:11434/v1" class="bare">http://localhost:11434/v1</a></code>.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_pausing_for_a_human">Pausing for a human</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Recommending a whisky is harmless. Ordering six bottles of it is something we might want a person
+to approve. Spring AI Agent has an <em>interrupt</em> node for this, and a <code>CheckpointFeature</code> that saves the
+state of a run so that the approval can arrive later, even after a restart.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">record Order(String distillery, int bottles) {}
+
+def store = new FileCheckpointStore(new File('build/checkpoints'))
+
+def buildAgent = { chatModel -&gt;
+    modelGraphAgent(chatModel) {
+        enable new CheckpointFeature(store)
+
+        def draft = toolCallLoop(Order, 'draft')
+        def approve = interrupt('approve', Order, Order) { "Place an order for $it.bottles x $it.distillery?" }
+        def place = node('place', Order, String) { "Ordered $it.bottles x $it.distillery" }
+        def cancel = node('cancel', Order, String) { 'Nothing ordered' }
+
+        start &gt;&gt; draft &gt;&gt; approve
+        approve.when { it.bottles() &gt; 0 } &gt;&gt; place &gt;&gt; end
+        approve &gt;&gt; cancel &gt;&gt; end
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>interrupt</code> node&#8217;s closure produces what is shown to the human. The node&#8217;s output is whatever
+the human replies with. Here that is the order to place, which gives them the chance to amend it.</p>
+</div>
+<div class="paragraph">
+<p>When a run reaches the interrupt, it stops with an <code>InteractionRequiredException</code>
+that carries the question and the id of the run:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def before = buildAgent(new ScriptedChatModel().reply('{"distillery": "Glenfiddich", "bottles": 6}'))
+def paused = null
+try {
+    before.result('Order me half a case of something fruity')
+} catch (InteractionRequiredException e) {
+    paused = e
+    println "Paused at $e.path: $e.payload"
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>To show that nothing but the checkpoint is needed to carry on, we resume with a second agent instance
+and a model that has no replies scripted. Our human has decided that two bottles is plenty:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def after = buildAgent(new ScriptedChatModel())
+def result = after.resumeResult(paused.runId, new Order('Glenfiddich', 2))
+println result.output()</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Paused at approve: Place an order for 6 x Glenfiddich?
+Ordered 2 x Glenfiddich</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_agents_on_different_stacks_with_a2a">Agents on different stacks with A2A</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><span class="image right"><img src="https://www.apache.org/logos/res/camel/default.png" alt="Camel logo" width="100"></span>
+The <a href="https://a2a-protocol.org/">Agent2Agent (A2A)</a> protocol, now hosted by the Linux Foundation,
+lets agents built with different frameworks call each other. An agent publishes an <em>agent card</em>
+describing itself, and accepts messages over JSON-RPC, REST or gRPC.
+Spring AI Agent has client and server modules for A2A.
+So does <a href="https://camel.apache.org/">Apache Camel</a>, whose
+<a href="https://camel.apache.org/components/next/a2a-component.html">A2A component</a>, in preview since Camel 4.21,
+turns a route into an agent or calls a remote one.</p>
+</div>
+<div class="paragraph">
+<p>An agent doesn&#8217;t have to involve a model. Suppose the stock levels of our cellar are
+looked after by a separate integration service. With Camel, in Groovy, that service can be exposed
+as an agent with a single route:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">class CellarAgent extends RouteBuilder {
+    static final STOCK = [Laphroaig: 3, Ardbeg: 0, Macallan: 1, Glenfiddich: 12, Auchentoshan: 5]
+
+    void configure() {
+        from('a2a:cellar-stock?description=Reports how many bottles of a distillery are in the cellar&amp;protocolBinding=JSONRPC&amp;validateAuth=false&amp;agentCard=#cellarCard')
+            .process { exchange -&gt;
+                def question = exchange.message.getBody(String)
+                def name = STOCK.keySet().find { question.toLowerCase().contains(it.toLowerCase()) }
+                exchange.message.body = name ? "${STOCK[name]} bottles of $name in stock" : 'No such distillery in the cellar'
+            }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In a real system the processor would be replaced by any of Camel&#8217;s several hundred connectors:
+a database query, a call to an ERP system, a message on a queue.</p>
+</div>
+<div class="paragraph">
+<p>On the Spring AI Agent side, a remote agent is just another <code>Agent</code>. Our DSL has a small helper,
+<code>remoteAgent</code>, which fetches the agent card and wraps the result as a text-in, text-out agent:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def stock = remoteAgent('http://localhost:8085')
+println "Found agent '$stock.name': $stock.description"
+println stock.result('How much Glenfiddich do we have?').output()</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Found agent 'cellar-stock': Reports how many bottles of a distillery are in the cellar
+12 bottles of Glenfiddich in stock</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Because both are agents, they compose. This graph agent has no model of its own.
+It asks the advisor from earlier for a recommendation, passes the distillery name
+to the Camel agent, and returns the stock level:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def advisor = WhiskyAgents.advisor(WhiskyAgents.chatModel())
+def stock = remoteAgent('http://localhost:8085')
+
+def sommelier = graphAgent(String, String) {
+    def recommend = subAgent('recommend', advisor)
+    def check = subAgent('check-stock', stock)
+
+    start &gt;&gt; recommend
+    recommend.via { it.distillery() } &gt;&gt; check &gt;&gt; end
+}
+
+println sommelier.result('I like fruity whisky with no smoke at all. What should I try?').output()</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Using qwen3:8b via Ollama
+  [tool] distilleries()
+Served by qwen3:8b
+  [tool] profile(Macallan)
+  [tool] profile(Auchentoshan)
+  [tool] profile(Glenfiddich)
+12 bottles of Glenfiddich in stock</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Setting <code>LLMAO_API_KEY</code>, and <code>LLMAO_MODEL</code> to pick one of the gateway&#8217;s other models, runs the
+same code against llmao. This model looks at the whole cellar before deciding, and arrives at the same answer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Using gemma4-26b via llmao
+Served by gemma4-26b
+  [tool] distilleries()
+  [tool] profile(Laphroaig)
+  [tool] profile(Ardbeg)
+  [tool] profile(Macallan)
+  [tool] profile(Glenfiddich)
+  [tool] profile(Auchentoshan)
+  [tool] profile(HighlandPark)
+12 bottles of Glenfiddich in stock</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>One process runs a model through Spring AI. The other is a Camel route.
+Both are written in Groovy, and the only thing they share is the protocol.</p>
+</div>
+<div class="sect2">
+<h3 id="_making_the_two_ends_meet">Making the two ends meet</h3>
+<div class="paragraph">
+<p>Both A2A implementations are young, and getting them talking took three small adjustments.
+They are worth recording, both for anyone trying the same thing and as a picture of where
+interoperability stands today.</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><em>Transport</em>. The Spring AI Agent client module includes the JSON-RPC transport,
+while the Camel consumer defaults to the HTTP+JSON (REST) binding.
+Setting <code>protocolBinding=JSONRPC</code> on the Camel endpoint aligns them.</p>
+</li>
+<li>
+<p><em>Agent card</em>. The card that Camel generates from the endpoint options doesn&#8217;t list
+a server interface, and the A2A Java SDK used by the Spring client won&#8217;t build a client without one.
+The <code>agentCard=#cellarCard</code> option in the route above refers to a card we supply,
+which adds the interface:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">main.bind('cellarCard', AgentCard.builder()
+    .setSupportedInterfaces([new SupportedInterface(
+        url: 'http://localhost:8085',
+        protocolBinding: 'JSONRPC',
+        protocolVersion: '1.0')])
+    .build())</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><em>Reply shape</em>. Camel answers with a task whose reply is a message, with no artifacts.
+The default output conversion in Spring AI Agent expects a single artifact.
+The reply message is still recorded in the agent&#8217;s conversation, so the <code>remoteAgent</code> helper
+supplies an output converter which reads the text of the artifacts if there are any
+and otherwise falls back to that message.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_things_to_know">Things to know</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A few things to be aware of if you try this yourself:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Spring AI Agent 0.8.0 is an incubating release. Expect the API to move before it is merged into Spring AI.</p>
+</li>
+<li>
+<p>Compile with parameter names, as described earlier, or tool arguments arrive as <code>null</code>.</p>
+</li>
+<li>
+<p>The typed-graph checks come from the compiler. Use <code>@CompileStatic</code> or <code>@TypeChecked</code> to get them.</p>
+</li>
+<li>
+<p>An interrupt node&#8217;s output is the value supplied on resume. Its input isn&#8217;t passed on,
+so anything the rest of the graph needs has to be in the reply.</p>
+</li>
+<li>
+<p>The agent modules run on JDK 17. Camel 4.24 needs JDK 21, so the Camel agent in the repo
+is a separate subproject with its own toolchain.</p>
+</li>
+<li>
+<p>The first <code>@Grab</code> of the library downloads a fair number of jars. Later runs use the local cache.</p>
+</li>
+<li>
+<p>The DSL in this post is a prototype. It has no support yet for parallel nodes with selection policies,
+sessions or streaming, all of which the library offers through its Java and Kotlin APIs.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We have seen that Spring AI Agent&#8217;s Java API can be used from Groovy without any special support,
+in a build or in a single-file script. We have also seen that Groovy&#8217;s operator overloading,
+delegating closures and extension modules are enough to sketch a compact DSL over that API,
+with the wiring checked by the static compiler. Whether a DSL like this is worth
+developing further is an open question, and we&#8217;d welcome feedback on it.</p>
+</div>
+<div class="paragraph">
+<p>The A2A example shows the part of the story that goes beyond any one framework:
+an agent built with Spring AI Agent and an Apache Camel route, each doing what it is good at,
+working together through an open protocol.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://spring.io/blog/2026/12/03/spring-ai-agent-announcement/">Introducing Spring AI Agent</a> on the Spring blog</p>
+</li>
+<li>
+<p><a href="https://blog.jetbrains.com/kotlin/2026/12/spring-ai-agent-for-java-and-kotlin-the-next-step-in-the-jetbrains-spring-partnership/">Spring AI Agent for Java and Kotlin</a> on the JetBrains blog</p>
+</li>
+<li>
+<p><a href="https://github.com/spring-projects-experimental/spring-ai-agent">spring-ai-agent</a> on GitHub</p>
+</li>
+<li>
+<p><a href="https://a2a-protocol.org/">Agent2Agent (A2A) protocol</a></p>
+</li>
+<li>
+<p><a href="https://camel.apache.org/components/next/a2a-component.html">Apache Camel A2A component</a></p>
+</li>
+<li>
+<p><a href="https://ollama.com/">Ollama</a></p>
+</li>
+<li>
+<p><a href="https://github.com/apache/tooling-llmao">llmao</a>, the ASF LLM gateway</p>
+</li>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-spring-ai-agent">groovy-spring-ai-agent</a> companion repo</p>
+</li>
+<li>
+<p><a href="embabel-agentic-patterns.html">Groovy, Embabel, and Agentic Design Patterns</a></p>
+</li>
+<li>
+<p><a href="groovy-ai.html">Exploring AI with Groovy</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
