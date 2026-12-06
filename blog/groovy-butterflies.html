@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, diffusion, ddim, unet, jitnn, tornadovm, gpu, metal, apple silicon, parquet, groovy-fx, javafx, graalvm, native image, leyden, deep learning, esp32'/><meta name='description' content='Train a diffusion model in Groovy on an Apple GPU with jitNN and TornadoVM, watch butterflies form in groovy-fx, then build a GPU-ready native image.'/><title>The Apache Groovy programming language - Blogs - Butterflies from noise: a diffusion model in Groovy&reg;</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Butterflies from noise: a diffusion model in Groovy&reg;</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_how_the_butterflies_are_drawn' class='anchor-link'>How the butterflies are drawn</a></li><li><a href='#_running_justins_trained_network' class='anchor-link'>Running Justin&#8217;s trained network</a></li><li><a href='#_reading_the_photos_with_apache_parquet' class='anchor-link'>Reading the photos with Apache Parquet</a></li><li><a href='#_the_network_in_groovy' class='anchor-link'>The network in Groovy</a></li><li><a href='#_training_on_the_gpu' class='anchor-link'>Training on the GPU</a></li><li><a href='#_watching_them_form_with_groovy_fx' class='anchor-link'>Watching them form, with groovy-fx</a></li><li><a href='#_one_executable_still_on_the_gpu' class='anchor-link'>One executable, still on the GPU</a></li><li><a href='#_caveats' class='anchor-link'>Caveats</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-tornadovm'>Running Groovy on the GPU with TornadoVM</a></li><li><a href='./groovy-flink'>Whiskey Clustering with Groovy&reg; and Apache Flink&reg;</a></li><li><a href='./groovy-jupyter'>Groovy&reg; Notebooks with groovy-jupyter</a></li><li><a href='./classifying-iris-flowers-with-deep'>Classifying Iris Flowers with Deep Learning, Groovy&reg; and GraalVM</a></li><li><a href='./groovy-ai'>Exploring AI with Groovy&reg;</a></li><li><a href='./parsing-json-with-groovy'>Parsing JSON with Groovy&reg;</a></li><li><a href='./matrix-calculations-with-groovy-apache'>Matrix calculations with Groovy&reg;, Apache Commons Math, ojAlgo, Nd4j and EJML</a></li><li><a href='./groovy-text-similarity'>Groovy&reg; Text Similarity</a></li><li><a href='./groovy-visrec'>Fruity Visual Recognition with Groovy&reg; and JSR 381</a></li><li><a href='./adventures-with-groovyfx'>Adventures with GroovyFX</a></li><li><a href='./deep-learning-and-eclipse-collections'>Deep Learning and Eclipse Collections</a></li><li><a href='./detecting-objects-with-groovy-the'>Detecting objects with Groovy&reg;, the Deep Java Library (DJL), and Apache MXNet</a></li><li><a href='./working-with-sql-databases-with'>Working with SQL databases with Groovy&reg; and GraalVM</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Butterflies from noise: a diffusion model in Groovy&reg;</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-06 10:00PM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">Diffusion models draw pictures by starting from pure noise and removing a little of it at a time. Justin McLean recently squeezed one onto a microcontroller. In this post we take his idea to the JVM: we read the training photos with Apache Parquet, train the same small network in Groovy on a laptop GPU with jitNN and TornadoVM, watch the butterflies form in a desktop app built with Groovy&#8217;s new groovy-fx module, and finally build a native executable that still draws on the GPU.</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_butterflies_forming.png" alt="Three rows of butterflies, each row showing the network&#8217;s guess after each of ten steps: a blurry brown shape that sharpens into a detailed butterfly" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>Justin McLean&#8217;s <a href="https://github.com/justinmclean/esp32-diffusion">esp32-diffusion</a> project
+runs a diffusion model, the same family of method as Stable Diffusion, on an M5Stack CoreS3.
+That&#8217;s an ESP32-S3 microcontroller with a few megabytes of memory. The network has just 0.17 million
+parameters, runs with 8-bit integers, and draws a butterfly from noise in 10 steps and about
+3 seconds. His README explains the tricks that make that possible, and is well worth reading.</p>
+</div>
+<div class="paragraph">
+<p>The project trains the network with PyTorch on a Mac, quantises it with Espressif&#8217;s tools, and runs it
+on the device with C++. We don&#8217;t need the microcontroller part. Instead, we&#8217;ll ask: how much of the rest
+can we do in Groovy? As it turns out, all of it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>reading 1,000 butterfly photos from a Parquet file with <a href="https://parquet.apache.org/">Apache Parquet</a></p>
+</li>
+<li>
+<p>checking our approach against Justin&#8217;s trained network, exported to ONNX</p>
+</li>
+<li>
+<p>writing the network in Groovy with <a href="https://github.com/beestream-ai/jitNN">jitNN</a></p>
+</li>
+<li>
+<p>training it from scratch on the GPU of an Apple M4 Pro, through <a href="https://www.tornadovm.org">TornadoVM</a> and Metal</p>
+</li>
+<li>
+<p>drawing butterflies, a step at a time, in a JavaFX app built with Groovy 7&#8217;s <code>groovy-fx</code> module</p>
+</li>
+<li>
+<p>building a command-line sampler into a GraalVM native image that still draws on the GPU</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_the_butterflies_are_drawn">How the butterflies are drawn</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Training a diffusion model takes a picture, mixes in a random amount of noise, and asks the network to
+work out what was mixed in. To draw, we start from pure noise and run the network a few times,
+each time asking "what picture is hiding in this noise?" and moving a little way towards its answer.</p>
+</div>
+<div class="paragraph">
+<p>Justin&#8217;s model has a few details worth knowing, which we&#8217;ll keep:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Half a butterfly.</strong> Butterflies are symmetrical, so the network only draws the left half,
+64 pixels high and 32 wide, and the right half is its mirror image. Each photo gives two training
+examples: its left half and its mirrored right half.</p>
+</li>
+<li>
+<p><strong>v-prediction.</strong> The network doesn&#8217;t predict the noise itself but a mix of the noise and the picture
+(called <em>v</em>). Turning that back into a picture needs no division by a tiny number, so small errors
+stay small.</p>
+</li>
+<li>
+<p><strong>The time as a fourth channel.</strong> The network sees the noisy picture&#8217;s three colour planes plus a fourth
+plane holding how noisy it is (the time, from 1 for pure noise to 0 for a clean picture).</p>
+</li>
+<li>
+<p><strong>DDIM, 10 steps.</strong> A deterministic sampler with a cosine noise schedule.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The sampler is the heart of it. Given the network and some noise, each step takes the network&#8217;s
+answer <code>v</code>, works out the clean picture it implies (the <em>guess</em>, clipped to the valid range), and moves
+to the next, slightly less noisy, point on the schedule:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static float[] sample(float[] noise, int steps, BiFunction&lt;float[], Double, float[]&gt; network,
+                      Closure onStep = null) {
+    float[] x = noise.clone(), x0 = new float[x.length]
+    for (int i in 0..&lt;steps) {
+        double t = 1 - i / (double) steps, tn = 1 - (i + 1) / (double) steps
+        double sa = Math.sqrt(alphasBar(t)), sb = Math.sqrt(1 - alphasBar(t))
+        double san = Math.sqrt(alphasBar(tn)), sbn = Math.sqrt(1 - alphasBar(tn))
+        float[] v = network.apply(x, t)
+        for (int k in 0..&lt;x.length) {
+            double guess = Math.clamp(sa * x[k] - sb * v[k], -1d, 1d)
+            double eps = (x[k] - sa * guess) / sb
+            x0[k] = (float) guess
+            x[k] = (float) (san * guess + sbn * eps)
+        }
+        onStep?.call(i + 1, x0)
+    }
+    x
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here, <code>alphasBar(t)</code> is the cosine schedule: how much of the picture is left at time <code>t</code>.
+The <code>onStep</code> closure sees each step&#8217;s guess. That&#8217;s what the image at the top of this post shows:
+three butterflies, one per row, with the guess after each of the ten steps. The first guess is
+a blurry average butterfly; by the third or fourth step the network has settled on one.</p>
+</div>
+<div class="paragraph">
+<p>The sampler is plain Groovy over <code>float[]</code> arrays. It works with any network that maps a noisy picture and
+a time to <code>v</code>, which lets us try two networks.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_running_justins_trained_network">Running Justin&#8217;s trained network</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before training anything, it&#8217;s worth checking that we can run Justin&#8217;s network and get his butterflies.
+A short Python script (in the companion repo) loads his trained PyTorch weights, exports them as an ONNX
+model, and saves PyTorch&#8217;s results for some fixed starting noise.</p>
+</div>
+<div class="paragraph">
+<p>jitNN is a deep learning library for the JVM, written in Java on top of TornadoVM. We looked at it
+in <a href="groovy-jupyter.html">the groovy-jupyter post</a>. Besides its own layers, it can run ONNX models:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def session = OnnxSession.load(Path.of('models/butterfly.onnx'))
+def network = { float[] x, Double t -&gt;
+    session.run([x: Tensor.of(withTime(x, t), N, C + 1, H, W)]).v.toFloatArray()
+}
+def butterflies = sample(noise, 10, network)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>withTime</code> adds the fourth plane. The ONNX graph uses only convolutions, the SiLU activation
+(as <code>Sigmoid</code> and <code>Mul</code>), <code>Add</code>, <code>Concat</code> and <code>Resize</code>, all of which jitNN supports.
+After ten steps, the largest difference from PyTorch&#8217;s pixels is about 6e-6, far below one 8-bit
+colour level, both on jitNN&#8217;s CPU backend and on the GPU.</p>
+</div>
+<div class="paragraph">
+<p>The CPU backend uses the Java Vector API, and needs <code>--add-modules jdk.incubator.vector</code>.
+The GPU backend needs a TornadoVM SDK, here
+<a href="https://github.com/beehive-lab/TornadoVM/releases/tag/v8.2.0">TornadoVM 8.2.0</a> for JDK 22+
+with the Metal backend. jitNN picks it automatically when the program runs on TornadoVM&#8217;s JVM settings.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_reading_the_photos_with_apache_parquet">Reading the photos with Apache Parquet</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The training data is 1,000 public domain (CC0) butterfly photos from the Smithsonian, published on Hugging Face as
+<a href="https://huggingface.co/datasets/huggan/smithsonian_butterflies_subset">smithsonian_butterflies_subset</a>.
+It&#8217;s a single 237 MB Parquet file. Each row has 19 columns of metadata, and an <code>image</code> column holding
+the PNG bytes in a nested group.</p>
+</div>
+<div class="paragraph">
+<p>Apache Parquet&#8217;s own Java library, <code>parquet-java</code>, can read just the columns we ask for.
+We declare a schema with the two we need, then read the rows with its example <code>Group</code> API:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static final MessageType SCHEMA = MessageTypeParser.parseMessageType('''
+    message butterflies {
+        optional binary scientific_name (STRING);
+        optional group image { optional binary bytes; }
+    }''')
+
+static List&lt;Map&gt; read(Path file, int size) {
+    List&lt;Map&gt; rows = []
+    def options = ParquetReadOptions.builder(new PlainParquetConfiguration())
+        .withCodecFactory(new SnappyCodecs()).build()
+    try (def reader = ParquetFileReader.open(new LocalInputFile(file), options)) {
+        reader.requestedSchema = SCHEMA
+        def columns = new ColumnIOFactory().getColumnIO(SCHEMA)
+        for (def pages = reader.readNextRowGroup(); pages; pages = reader.readNextRowGroup()) {
+            def records = columns.getRecordReader(pages, new GroupRecordConverter(SCHEMA))
+            pages.rowCount.times {
+                Group row = records.read()
+                rows &lt;&lt; [name : row.getString('scientific_name', 0),
+                         image: square(ImageIO.read(new ByteArrayInputStream(row.getGroup('image', 0).getBinary('bytes', 0).bytes)), size)]
+            }
+        }
+    }
+    rows
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>square</code> method flattens each photo onto a white background, pads it to a square and shrinks it to 64&#215;64.
+Reading, decoding and shrinking all 1,000 photos takes about 7 seconds.
+Here are some of the resulting training examples, each left half shown beside its mirror image:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_butterflies_halves.png" alt="A grid of 32 butterflies, each made from a training half and its mirror image" width="700"></span></p>
+</div>
+<div class="paragraph">
+<p><code>parquet-java</code> was written for Hadoop, and doesn&#8217;t quite read files without it yet.
+<code>LocalInputFile</code> and <code>PlainParquetConfiguration</code> avoid Hadoop&#8217;s file system and configuration,
+but the options builder still loads a few Hadoop classes, and the default codec factory builds a full
+Hadoop <code>Configuration</code> just to find the Snappy codec. So the class path has <code>hadoop-common</code> and
+<code>hadoop-mapreduce-client-core</code> on it, without any of their dependencies, and <code>SnappyCodecs</code> is
+25 lines of our own that decompress Snappy with snappy-java directly. The reader class is
+<code>@CompileStatic</code>, which keeps Groovy&#8217;s runtime away from the Hadoop types in `parquet-java&#8217;s signatures.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_network_in_groovy">The network in Groovy</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Justin&#8217;s network is a small <a href="https://en.wikipedia.org/wiki/U-Net">U-Net</a>. It shrinks the picture
+in two stages (64&#215;32, 32&#215;16, 16&#215;8) while widening it from 24 to 48 to 96 channels,
+then grows it back, joining each level&#8217;s earlier features back in on the way up.
+It uses only convolutions, SiLU, addition, concatenation and nearest-neighbour upsampling, because those are
+the layers the ESP32-S3&#8217;s runtime offers. Its biggest 3&#215;3 convolutions are split, as in MobileNet,
+into a depthwise 3&#215;3 (each channel on its own) and a pointwise 1&#215;1 (mixing channels),
+which on the device lets their weights fit the 32 KB cache.</p>
+</div>
+<div class="paragraph">
+<p>In jitNN, a network is a <code>Module</code>. Here it is in Groovy:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">class HalfUNet extends Module {
+    private long seed
+
+    // A 3x3 convolution; when its weights are big, split into a depthwise 3x3 (each channel
+    // on its own) and a pointwise 1x1 (mixing channels), as in MobileNet: far less arithmetic.
+    private Module conv3(int cin, int cout) {
+        if (cin * cout * 9 &lt;= 24 * 1024) return conv(cin, cout, 3)
+        child(new Sequential(newConv(cin, cin, 3, 1, cin), newConv(cin, cout, 1)))
+    }
+
+    private Conv2d conv(int cin, int cout, int k, int stride = 1) {
+        child(newConv(cin, cout, k, stride))
+    }
+
+    private Conv2d newConv(int cin, int cout, int k, int stride = 1, int groups = 1) {
+        new Conv2d(cin, cout, k, stride, k.intdiv(2), 1, groups, true, seed++)
+    }
+
+    // two convolutions with a shortcut around them
+    class Block {
+        Module c1, c2, skip
+        Block(int cin, int cout) {
+            c1 = conv3(cin, cout)
+            c2 = conv3(cout, cout)
+            skip = cin != cout ? conv(cin, cout, 1) : null
+        }
+        Tensor call(Tensor x) {
+            def h = c2.forward(c1.forward(x).silu())
+            h.add(skip ? skip.forward(x) : x).silu()
+        }
+    }
+
+    private Conv2d inp, out
+    private List&lt;Block&gt; down = [], up = []
+    private List&lt;Conv2d&gt; pool = []
+    private Block mid
+
+    HalfUNet(List&lt;Integer&gt; ch = [24, 48, 96], long seed = 0) {
+        this.seed = seed
+        inp = conv(4, ch[0], 3)
+        int c = ch[0]
+        ch.each { int co -&gt;
+            down &lt;&lt; new Block(c, co)
+            c = co
+        }
+        pool = ch[0..&lt;-1].collect { int co -&gt; conv(co, co, 3, 2) }   // stride 2: half the size
+        mid = new Block(c, c)
+        ch[0..&lt;-1].reverse().each { int co -&gt;
+            up &lt;&lt; new Block(c + co, co)
+            c = co
+        }
+        out = conv(c, 3, 3)
+    }
+
+    @Override
+    Tensor forward(Tensor x) {
+        def h = inp.forward(x)
+        def skips = []
+        down.eachWithIndex { b, i -&gt;
+            h = b(h)
+            if (i &lt; pool.size()) {
+                skips &lt;&lt; h
+                h = pool[i].forward(h)
+            }
+        }
+        h = mid(h)
+        up.each { b -&gt;
+            h = b(Tensor.cat(1, F.upsampleNearest(h, 2f), skips.removeLast()))
+        }
+        out.forward(h)
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Default parameters, a <code>call</code> method (so a <code>Block</code> can be invoked as <code>b(h)</code>) and the <code>ch[0..&#8592;1]</code>
+range for "all but the last" keep it short. <code>child</code> registers a layer with the module, so its parameters are trained and saved.
+It is also why <code>conv3</code> uses <code>newConv</code> for the two halves of a split convolution:
+the <code>Sequential</code> registers those itself.</p>
+</div>
+<div class="paragraph">
+<p>Is it really Justin&#8217;s network? It has the same 169,731 parameters. Loading his trained weights into it
+(by name, in the order PyTorch registers them) gives the same results as PyTorch, to the same 6e-6 as the ONNX
+model. So we know the Groovy network and sampler are right before we train anything.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_training_on_the_gpu">Training on the GPU</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each training step picks 64 random training halves, gives each a random time and the matching amount of
+noise, and asks the network for <code>v</code>. Preparing that batch is ordinary Groovy over <code>float[]</code> arrays,
+so it isn&#8217;t shown here.</p>
+</div>
+<div class="paragraph">
+<p>The training loop follows Justin&#8217;s settings, apart from his final 8-bit phase, which we don&#8217;t need:
+Adam with a learning rate of 0.002, a short warm-up and then a cosine decay, gradient clipping, and
+an exponential moving average (EMA) of the weights, which is the copy we draw with:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def model = new HalfUNet()
+def ema = new HalfUNet().train(false)   // same seeds, so the same starting weights
+def opt = new Adam(model.parameters(), lr)
+def schedule = LRScheduler.warmupCosine(opt, steps.intdiv(20), steps, 0f)
+def pairs = [ema.parameters(), model.parameters()].transpose()
+
+for (step in 1..steps) {
+    def (input, target) = batch(data, batchSize, random)
+    def loss = F.mseLoss(model.forward(Tensor.of(input, batchSize, C + 1, H, W)), Tensor.of(target, batchSize, C, H, W))
+    loss.backward()
+    opt.clipGradNorm(1f)
+    opt.step()
+    schedule.step()
+    pairs.each { Tensor e, Tensor p -&gt; e.assign(e.mul(0.999f).add(p.detach().mul(0.001f))) }   // EMA
+    lossSum += loss.item()   // sync point: the whole step runs as one compiled plan
+    opt.zeroGrad()
+    ...
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>On a GPU, jitNN doesn&#8217;t run each operation as it&#8217;s called. It records them, and at a <em>sync point</em>,
+here <code>loss.item()</code>, it compiles the forward pass, the backward pass, the optimiser update and our EMA update
+into one TornadoVM task graph. Every later step has the same shape, so the compiled plan is replayed,
+and the weights never leave the GPU. Even the EMA line, plain tensor arithmetic with <code>assign</code>, becomes
+part of the compiled step.</p>
+</div>
+<div class="paragraph">
+<p>On the M4 Pro, a step takes about 55 ms on the GPU, against about 530 ms on jitNN&#8217;s CPU backend,
+so the 20,000 steps of Justin&#8217;s training schedule take 18.3 minutes:</p>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 70%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">jitNN backend (Apple M4 Pro)</th>
+<th class="tableblock halign-left valign-top">Per step (batch 64)</th>
+<th class="tableblock halign-left valign-top">20,000 steps</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU (Java Vector API)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~530 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~3 hours (estimated)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GPU (TornadoVM, Metal)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~55 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">18.3 minutes</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The network learns quickly. Here are the first eight butterflies, from the same starting noise,
+from a short 2,000-step run (with the raw weights) and from the full run (with the averaged weights):</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_butterflies_progress.png" alt="Two rows of eight butterflies: after 2,000 steps the shapes are right but blotchy; after 20,000 steps they are clean and detailed" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>And 32 butterflies from the finished network:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_butterflies_samples.png" alt="A grid of 32 generated butterflies, mostly in browns, creams and yellows" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>They&#8217;re clearly butterflies, symmetrical by construction, with believable wing patterns and bodies.
+They lean towards browns, creams and yellows; the bright blues and reds in the training photos are rarer.
+Justin&#8217;s network, trained with PyTorch, draws butterflies of the same character.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_watching_them_form_with_groovy_fx">Watching them form, with groovy-fx</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Justin&#8217;s app on the CoreS3 shows the network&#8217;s guess after each step, so you watch the butterfly
+appear, and draws another when you tap the screen. Let&#8217;s build the desktop version.</p>
+</div>
+<div class="paragraph">
+<p>Groovy 7 adds an incubating <code>groovy-fx</code> module: a fresh implementation of the ideas from the original
+<a href="https://github.com/groovyfx-project/groovyfx">GroovyFX</a> project. Its <code>SceneGraphBuilder</code> builds JavaFX
+stages, layouts and controls from a nested DSL, in the style of <code>SwingBuilder</code>. Here is the whole window:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def ui = SceneGraphBuilder.fxBuilder {
+    stage(id: 'window', title: 'Butterflies from noise', show: true, onCloseRequest: { System.exit(0) }) {
+        scene {
+            vbox(spacing: 10, padding: 16, alignment: 'CENTER', prefWidth: 400, style: '-fx-background-color: #1e1f24') {
+                label(id: 'caption', text: 'Loading...', textFill: 'white', font: 16)
+                imageView(id: 'view', fitWidth: 256, fitHeight: 256, smooth: true)
+                progressBar(id: 'progress', prefWidth: 256, progress: 0, style: '-fx-accent: #ffa500')
+                label(id: 'status', text: ' ', textFill: '#8c8e94')
+                hbox(id: 'strip', spacing: 3, alignment: 'CENTER', minHeight: 32)
+                gridPane(hgap: 10, vgap: 8, alignment: 'CENTER') {
+                    label('Network', row: 0, column: 0, textFill: 'white')
+                    choiceBox(id: 'network', items: networks.keySet().toList(), value: firstNetwork, row: 0, column: 1)
+                    label('Steps', row: 1, column: 0, textFill: 'white')
+                    choiceBox(id: 'steps', items: [5, 7, 10, 20], value: 10, row: 1, column: 1)
+                    label('Pause (ms)', row: 2, column: 0, textFill: 'white')
+                    slider(id: 'pause', min: 0, max: 400, value: 150, showTickLabels: true, majorTickUnit: 100, row: 2, column: 1)
+                    checkBox(id: 'sameSeed', text: 'Same seed', textFill: 'white', row: 3, column: 1)
+                }
+                button(id: 'again', text: 'Draw another', defaultButton: true)
+            }
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Strings become colours, numbers become fonts and padding, a list becomes a choice box&#8217;s items, and
+each <code>id</code> makes a node available by name later. The network choice box offers two networks:
+the one we trained, and Justin&#8217;s PyTorch weights loaded into the same Groovy class.</p>
+</div>
+<div class="paragraph">
+<p>Drawing runs on a background thread, so the window stays responsive. After each step, <code>fxLater</code>
+hands the new guess to the JavaFX application thread:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">sample(gaussian(1, seed), n, { float[] x, Double t -&gt;
+    Grad.inference { net.forward(Tensor.of(withTime(x, t), 1, C + 1, H, W)) }.toFloatArray()
+}) { int step, float[] guess -&gt;
+    def img = butterfly(guess)   // the clean picture the network sees in the noise
+    ui.fxLater {
+        view.image = img
+        strip.children[step - 1].image = img
+        progress.progress = step / n
+    }
+    if (wait) Thread.sleep(wait)
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>butterfly</code> mirrors the left half into a 64&#215;64 JavaFX <code>WritableImage</code>.
+<code>Grad.inference</code> tells jitNN not to keep anything for training.
+The pause is there so you can watch: without it, the network takes about 38 ms
+for all 10 steps on the M4 Pro&#8217;s GPU, against Justin&#8217;s 3.2 seconds per butterfly
+on the CoreS3 (including drawing the screen there).</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_butterflies_viewer.png" alt="The groovy-fx app: a butterfly, an orange progress bar, a strip of ten step-by-step guesses, and controls for network, steps, pause and seed" width="400"></span></p>
+</div>
+<div class="paragraph">
+<p>The strip under the progress bar keeps each step&#8217;s guess, as in the image at the top of this post.
+With "Same seed" ticked, you can switch networks or step counts and compare them on the same noise.
+Justin found that 10 steps give butterflies you can&#8217;t tell apart from 20; with 5 they&#8217;re slightly softer.</p>
+</div>
+<div class="paragraph">
+<p>JavaFX isn&#8217;t part of the JDK, so the build adds the <code>org.openjfx</code> artifacts for the platform.
+They sit on the class path alongside TornadoVM&#8217;s modules, and work fine there, apart from a warning
+from JavaFX about running from the class path.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_one_executable_still_on_the_gpu">One executable, still on the GPU</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The viewer is a desktop app, but a command-line sampler is handy too: give it a count, a seed and a
+number of steps, and it writes a PNG. <code>Sample.groovy</code> is about 25 lines, mostly argument handling;
+its core is the same <code>sample</code> call. There&#8217;s a twist: TornadoVM 8.x can build such a program,
+GPU support and all, into a <a href="https://www.graalvm.org/latest/reference-manual/native-image/">GraalVM native image</a>.</p>
+</div>
+<div class="paragraph">
+<p>That&#8217;s possible because TornadoVM&#8217;s kernel compiler is now plain Java, with no dependency on Graal or JVMCI.
+Kernels are still compiled when the program runs, from the class files kept in the image, so the
+executable needs the GPU driver but no JDK. On the Groovy side, the <code>groovy</code> jar ships the
+reachability metadata its own runtime needs, so dynamic Groovy code can run in a native image too.</p>
+</div>
+<div class="paragraph">
+<p>TornadoVM&#8217;s <code>tornado-native-image</code> script does the work in two parts. It runs the program once on the
+GraalVM JVM with the native-image agent, which records the reflection, resources and native calls it makes,
+then builds the image from that. The companion repo wraps it in a Gradle task:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="bash">GRAALVM_HOME=/path/to/graalvm-jdk-25 ./gradlew nativeSample   # trace a GPU run, then build: ~45 s
+./build/native/butterflies 8 0 10 out/native.png               # 8 butterflies, seed 0, 10 steps</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The result is a 57 MB executable that draws on the M4 Pro&#8217;s GPU through Metal. Its PNG is byte for byte the
+same as the JVM&#8217;s. Here&#8217;s where the time goes for 8 butterflies (medians of three runs, after Metal has cached
+its compiled shaders), including the JVM with a
+<a href="https://openjdk.org/jeps/483">Project Leyden</a> AOT cache, which TornadoVM also supports:</p>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 80%;">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">JVM (JDK 25)</th>
+<th class="tableblock halign-left valign-top">JVM + AOT cache</th>
+<th class="tableblock halign-left valign-top">Native image</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Start-up, before the script runs</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~220 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~155 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~13 ms</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Loading the weights</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~145 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~95 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~20 ms</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Compiling the GPU plan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~1,430 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~1,315 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~945 ms</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10 steps on the GPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~115 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~105 ms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">~120 ms</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>Total</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>~2.0 s</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>~1.76 s</strong></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><strong>~1.13 s</strong></p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The GPU does the same work in each case. The difference is everything around it: start-up, and
+especially compiling the plan. In the image, TornadoVM&#8217;s kernel compiler, like the rest of the Java code,
+is already compiled to machine code, so it&#8217;s fast from the first call.</p>
+</div>
+<div class="paragraph">
+<p>Three things to know when doing this yourself:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>A closure as a functional interface needs a hint.</strong> In a native image, Groovy turns a closure into a
+<code>Supplier</code> (as in <code>Grad.inference { &#8230;&#8203; }</code>) with a dynamic proxy, a path the JVM never takes. So the
+tracing run can&#8217;t record it, and the first build failed with a <code>MissingReflectionRegistrationError</code>.
+Two entries in the project&#8217;s own <code>reachability-metadata.json</code> fix it:</p>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="json">{
+  "reflection": [
+    { "type": { "proxy": ["java.util.function.Supplier"] } },
+    { "type": { "proxy": ["java.util.function.BiFunction"] } }
+  ]
+}</code></pre>
+</div>
+</div>
+</li>
+<li>
+<p><strong>Keep AWT out.</strong> When the sampler&#8217;s code could reach <code>BufferedImage</code> and <code>ImageIO</code>, the build bundled a
+dozen of AWT&#8217;s native libraries alongside the executable. So the sampler writes its PNG with a 40-line
+class using <code>java.util.zip</code>, and the helpers that use <code>BufferedImage</code> live in a separate class that the
+sampler doesn&#8217;t touch. (The viewer stays on the JVM: JavaFX in a native image usually means Gluon&#8217;s tooling.)</p>
+</li>
+<li>
+<p><strong>There&#8217;s no JIT to hide inefficient code.</strong> Writing the PNG one byte at a time through a
+<code>DeflaterOutputStream</code> took 900 ms in the image, against 130 ms on the JVM, where the JIT smooths it
+over. Filling a <code>byte[]</code> and writing it once takes 14 ms in the image and about 40 ms on the JVM.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_caveats">Caveats</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>jitNN is an alpha release, 0.1.0-alpha, and isn&#8217;t on Maven Central yet; the companion repo
+uses the jar from its GitHub release.</p>
+</li>
+<li>
+<p><code>groovy-fx</code> is part of Groovy 7, which isn&#8217;t released yet. Everything else, the native image included,
+runs on Groovy 6.0.1.</p>
+</li>
+<li>
+<p>The GPU runs need a TornadoVM SDK built for JDK 22+ (here with the Metal backend), and the JVM
+flags from its argfile. The companion repo&#8217;s Gradle build sets that up.
+The native image needs GraalVM for JDK 25 or later.</p>
+</li>
+<li>
+<p>The first run of a network on the GPU compiles its plan, which takes a second or two.
+After that, each step replays the compiled plan.</p>
+</li>
+<li>
+<p>In Groovy, <code>0xff000000</code> doesn&#8217;t fit in an <code>int</code>, so it&#8217;s a <code>Long</code>, and <code>0xff000000 | rgb</code>
+doesn&#8217;t match JavaFX&#8217;s <code>setArgb(int, int, int)</code>. Writing <code>0xff &lt;&lt; 24 | rgb</code> keeps it an <code>int</code>.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Justin&#8217;s project shows how far a diffusion model can be shrunk. Taking it to the JVM shows something
+else: the whole pipeline, from Parquet file to trained network to interactive app, fits comfortably in
+Groovy. Apache Parquet reads the photos, jitNN provides the layers, autograd and optimiser, TornadoVM runs
+each training step as one compiled plan on an Apple GPU, and groovy-fx turns the sampler into an app in a
+few dozen lines. Training takes 18 minutes, and each butterfly takes a few tens of milliseconds.</p>
+</div>
+<div class="paragraph">
+<p>And, in a nod to where the project started, the sampler also fits in a single native executable: no JDK,
+dynamic Groovy and all, starting in milliseconds and drawing butterflies on the GPU in just over a second.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>Justin McLean&#8217;s <a href="https://github.com/justinmclean/esp32-diffusion">esp32-diffusion</a>, whose README
+explains the half-butterfly, v-prediction and 8-bit tricks, and the trained model on
+<a href="https://huggingface.co/jmclean/esp32-diffusion">Hugging Face</a></p>
+</li>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-butterflies">groovy-butterflies</a> companion repo</p>
+</li>
+<li>
+<p><a href="https://github.com/beestream-ai/jitNN">jitNN</a> and its <a href="https://jitnn.readthedocs.io/en/latest/">documentation</a></p>
+</li>
+<li>
+<p><a href="https://www.tornadovm.org">TornadoVM</a>, the
+<a href="https://github.com/beehive-lab/TornadoVM/releases/tag/v8.2.0">TornadoVM 8.2.0 release</a>, and its guide to
+<a href="https://github.com/beehive-lab/TornadoVM/blob/master/LEYDEN_GRAALVM_NATIVE_IMAGE.md">Leyden, AppCDS and GraalVM native images</a></p>
+</li>
+<li>
+<p><a href="https://parquet.apache.org/">Apache Parquet</a> and <a href="https://github.com/apache/parquet-java">parquet-java</a></p>
+</li>
+<li>
+<p>The <a href="https://huggingface.co/datasets/huggan/smithsonian_butterflies_subset">Smithsonian butterflies dataset</a> on Hugging Face</p>
+</li>
+<li>
+<p><a href="groovy-tornadovm.html">Running Groovy on the GPU with TornadoVM</a></p>
+</li>
+<li>
+<p><a href="groovy-jupyter.html">groovy-jupyter</a>, which also uses jitNN</p>
+</li>
+</ul>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
