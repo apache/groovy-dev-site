@@ -376,7 +376,7 @@ which on the device lets their weights fit the 32 KB cache.</p>
 </div>
 </div>
 <div class="paragraph">
-<p>Default parameters, a <code>call</code> method (so a <code>Block</code> can be invoked as <code>b(h)</code>) and the <code>ch[0..&#8592;1]</code>
+<p>Default parameters, a <code>call</code> method (so a <code>Block</code> can be invoked as <code>b(h)</code>) and the <code>ch[0..&lt;-1]</code>
 range for "all but the last" keep it short. <code>child</code> registers a layer with the module, so its parameters are trained and saved.
 It is also why <code>conv3</code> uses <code>newConv</code> for the two halves of a split convolution:
 the <code>Sequential</code> registers those itself.</p>
@@ -495,27 +495,27 @@ stages, layouts and controls from a nested DSL, in the style of <code>SwingBuild
 <div class="listingblock">
 <div class="content">
 <pre class="prettyprint highlight"><code data-lang="groovy">def ui = SceneGraphBuilder.fxBuilder {
-    stage(id: 'window', title: 'Butterflies from noise', show: true, onCloseRequest: { System.exit(0) }) {
-        scene {
-            vbox(spacing: 10, padding: 16, alignment: 'CENTER', prefWidth: 400, style: '-fx-background-color: #1e1f24') {
-                label(id: 'caption', text: 'Loading...', textFill: 'white', font: 16)
-                imageView(id: 'view', fitWidth: 256, fitHeight: 256, smooth: true)
-                progressBar(id: 'progress', prefWidth: 256, progress: 0, style: '-fx-accent: #ffa500')
-                label(id: 'status', text: ' ', textFill: '#8c8e94')
-                hbox(id: 'strip', spacing: 3, alignment: 'CENTER', minHeight: 32)
-                gridPane(hgap: 10, vgap: 8, alignment: 'CENTER') {
-                    label('Network', row: 0, column: 0, textFill: 'white')
-                    choiceBox(id: 'network', items: networks.keySet().toList(), value: firstNetwork, row: 0, column: 1)
-                    label('Steps', row: 1, column: 0, textFill: 'white')
-                    choiceBox(id: 'steps', items: [5, 7, 10, 20], value: 10, row: 1, column: 1)
-                    label('Pause (ms)', row: 2, column: 0, textFill: 'white')
-                    slider(id: 'pause', min: 0, max: 400, value: 150, showTickLabels: true, majorTickUnit: 100, row: 2, column: 1)
-                    checkBox(id: 'sameSeed', text: 'Same seed', textFill: 'white', row: 3, column: 1)
-                }
-                button(id: 'again', text: 'Draw another', defaultButton: true)
-            }
+  stage(id: 'window', title: 'Butterflies from noise', show: true, onCloseRequest: { System.exit(0) }) {
+    scene {
+      vbox(spacing: 10, padding: 16, alignment: 'CENTER', prefWidth: 400, style: '-fx-background-color: #1e1f24') {
+        label(id: 'caption', text: 'Loading...', textFill: 'white', font: 16)
+        imageView(id: 'view', fitWidth: 256, fitHeight: 256, smooth: true)
+        progressBar(id: 'progress', prefWidth: 256, progress: 0, style: '-fx-accent: #ffa500')
+        label(id: 'status', text: ' ', textFill: '#8c8e94')
+        hbox(id: 'strip', spacing: 3, alignment: 'CENTER', minHeight: 32)
+        gridPane(hgap: 10, vgap: 8, alignment: 'CENTER') {
+          label('Network', row: 0, column: 0, textFill: 'white')
+          choiceBox(id: 'network', items: networks.keySet().toList(), value: firstNetwork, row: 0, column: 1)
+          label('Steps', row: 1, column: 0, textFill: 'white')
+          choiceBox(id: 'steps', items: [5, 7, 10, 20], value: 10, row: 1, column: 1)
+          label('Pause (ms)', row: 2, column: 0, textFill: 'white')
+          slider(id: 'pause', min: 0, max: 400, value: 150, showTickLabels: true, majorTickUnit: 100, row: 2, column: 1)
+          checkBox(id: 'sameSeed', text: 'Same seed', textFill: 'white', row: 3, column: 1)
         }
+        button(id: 'again', text: 'Draw another', defaultButton: true)
+      }
     }
+  }
 }</code></pre>
 </div>
 </div>
@@ -539,7 +539,7 @@ hands the new guess to the JavaFX application thread:</p>
         strip.children[step - 1].image = img
         progress.progress = step / n
     }
-    if (wait) Thread.sleep(wait)
+    if (wait) sleep(wait)
 }</code></pre>
 </div>
 </div>
@@ -547,8 +547,8 @@ hands the new guess to the JavaFX application thread:</p>
 <p><code>butterfly</code> mirrors the left half into a 64&#215;64 JavaFX <code>WritableImage</code>.
 <code>Grad.inference</code> tells jitNN not to keep anything for training.
 The pause is there so you can watch: without it, the network takes about 38 ms
-for all 10 steps on the M4 Pro&#8217;s GPU, against Justin&#8217;s 3.2 seconds per butterfly
-on the CoreS3 (including drawing the screen there).</p>
+for all 10 steps on the M4 Pro&#8217;s GPU using float32, against Justin&#8217;s 3.2 seconds per butterfly
+on the CoreS3 using 8-bit arithmetic (including drawing the screen there).</p>
 </div>
 <div class="paragraph">
 <p><span class="image"><img src="./img/groovy_butterflies_viewer.png" alt="The groovy-fx app: a butterfly, an orange progress bar, a strip of ten step-by-step guesses, and controls for network, steps, pause and seed" width="400"></span></p>
