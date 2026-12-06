@@ -80,7 +80,7 @@
 </blockquote>
 </div>
 <div class="paragraph">
-<p><span class="image"><img src="./img/groovy_butterflies_forming.png" alt="Three rows of butterflies, each row showing the network&#8217;s guess after each of ten steps: a blurry brown shape that sharpens into a detailed butterfly" width="800"></span></p>
+<p><span class="image"><img src="./img/groovy_butterflies_card.png" alt="The groovy-fx app beside three rows of butterflies sharpening step by step from a blur, with 18 minutes to train, 38 ms per butterfly and a 1.1 second native image" width="800"></span></p>
 </div>
 <div class="paragraph">
 <p>Justin McLean&#8217;s <a href="https://github.com/justinmclean/esp32-diffusion">esp32-diffusion</a> project
@@ -179,9 +179,14 @@ to the next, slightly less noisy, point on the schedule:</p>
 </div>
 <div class="paragraph">
 <p>Here, <code>alphasBar(t)</code> is the cosine schedule: how much of the picture is left at time <code>t</code>.
-The <code>onStep</code> closure sees each step&#8217;s guess. That&#8217;s what the image at the top of this post shows:
-three butterflies, one per row, with the guess after each of the ten steps. The first guess is
-a blurry average butterfly; by the third or fourth step the network has settled on one.</p>
+The <code>onStep</code> closure sees each step&#8217;s guess. Here are three butterflies, one per row,
+with the guess after each of the ten steps:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/groovy_butterflies_forming.png" alt="Three rows of butterflies, each row showing the network&#8217;s guess after each of ten steps: a blurry brown shape that sharpens into a detailed butterfly" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>The first guess is a blurry average butterfly; by the third or fourth step the network has settled on one.</p>
 </div>
 <div class="paragraph">
 <p>The sampler is plain Groovy over <code>float[]</code> arrays. It works with any network that maps a noisy picture and
@@ -554,7 +559,7 @@ on the CoreS3 using 8-bit arithmetic (including drawing the screen there).</p>
 <p><span class="image"><img src="./img/groovy_butterflies_viewer.png" alt="The groovy-fx app: a butterfly, an orange progress bar, a strip of ten step-by-step guesses, and controls for network, steps, pause and seed" width="400"></span></p>
 </div>
 <div class="paragraph">
-<p>The strip under the progress bar keeps each step&#8217;s guess, as in the image at the top of this post.
+<p>The strip under the progress bar keeps each step&#8217;s guess, like the rows of guesses we saw earlier.
 With "Same seed" ticked, you can switch networks or step counts and compare them on the same noise.
 Justin found that 10 steps give butterflies you can&#8217;t tell apart from 20; with 5 they&#8217;re slightly softer.</p>
 </div>
