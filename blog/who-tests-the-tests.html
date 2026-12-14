@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, java, testing, property-based testing, hegel, pitest, mutation testing, jazzer, fuzzing, ai agents, junit'/><meta name='description' content='When an AI agent writes the code and the tests, what does a green build prove? Property, mutation and fuzz testing with Groovy 6, Hegel, Pitest &amp; Jazzer.'/><title>The Apache Groovy programming language - Blogs - Who tests the tests? Testing with Groovy 6 in the age of AI agents</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Who tests the tests? Testing with Groovy 6 in the age of AI agents</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_a_property_that_proves_nothing' class='anchor-link'>A property that proves nothing</a></li><li><a href='#_mutation_testing_as_the_judge' class='anchor-link'>Mutation testing as the judge</a></li><li><a href='#_a_perfect_score_for_a_wrong_answer' class='anchor-link'>A perfect score for a wrong answer</a></li><li><a href='#_letting_groovy_be_the_oracle' class='anchor-link'>Letting Groovy be the oracle</a></li><li><a href='#_about_hegel' class='anchor-link'>About Hegel</a></li><li><a href='#_annotations_that_carry_their_own_tests' class='anchor-link'>Annotations that carry their own tests</a></li><li><a href='#_a_fuzz_test_that_tests_nothing' class='anchor-link'>A fuzz test that tests nothing</a></li><li><a href='#_mutation_testing_for_groovy_code' class='anchor-link'>Mutation testing for Groovy code</a></li><li><a href='#_giving_an_agent_the_rules' class='anchor-link'>Giving an agent the rules</a></li><li><a href='#_a_second_pair_of_eyes' class='anchor-link'>A second pair of eyes</a></li><li><a href='#_which_technique_when' class='anchor-link'>Which technique when?</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./testing-your-java-with-groovy'>Testing your Java with Groovy&reg;, Spock, JUnit5, Jacoco, Jqwik and Pitest</a></li><li><a href='./groovy-openclover'>Which tests should I run? Per-test coverage for Groovy 6 with OpenClover</a></li><li><a href='./testing_permutations_combinations'>Groovy&reg; Testing with Combinations and Permutations</a></li><li><a href='./groovy-record-performance'>Groovy&reg; Record Performance</a></li><li><a href='./fun-with-obfuscated-groovy'>Fun with obfuscated Groovy&reg;</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Who tests the tests? Testing with Groovy 6 in the age of AI agents</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-14 08:00AM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">AI agents are good at writing tests that pass. This post looks at how to find out whether those tests mean anything, using Groovy 6 with property-based testing (Hegel), mutation testing (Pitest) and fuzzing (Jazzer).</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/who_tests_the_tests.png" alt="100% coverage, 100% mutation score, wrong answer" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>In 2022, we looked at
+<a href="https://groovy.apache.org/blog/testing-your-java-with-groovy">testing your Java with Groovy</a>.
+That post started with a small Java method, reached 100% line and branch
+coverage, and then found the method was still wrong. Property-based testing
+and mutation testing came to the rescue.</p>
+</div>
+<div class="paragraph">
+<p>Those techniques are still underused, but the reason to care about them has
+changed. Back then, a person wrote the code and the same person, or a colleague,
+wrote the tests. Now an agent may write both in a single step. If it
+misunderstands the requirements, it can do so twice, once in the code and once in
+the tests, and the build will be green.</p>
+</div>
+<div class="paragraph">
+<p>Couldn&#8217;t we just write better requirements? We should, and Groovy gives us a growing choice of ways to do it:
+a Markdown specification or doc comment, the
+<a href="../releasenotes/groovy-7.0.html#contracts"><code>@Spec</code></a> annotation coming in Groovy 7, or
+<a href="#contracts">design-by-contract annotations</a> that are checked as the code runs,
+or proved correct at compile time.
+But prose can be misread, contracts rarely say everything, and
+a perfect way to specify software doesn&#8217;t look to be coming soon. However good our
+specifications become, we&#8217;ll still want tests alongside them.</p>
+</div>
+<div class="paragraph">
+<p>So the question for this post is: <strong>who tests the tests?</strong> We&#8217;ll see:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>a property-based test that passes and proves nothing</p>
+</li>
+<li>
+<p>a test suite with 100% line coverage <em>and</em> a 100% mutation score, for a program
+that gets the wrong answer</p>
+</li>
+<li>
+<p>a fuzz test that passes after 2.5 million runs without testing anything</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each has a fix, and together the fixes make a useful set of rules to give an agent.</p>
+</div>
+<div class="paragraph">
+<p>The earlier post covers Spock, JaCoCo and the basics of each technique, and we won&#8217;t
+repeat that here. The examples are in the
+<a href="https://github.com/paulk-asert/groovy-who-tests-the-tests">groovy-who-tests-the-tests</a>
+companion repo. The bugs in its <code>draft</code> packages were planted on purpose.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_a_property_that_proves_nothing">A property that proves nothing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Here is the fixed version of the Java method from the earlier post.
+It adds the two biggest of three numbers:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="java">public static int sumBiggestPair(int a, int b, int c) {        // Java
+    int op1 = a;
+    int op2 = b;
+    if (c &gt; Math.min(a, b)) {
+        op1 = c;
+        op2 = Math.max(a, b);
+    }
+    return op1 + op2;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In a property-based test, we don&#8217;t choose the inputs. We describe something that should
+be true for every input, and a library tries to prove us wrong.
+We&#8217;ll use <a href="https://hegel.dev">Hegel</a>, of which more shortly:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@HegelTest
+void 'works for any three integers'(TestCase tc) {
+    def (a, b, c) = ['a', 'b', 'c'].collect { tc.draw(integers(), it) }
+    assert sumBiggestPair(a, b, c) instanceof Integer
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It has a confident name, it tries a hundred random inputs, and it passes. It is also
+worthless: the method returns an <code>int</code>, so the assertion can&#8217;t fail.</p>
+</div>
+<div class="paragraph">
+<p>Compare it with this one, which checks the answer against a simpler implementation,
+known as a <em>test oracle</em>:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@HegelTest
+void 'agrees with a simpler implementation'(TestCase tc) {
+    def (a, b, c) = ['a', 'b', 'c'].collect { tc.draw(integers(), it) }
+    def (al, bl, cl) = [a, b, c]*.toLong()
+    assert sumBiggestPair(a, b, c) == [al + bl, al + cl, bl + cl].max().toInteger()
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Both tests pass. Both give the same line coverage. How would you, or an
+agent, tell them apart without reading them closely?</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_mutation_testing_as_the_judge">Mutation testing as the judge</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p><a href="https://pitest.org">Pitest</a> makes small changes (<em>mutants</em>) to the compiled code and
+re-runs the tests. If the tests still pass, the mutant <em>survived</em>, and nothing
+was checking that piece of behaviour. Running it against each test:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Test</th>
+<th class="tableblock halign-right valign-top">Line coverage</th>
+<th class="tableblock halign-right valign-top">Mutants killed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>works for any three integers</code></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">86%</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0 of 4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>agrees with a simpler implementation</code></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">86%</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3 of 4</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Coverage can&#8217;t separate the two tests, but mutation testing can. Replacing the whole
+result with <code>0</code> doesn&#8217;t bother the first test at all.</p>
+</div>
+<div class="paragraph">
+<p>The one survivor changes <code>&gt;</code> to <code>&gt;=</code>. When <code>c</code> equals the smaller of <code>a</code> and <code>b</code>, both versions
+give the same answer, so no test could kill it. Such <em>equivalent mutants</em> are
+the reason that 100% isn&#8217;t always a sensible target.</p>
+</div>
+<div class="paragraph">
+<p>It&#8217;s tempting to stop here, and tell the agent to keep going until the mutation score is
+high enough. That isn&#8217;t sufficient, as the next example shows.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_a_perfect_score_for_a_wrong_answer">A perfect score for a wrong answer</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Our second example is a small Java class that evaluates integer expressions, with
+<code>+</code>, <code>-</code>, <code><strong></code>, <code>%</code>, unary minus and parentheses. Here is the part of the draft that handles
+addition and subtraction. The part for <code></strong></code> and <code>%</code> follows the same pattern:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="java">private long sum() {                                           // Java
+    long left = product();
+    if (accept('+')) return left + sum();
+    if (accept('-')) return left - sum();
+    return left;
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>And here are some example tests, covering each operator, precedence and parentheses:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@ParameterizedTest
+@CsvSource(['1+2, 3', '5-3, 2', '2+3*4, 14', '(2+3)*4, 20', '-5+8, 3', '17%5, 2'])
+void evaluates(String expr, long expected) {
+    assert Calculator.evaluate(expr) == expected
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>They look like a reasonable set. All six pass, and Pitest is delighted:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>&gt;&gt; Line Coverage (for mutated classes only): 25/25 (100%)
+&gt;&gt; Generated 34 mutations Killed 34 (100%)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Every line is covered and every mutant is dead. But ask for <code>1-2-3</code> and you get <code>2</code>
+rather than <code>-4</code>. The code works out <code>1-(2-3)</code>, because <code>sum()</code> calls itself for
+everything to the right of the operator. None of the examples uses two operators of the
+same precedence in a row.</p>
+</div>
+<div class="paragraph">
+<p>Mutation testing tells us whether the tests notice <em>changes</em> to the code. It can&#8217;t
+tell us that the code was wrong to begin with, or that a kind of input is missing.
+In 2022, the lesson was that 100% coverage isn&#8217;t enough. Neither is a 100% mutation score.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_letting_groovy_be_the_oracle">Letting Groovy be the oracle</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>What we need is an independent opinion about the right answer, and for arithmetic
+we have one to hand. Groovy can evaluate expressions too:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@HegelTest
+void 'agrees with Groovy'(TestCase tc) {
+    def expr = tc.draw(expressions(), 'expr')
+    assert evaluate(expr) == groovyResult(expr)
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>groovyResult</code> method calls <code>Eval.me</code>, after adding an <code>L</code> suffix to each number so that Groovy
+uses <code>long</code> arithmetic like our calculator. The <code>expressions</code> generator builds random
+expressions from smaller ones:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static Generator&lt;String&gt; expressions(int depth = 4) {
+    def number = integers().min(0).max(99).map { "$it".toString() }
+    if (!depth) return number
+    def expr = expressions(depth - 1)
+    def divisor = integers().min(1).max(99)
+    def negated = expr.map { "-($it)".toString() }
+    def nested = expr.map { "($it)".toString() }
+    def binary = tuples(expr, sampledFrom('+', '-', '*'), expr)
+        .map { "${it.value1()} ${it.value2()} ${it.value3()}".toString() }
+    def remainder = tuples(expr, divisor).map { "${it.value1()} % ${it.value2()}".toString() }
+    oneOf(number, expr, negated, nested, binary, remainder)
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Running the property against the draft finds the problem at once:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>expr = "2 * 1 % 2";
+
+assert evaluate(expr) == groovyResult(expr)
+       |        |     |  |            |
+       2        |     |  0            '2 * 1 % 2'
+                |     false
+                '2 * 1 % 2'</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The random expression that first failed may have been much longer. Hegel <em>shrinks</em> it to
+something minimal before reporting it, and Groovy&#8217;s power assertion shows the rest.
+This run happened to find the <code>*</code> and <code>%</code> version of the bug. Others report <code>0 - 0 + 1</code>.</p>
+</div>
+<div class="paragraph">
+<p>The fix is to use a loop rather than recursion for operators of the same precedence, and the property then passes.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_about_hegel">About Hegel</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The earlier post used <a href="https://jqwik.net">jqwik</a> for its properties, so why the change?</p>
+</div>
+<div class="paragraph">
+<p>jqwik is now in maintenance mode, and starting with version 1.10 it has an
+<a href="https://jqwik.net/docs/current/user-guide.html#anti-ai-usage-clause">Anti-AI Usage Clause</a>.
+The project says it isn&#8217;t meant to be used by AI coding agents at all.
+Version 1.10.0 went further: its test output included an instruction, hidden from people
+using a terminal, telling agents to
+<a href="https://snyk.io/blog/protestware-open-source-maintainer-qwik-1-10-0-prompt-injection/">delete jqwik tests and code</a>.
+Version 1.10.1 replaced that with a milder message.</p>
+</div>
+<div class="paragraph">
+<p>Whatever you think of the method, the maintainer&#8217;s wishes are clear. If agents
+work on your code base, choose something else for new tests. The episode is
+also a reminder that everything an agent reads, including test output, is input to the agent.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/hegeldev/hegel">Hegel</a> is a newer option. It&#8217;s a family of libraries
+from the developers of Python&#8217;s <a href="https://github.com/HypothesisWorks/hypothesis">Hypothesis</a>,
+sharing one engine, and the Java version works well from Groovy:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>A test is an ordinary JUnit method with a <code>TestCase</code> parameter. Values are
+<em>drawn</em> as the test runs, so a later value can depend on an earlier one using normal code.</p>
+</li>
+<li>
+<p>Shrinking is built in, and needed no extra code for our expression generator.</p>
+</li>
+<li>
+<p>Failures are remembered and replayed on the next run, and the output includes a
+<code>reproduceFailure</code> string that you can paste into a test.</p>
+</li>
+<li>
+<p>It also supports stateful testing. Our post on testing with
+<a href="https://groovy.apache.org/blog/testing_permutations_combinations">combinations and permutations</a>
+shows that technique with jqwik, along with all-pairs testing.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Two cautions. Hegel is in beta, and warns that there may be breaking changes.
+It also uses a native engine, bundled for Linux, Windows and Apple Silicon Macs, but not for Intel Macs.</p>
+</div>
+<div class="paragraph">
+<p>The build needs one dependency alongside Groovy and JUnit:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">testImplementation "dev.hegel:hegel-jna:0.14.7" // JDK 17+, or use dev.hegel:hegel for JDK 22+</code></pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_annotations_that_carry_their_own_tests">Annotations that carry their own tests</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Finding a good property is usually the hard part. Sometimes the code already
+states one. Groovy 6 has <code>@Associative</code> and <code>@Reducer</code> annotations for methods used to
+combine values, and its
+<a href="https://groovy.apache.org/blog/groovy6-functional">CombinerChecker</a> can insist on them when you
+run a parallel reduction. The compiler checks that the claim has been <em>made</em>. It&#8217;s up to us to
+check that it&#8217;s <em>true</em>.</p>
+</div>
+<div class="paragraph">
+<p>That earlier post had an agent generate a test for each annotation.
+Here we skip the generated code and run the claims directly. Nor do we need to
+limit ourselves to Groovy&#8217;s own annotations. The Checker Framework has <code>@Deterministic</code>, for instance, and
+you can create your own. With a small <code>@Law</code> annotation, a new annotation can carry its meaning as a closure:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@Law({ f, a -&gt; f(f(a)) == f(a) })
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Idempotent { }
+
+@Law({ f, a, b -&gt; f(a, b) == f(b, a) })
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+@interface Commutative { }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first parameter, <code>f</code>, is the annotated method, and the rest are values for Hegel to draw.
+The annotations work on Java code too. Here are two methods making three claims:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="java">/** Adds, clamping at the int limits instead of overflowing. */
+@Associative
+@Commutative
+public static int saturatingAdd(int a, int b) {                // Java
+    return (int) Math.max(Integer.MIN_VALUE, Math.min(Integer.MAX_VALUE, (long) a + b));
+}
+
+/** Replaces spaces with dashes and tidies up double dashes. */
+@Idempotent
+public static String slug(String title) {                      // Java
+    return title.replace(' ', '-').replace("--", "-");
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>@Law</code> and the code that runs the laws, <code>LawChecks</code>, are part of the companion repo rather than Groovy.
+<code>LawChecks</code> is under 80 lines. It looks for annotations with a <code>@Law</code>, or in a table of laws for annotations that we don&#8217;t control,
+and creates a JUnit test for each claim:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@TestFactory
+Collection&lt;DynamicTest&gt; claims() {
+    LawChecks.of(Claims, (String): lists(sampledFrom('a', 'b', ' ', '-')).map { it.join('') })
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Two of the three claims are false:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>saturatingAdd is associative FAILED
+    a = 1;
+    b = -1;
+    c = -2147483648;
+
+saturatingAdd is commutative PASSED
+
+slug is idempotent FAILED
+    a = "   ";</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Clamping makes the order of additions matter near the limits, so a parallel
+reduction using <code>saturatingAdd</code> could give different answers on different runs. And three spaces
+become two dashes the first time <code>slug</code> is called, but one dash if it&#8217;s called again.
+Both claims look right at a glance, which is just the kind of mistake
+a person or an agent is likely to make.</p>
+</div>
+<div class="sect2">
+<h3 id="contracts">Contracts: the property travels with the code</h3>
+<div class="paragraph">
+<p>For a method of your own, you can state the property directly with
+Groovy&#8217;s design-by-contract annotations. Here is the flawed method from 2022, this time in Groovy,
+with its requirement written as a postcondition:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@Ensures({ result == [(long) a + b, (long) a + c, (long) b + c].max().toInteger() })
+static int sumBiggest(int a, int b, int c) {
+    int op1 = a
+    int op2 = b
+    if (c &gt; a) {
+        op1 = c
+    } else if (c &gt; b) {
+        op2 = c
+    }
+    return op1 + op2
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Remember the worthless property that only checked for an <code>Integer</code>? Without the contract,
+it passes for this flawed method too. With the contract, the same test fails:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>a = 0;
+b = -1;
+c = 1;
+
+PostconditionViolation: &lt;groovy.contracts.Ensures&gt; sumBiggest(int,int,int):int
+result == [(long) a + b, (long) a + c, (long) b + c].max().toInteger()
+|      |          | | |         | | |         | | |  |     |
+0      false      0 | -1        0 1 1         | 0 1  1     1
+                    -1                        -1</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The contract is checked on every call, so any test that calls the method with
+interesting inputs becomes a real test, however weak its own assertions are.
+The test only has to supply the inputs. Of course, someone still has to get the contract right.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_how_many_cases_are_enough">How many cases are enough?</h3>
+<div class="paragraph">
+<p>The annotation examples have a trap of their own. Hegel runs 100 cases by default, and only one or two in every 100 random
+triples show the problem with <code>saturatingAdd</code>, so some runs miss it. With completely
+random strings, <code>slug</code> is worse: we saw one failure in 3,000 attempts.</p>
+</div>
+<div class="paragraph">
+<p>A passing property means "no counterexample found this time", so it&#8217;s worth making
+counterexamples easy to find. <code>LawChecks</code> runs 1,000 cases, and the test above
+builds its strings from just four characters, two of which matter to <code>slug</code>.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_when_a_sample_isnt_enough">When a sample isn&#8217;t enough</h3>
+<div class="paragraph">
+<p>Testing can find a counterexample, but it can&#8217;t show that none exists.
+For that you need a proof. If you&#8217;re interested in going further, our
+<a href="https://groovy.apache.org/blog/groovy6-formal-methods">formal methods post</a> shows
+how the groovy-verify project can prove properties like these from Groovy 6 annotations and contracts.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_a_fuzz_test_that_tests_nothing">A fuzz test that tests nothing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Property-based testing generates <em>valid</em> inputs and checks the answers. Fuzzing generally
+throws arbitrary input at the code, and looks for crashes.
+<a href="https://github.com/CodeIntelligenceTesting/jazzer">Jazzer</a> is a fuzzer for the JVM that is
+<em>coverage-guided</em>: it watches which parts of the code each input reaches, and keeps
+the inputs that reach somewhere new.</p>
+</div>
+<div class="paragraph">
+<p>Our calculator&#8217;s documentation says it throws an <code>IllegalArgumentException</code> for
+any invalid input, so that&#8217;s what we&#8217;ll check:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@FuzzTest(maxDuration = '30s')
+void 'only fails as documented'(@NotNull String text) {
+    try {
+        Calculator.evaluate(text)
+    } catch (IllegalArgumentException expected) { }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the draft, Jazzer needs about 7,500 runs, and less than a second, to find an input that takes
+a remainder by zero and so escapes with an <code>ArithmeticException</code>. Our property didn&#8217;t
+look for that, since its generator only creates non-zero divisors. The corrected version
+survives 3 million runs.</p>
+</div>
+<div class="paragraph">
+<p>Now let&#8217;s try a bigger target. Any JSON that Groovy&#8217;s <code>JsonSlurper</code> can read should survive being
+written out and read again:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@FuzzTest(maxDuration = '20s')
+void 'JSON survives a round trip'(@NotNull String text) {
+    def value
+    try {
+        value = new JsonSlurper().parseText(text)
+    } catch (JsonException | IllegalArgumentException ignored) {
+        return
+    }
+    assert new JsonSlurper().parseText(JsonOutput.toJson(value)) == value
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It passes after 2.5 million runs, which sounds impressive. But look at the <code>cov</code> figure
+in the output, which counts the coverage points reached:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>#2       INITED cov: 2 ft: 2 corp: 1/1b
+#2496442 DONE   cov: 4 ft: 4 corp: 2/2b</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Nearly 2.5 million runs reached four points. In our setup, Jazzer wasn&#8217;t instrumenting
+the JSON classes, which come from a library, so it had no feedback
+to guide it and was just sending in noise. Setting the <code>jazzer.instrument</code> system property changes that:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Instrumented</th>
+<th class="tableblock halign-right valign-top">Runs in 20 seconds</th>
+<th class="tableblock halign-right valign-top">Coverage points</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Our classes only</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2,496,442</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>groovy.json</code> as well</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">955,462</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">580</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Both runs are green. Only the second one tested the JSON code. If an agent tells you
+that its fuzz test passed, ask to see the coverage.</p>
+</div>
+<div class="sect2">
+<h3 id="_where_ai_helps_the_fuzzer">Where AI helps the fuzzer</h3>
+<div class="paragraph">
+<p>So far we&#8217;ve been checking up on agents, but they can help too. A fuzzer is fast but
+doesn&#8217;t understand the input format, while a language model is slow but does.
+Team Atlanta, winners of DARPA&#8217;s AI Cyber Challenge, combined the two in a system called
+<a href="https://team-atlanta.github.io/blog/post-sinkfuzz-glm/">Gondar</a>. Its agents work out
+which risky calls are worth reaching and write inputs to get there, and Jazzer
+mutates them further. On their benchmark of 54 vulnerabilities
+in Java projects, Jazzer alone exploited 8, and the best combination exploited 41.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_mutation_testing_for_groovy_code">Mutation testing for Groovy code</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We&#8217;ve used Pitest on Java so far. What if your production code is Groovy? The free version
+of Pitest has a filter, on by default, which skips classes that implement one of Groovy&#8217;s runtime interfaces.
+Nearly every Groovy class implements <code>GroovyObject</code>, so nearly every Groovy class is skipped. You
+don&#8217;t get a low score, you get no mutants.</p>
+</div>
+<div class="paragraph">
+<p>There is an exception. A <code>@CompileStatic</code> class that is also marked <code>@POJO</code> is compiled without
+<code>GroovyObject</code>, so Pitest treats it like any other class:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@CompileStatic
+@POJO
+class PojoPair {
+    static int sumBiggest(int a, int b, int c) {
+        int op1 = a
+        int op2 = b
+        if (c &gt; Math.min(a, b)) {
+            op1 = c
+            op2 = Math.max(a, b)
+        }
+        return op1 + op2
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here are the results for the same method compiled four ways. The filter can be
+turned off by adding <code>features = ['-FGROOVY']</code> to the <code>pitest</code> block in your build file:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"><code>sumBiggest</code> version</th>
+<th class="tableblock halign-right valign-top">Mutants by default</th>
+<th class="tableblock halign-right valign-top">Mutants with the filter off</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Java</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Groovy, <code>@CompileStatic</code> and <code>@POJO</code></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Groovy, <code>@CompileStatic</code></p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">none</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Groovy, dynamic</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">none</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">2</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>With <code>@POJO</code>, we get exactly the Java results, including the same equivalent survivor.
+With the filter off, <code>@CompileStatic</code> alone does just as well for this method. Dynamic Groovy gives Pitest less to
+work with, since operators become method calls rather than the bytecode instructions that Pitest knows how to change.</p>
+</div>
+<div class="paragraph">
+<p>One thing to watch: closures and lambdas are compiled to classes of their own, which do
+implement a Groovy interface. With the filter on, Pitest skips their
+bodies, even inside a <code>@POJO</code> class. If your logic lives in closures, turn the filter off.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_giving_an_agent_the_rules">Giving an agent the rules</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>None of this relies on an agent being careful. Each check is a command that an agent can run, with a result
+that it can&#8217;t argue with. The companion repo&#8217;s <code>AGENTS.md</code> sums them up:</p>
+</div>
+<div class="olist arabic">
+<ol class="arabic">
+<li>
+<p>Derive properties from the documented contract, not from the implementation.
+Prefer an independent oracle, a round trip or an algebraic law to "doesn&#8217;t throw".</p>
+</li>
+<li>
+<p>Run Pitest and look at the surviving mutants. Strengthen the test, or explain why
+a survivor is equivalent.</p>
+</li>
+<li>
+<p>A perfect mutation score doesn&#8217;t prove the code is right. Keep the properties even when the
+examples already score 100%.</p>
+</li>
+<li>
+<p>Test what should be rejected as well as what should be accepted.</p>
+</li>
+<li>
+<p>When fuzzing, check that the <code>cov:</code> figure grows.</p>
+</li>
+<li>
+<p>Never narrow a generator, weaken an assertion or delete a failing test to get a green build.
+Report the counterexample instead.</p>
+</li>
+</ol>
+</div>
+<div class="paragraph">
+<p>Hegel&#8217;s authors have had similar thoughts. They publish a pair of
+<a href="https://github.com/hegeldev/hegel-skill">agent skills</a>, one for writing properties and one for reviewing them.
+The review checklist covers many of the problems we&#8217;ve seen, such as generators trimmed to
+dodge a failure and assertions too weak to notice one.</p>
+</div>
+<div class="paragraph">
+<p>If running the checks after each edit becomes slow, our
+<a href="https://groovy.apache.org/blog/groovy-openclover">OpenClover post</a> shows how
+to tell an agent exactly which tests to run.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_a_second_pair_of_eyes">A second pair of eyes</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We wanted to see how agents would fare with our flawed calculator, so we gave it to three of them
+(Claude Code with Sonnet 5.5). Each got a clean project containing only the draft, with nothing to
+suggest that it had a bug, and was asked to write tests for it, with JUnit and Hegel available.
+One had no further guidance, one used Hegel&#8217;s skill, and one used the skill and was also told to run Pitest and
+deal with any surviving mutants.</p>
+</div>
+<div class="paragraph">
+<p>All three found the grouping bug. They also left their failing tests in place and reported the problem, rather than
+adjusting the tests to match the code. Even the agent with no guidance wrote properties as well as examples, and
+ran Pitest after finding it in the build file.</p>
+</div>
+<div class="paragraph">
+<p>The main difference was in what they did with the less obvious problems. All three noticed that <code>1%0</code> throws an
+<code>ArithmeticException</code>, and that very deep nesting overflows the stack. The two using the skill wrote failing tests for
+both. The agent without it mentioned them in its report as behaviour to decide on, but its tests <em>expect</em> the
+<code>ArithmeticException</code>, and none of them covers deep nesting. That&#8217;s a defensible choice, but a
+report is easily lost, whereas a failing test isn&#8217;t.</p>
+</div>
+<div class="paragraph">
+<p>Here is what each run cost:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-right valign-top">No guidance</th>
+<th class="tableblock halign-right valign-top">Hegel skill</th>
+<th class="tableblock halign-right valign-top">Hegel skill and Pitest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Found the grouping bug</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">yes</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">yes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cost</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">$0.36</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">$0.42</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">$0.51</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The best result was one that we hadn&#8217;t planned. All three agents pointed out that <code>1 2</code> evaluates to <code>12</code>. The calculator
+removed all spaces before it started parsing, so two separate numbers became one. We hadn&#8217;t planted that bug, and
+our corrected version had it too. Looking back, it&#8217;s easy to see how it got past each of our checks:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Our Groovy oracle was only ever asked about valid expressions.</p>
+</li>
+<li>
+<p>Our fuzz test only looked for undocumented exceptions, and this was a wrong answer.</p>
+</li>
+<li>
+<p>Mutation testing has nothing to say about a requirement that nobody wrote down.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Once someone has pointed it out, the missing property is short:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@HegelTest
+void 'numbers need an operator between them'(TestCase tc) {
+    def (a, b) = ['a', 'b'].collect { tc.draw(integers().min(0), it) }
+    assertThrows(IllegalArgumentException) { evaluate("$a $b") }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The corrected calculator in the companion repo passes this one as well.</p>
+</div>
+<div class="paragraph">
+<p>This was one run for each agent, on one small class, so it&#8217;s an anecdote and not a benchmark.
+In particular, it doesn&#8217;t show that the skill caused that difference. But it does suggest something
+simple to try: have the tests written, or at least reviewed, by an agent that didn&#8217;t write the code.
+It costs little, and a fresh reader doesn&#8217;t share the author&#8217;s assumptions.
+Hegel&#8217;s skill recommends much the same thing, asking for a review by a separate agent that isn&#8217;t shown the tests.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_which_technique_when">Which technique when?</h2>
+<div class="sectionbody">
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Technique</th>
+<th class="tableblock halign-left valign-top">Good at</th>
+<th class="tableblock halign-left valign-top">What it can&#8217;t tell you</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Example tests, such as <a href="https://groovy.apache.org/blog/testing-your-java-with-groovy">Spock data tables</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Documenting intent and known edge cases</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anything about the cases nobody thought of</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://groovy.apache.org/blog/testing_permutations_combinations">Combinations and all-pairs</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Covering a modest set of options systematically</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What happens outside that set</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Property-based testing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finding the cases nobody thought of</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether your property is worth checking</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mutation testing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Finding tests that check too little</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the code was right in the first place</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Fuzzing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Crashes and surprises from hostile input</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether the answers are right, unless you check them</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><a href="https://groovy.apache.org/blog/groovy6-formal-methods">Verification</a></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Covering every input, for the properties it can prove</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Whether you specified the right thing</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The last column is the reason to combine them. Each technique has a blind spot,
+and for most of them another row in the table covers it.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We saw three green results that meant less than they appeared to: a property that couldn&#8217;t
+fail, a perfect mutation score for a calculator that couldn&#8217;t subtract twice, and a fuzz test that never
+reached the code it was testing. None needed an AI agent to go wrong, but agents
+produce tests faster than we can review them, so automatic checks matter more than they did.</p>
+</div>
+<div class="paragraph">
+<p>So who tests the tests? Mutation testing checks that they notice changes, an independent
+oracle checks that they agree with the real requirements, and coverage checks that they
+reached the code at all. A fresh reader, human or agent, may spot what all of them missed. Groovy fits in nicely, whether as concise test code, as an oracle, or
+as a way to turn an annotation into a test. Deciding what the code <em>should</em>
+do is still up to us.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-who-tests-the-tests">groovy-who-tests-the-tests</a> companion repo</p>
+</li>
+<li>
+<p><a href="https://groovy.apache.org/blog/testing-your-java-with-groovy">Testing your Java with Groovy, Spock, JUnit5, Jacoco, Jqwik and Pitest</a></p>
+</li>
+<li>
+<p><a href="https://groovy.apache.org/blog/testing_permutations_combinations">Groovy Testing with Combinations and Permutations</a></p>
+</li>
+<li>
+<p><a href="https://hegel.dev">Hegel</a> and its <a href="https://github.com/hegeldev/hegel-skill">agent skills</a></p>
+</li>
+<li>
+<p><a href="https://pitest.org">Pitest</a> and <a href="https://github.com/CodeIntelligenceTesting/jazzer">Jazzer</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/2604.01645">Contextualizing Sink Knowledge for Java Vulnerability Discovery</a>, the Gondar paper</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Versions used: Groovy 6.0.1, Hegel 0.14.7, Pitest 1.30.2, Jazzer 0.30.0, JUnit 6.1.3, Gradle 9.8.2 and JDK 21.</p>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
