@@ -147,7 +147,7 @@
 <strong>Last modification</strong>
 </td>
 <td class="hdlist2">
-<p>2026-07-04</p>
+<p>2026-11-04</p>
 </td>
 </tr>
 </table>
@@ -394,22 +394,9 @@ walks the <code>GinqExpression</code> into a provider-independent <code>SqlQuery
 representation, or IR). A <em>renderer</em> then turns that IR into something executable. There
 are two renderers, one per provider, and they are the only provider-specific code of any size.</p>
 </div>
-<div class="listingblock">
+<div class="imageblock">
 <div class="content">
-<pre>GinqExpression --(shared SQL visitor)--&gt; SqlQuery (IR)
-                                             |
-                          +------------------+------------------+
-                          v                                     v
-                NativeSqlRenderer                       JooqSqlRenderer
-            IR -&gt; ANSI SQL text + params        IR -&gt; JOOQ query model -&gt; dialect
-             (small Dialect SPI)                 SQL text + params (compile time)
-                          |                                     |
-                          +------------------+------------------+
-                                             v
-                          constant SQL executed via groovy.sql.Sql
-                                             |
-                                             v
-                              Queryable&lt;GroovyRowResult&gt;</pre>
+<svg role="img" aria-label="At compile time, the shared SQL visitor turns a GinqExpression into the SqlQuery intermediate model. Either the NativeSqlRenderer, which turns it into ANSI SQL text and parameters through a small Dialect SPI, or the JooqSqlRenderer, which turns it into a JOOQ query model and then dialect SQL text and parameters, produces a constant SQL string with an ordered list of parameter expressions. At run time, that SQL is executed through groovy.sql.Sql, giving a Queryable of GroovyRowResult." contentStyleType='text/css' data-diagram-type='DESCRIPTION' preserveAspectRatio='none' version='1.1' viewBox='0 0 546 547' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns='http://www.w3.org/2000/svg' zoomAndPan='magnify' width="546" height="547"><defs/><g><g class='cluster' data-qualified-name='compile time' data-source-line='3' id='ent0002'><rect fill='none' height='374' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:1;' width='526' x='14' y='4'/><text fill='#000000' font-family='sans-serif' font-size='14' font-weight='bold' lengthAdjust='spacing' textLength='102.0674' x='225.9663' y='18.9951'>compile time</text></g><g class='cluster' data-qualified-name='run time' data-source-line='10' id='ent0008'><rect fill='none' height='144' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:1;' width='256' x='85' y='397'/><text fill='#000000' font-family='sans-serif' font-size='14' font-weight='bold' lengthAdjust='spacing' textLength='67.2861' x='179.3569' y='411.9951'>run time</text></g><g class='entity' data-qualified-name='compile time.ge' data-source-line='4' id='ent0003'><rect fill='#F1F1F1' height='36.2969' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='128.8008' x='204.5' y='31'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='108.8008' x='214.5' y='53.9951'>GinqExpression</text></g><g class='entity' data-qualified-name='compile time.ir' data-source-line='5' id='ent0004'><rect fill='#F1F1F1' height='36.2969' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='113.4404' x='212.5' y='122'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='93.4404' x='222.5' y='144.9951'>SqlQuery (IR)</text></g><g class='entity' data-qualified-name='compile time.nr' data-source-line='6' id='ent0005'><rect fill='#F1F1F1' height='85.1875' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='230.4512' x='22' y='195'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='131.8311' x='32' y='217.9951'>NativeSqlRenderer</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='4.4502' x='32' y='234.292'>&#160;</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='210.4512' x='32' y='250.5889'>IR -&gt; ANSI SQL text + params</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='127.5107' x='32' y='266.8857'>(small Dialect SPI)</text></g><g class='entity' data-qualified-name='compile time.jr' data-source-line='7' id='ent0006'><rect fill='#F1F1F1' height='85.1875' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='262.3613' x='270' y='195'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='116.6484' x='280' y='217.9951'>JooqSqlRenderer</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='4.4502' x='280' y='234.292'>&#160;</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='242.3613' x='280' y='250.5889'>IR -&gt; JOOQ query model -&gt; dialect</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='133.3965' x='280' y='266.8857'>SQL text + params</text></g><g class='entity' data-qualified-name='compile time.sql' data-source-line='8' id='ent0007'><rect fill='#F1F1F1' height='52.5938' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='257.4326' x='84.5' y='317'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='137.6553' x='94.5' y='339.9951'>constant SQL string</text><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='237.4326' x='94.5' y='356.292'>+ ordered parameter expressions</text></g><g class='entity' data-qualified-name='run time.exec' data-source-line='11' id='ent0009'><rect fill='#F1F1F1' height='36.2969' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='213.7031' x='106' y='424'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='193.7031' x='116' y='446.9951'>executed via groovy.sql.Sql</text></g><g class='entity' data-qualified-name='run time.q' data-source-line='12' id='ent0010'><rect fill='#F1F1F1' height='36.2969' rx='2.5' ry='2.5' style='stroke:#181818;stroke-width:0.5;' width='239.9121' x='93' y='497'/><text fill='#000000' font-family='sans-serif' font-size='14' lengthAdjust='spacing' textLength='219.9121' x='103' y='519.9951'>Queryable&lt;GroovyRowResult&gt;</text></g><g class='link' data-entity-1='ent0003' data-entity-2='ent0004' data-link-type='dependency' id='lnk11'><polygon fill='#181818' points='269,121.8926,273,112.8926,269,116.8926,265,112.8926,269,121.8926' style='stroke:#181818;stroke-width:1;'/><path d='M269,67.1601 C269,82.92 269,100.1494 269,115.8926' fill='none' style='stroke:#181818;stroke-width:1;'/><text fill='#000000' font-family='sans-serif' font-size='13' lengthAdjust='spacing' textLength='118.6504' x='271' y='99.0669'>shared SQL visitor</text></g><g class='link' data-entity-1='ent0004' data-entity-2='ent0005' data-link-type='dependency' id='lnk12'><polygon fill='#181818' points='194.4172,194.9595,204.0536,192.9249,198.4681,192.0287,199.3643,186.4433,194.4172,194.9595' style='stroke:#181818;stroke-width:1;'/><path d='M245.401,158.0735 C231.1631,168.3744 217.2209,178.4614 199.2783,191.4426' fill='none' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='ent0004' data-entity-2='ent0006' data-link-type='dependency' id='lnk13'><polygon fill='#181818' points='343.5828,194.9595,338.6357,186.4433,339.5319,192.0287,333.9464,192.9249,343.5828,194.9595' style='stroke:#181818;stroke-width:1;'/><path d='M292.599,158.0735 C306.8369,168.3744 320.7791,178.4614 338.7217,191.4426' fill='none' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='ent0005' data-entity-2='ent0007' data-link-type='dependency' id='lnk14'><polygon fill='#181818' points='194.3323,316.9547,192.2517,307.3281,191.3822,312.9177,185.7926,312.0482,194.3323,316.9547' style='stroke:#181818;stroke-width:1;'/><path d='M167.4742,280.2015 C176.5594,292.6339 182.7024,301.0401 190.7922,312.1103' fill='none' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='ent0006' data-entity-2='ent0007' data-link-type='dependency' id='lnk15'><polygon fill='#181818' points='259.3155,316.8787,269.1271,316.0222,263.6907,314.4584,265.2546,309.022,259.3155,316.8787' style='stroke:#181818;stroke-width:1;'/><path d='M325.8869,280.0519 C303.3862,292.4991 284.6298,302.875 264.5657,313.9743' fill='none' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='ent0007' data-entity-2='ent0009' data-link-type='dependency' id='lnk16'><polygon fill='#181818' points='213,423.8103,217,414.8103,213,418.8103,209,414.8103,213,423.8103' style='stroke:#181818;stroke-width:1;'/><path d='M213,370.1069 C213,387.0814 213,402.8912 213,417.8103' fill='none' style='stroke:#181818;stroke-width:1;'/></g><g class='link' data-entity-1='ent0009' data-entity-2='ent0010' data-link-type='dependency' id='lnk17'><polygon fill='#181818' points='213,496.9712,217,487.9712,213,491.9712,209,487.9712,213,496.9712' style='stroke:#181818;stroke-width:1;'/><path d='M213,460.1871 C213,471.3501 213,479.8398 213,490.9712' fill='none' style='stroke:#181818;stroke-width:1;'/></g><?plantuml-src RP31QiCm38RlUGgjfuxICjXjZC9WewICTaskkMY9oDmwSY8xNSlOkyzse5kx7cn-MzAdNxff1Ui6GUFHz0viGmuP4xjJtA9W0uAyizJ2_LqYLFfWhGb6fMbQvOLJ3OtWAm7u4rmexbuEhP2rol08q49DvobvfpSzoH76QNORCvISPwpGgJtvl8ou8Y4fkE0qW-aSdbPv2ldc5HmT74mW6hK5Zss3MiEpGkqvaB-b0velq4jZkglWvNgzWIxwQan5ElnL0wtWVmqZUtl1BWrRhrtqPvqehWkUW97GgXegoP40dHOqW6oda--_AvQUhw-N3bJspiFs2g4MO_R7cQ-U-P4YASJFA-AgyLtJuoAcP-Op8zjhDuy5dMzS4qpzj4hW0Um71gzXWhsooXb9_7y8yqdvkNbGmVZsL_eJTNGHhlZgVW00?></g></svg>
 </div>
 </div>
 <div class="paragraph">
@@ -991,10 +978,12 @@ Mixed mode provides a graceful boundary, modelled on LINQ-to-SQL&#8217;s <code>A
 </ol>
 </div>
 <div class="paragraph">
-<p>Mixed mode is opt-in and not yet part of the reference implementation. The default for the
-SQL providers is <strong>strict</strong>: an untranslatable construct is a compile-time error, so users
-never get a silent, surprising performance cliff. Enabling mixed mode trades that
-strictness for completeness.</p>
+<p>Mixed mode is opt-in and is implemented in the reference implementation
+(<a href="https://github.com/apache/groovy/pull/3155">apache/groovy#3155</a>): the SQL-translatable
+prefix runs via the SQL provider, and the remainder is evaluated in memory by the
+collection provider. The default for the SQL providers is <strong>strict</strong>: an untranslatable
+construct is a compile-time error, so users never get a silent, surprising performance
+cliff. Enabling mixed mode trades that strictness for completeness.</p>
 </div>
 </div>
 </div>
@@ -1122,8 +1111,8 @@ those who want it.</p>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mixed-mode fallback</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Planned (phase 5)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Planned (phase 5)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes (opt-in)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Yes (opt-in)</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Result type</p></td>
@@ -1176,8 +1165,10 @@ provider is selected.</p>
 <div class="paragraph">
 <p>A reference implementation exists as
 <a href="https://github.com/apache/groovy/pull/2658">apache/groovy#2658</a>, covering phases 1–4 below
-plus the first tranche of phase 5&#8217;s function mapping (mixed-mode execution is the main
-remaining item). It is covered by unit, generated-SQL, and end-to-end tests against the H2
+plus the first tranche of phase 5&#8217;s function mapping, and is continued by
+<a href="https://github.com/apache/groovy/pull/3155">apache/groovy#3155</a>, which adds opt-in
+mixed-mode execution (SQL-translatable prefix via the SQL provider; remainder in memory)
+and finishes phase 5 polish. It is covered by unit, generated-SQL, and end-to-end tests against the H2
 in-memory database (test-only dependency; jOOQ dialect tests use jOOQ&#8217;s H2 dialect, and
 can target additional open-source databases as available), and is documented in an
 incubating section of the GINQ user guide. Version 2 of this document records the design
@@ -1320,7 +1311,7 @@ visitor is the hardest part here, and each individual renderer is comparatively 
 <td class="tableblock halign-left valign-top"><p class="tableblock">5</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Mixed-mode fallback, function mapping, polish</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Graceful degradation for untranslatable expressions</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Function mapping partly done; mixed mode not started</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Done (mixed mode opt-in; window functions remain deferred)</p></td>
 </tr>
 </tbody>
 </table>
@@ -1493,6 +1484,9 @@ core backend is proven.</p>
 <ul>
 <li>
 <p><a href="https://github.com/apache/groovy/pull/2658">apache/groovy#2658 — reference implementation</a></p>
+</li>
+<li>
+<p><a href="https://github.com/apache/groovy/pull/3155">apache/groovy#3155 — mixed-mode and phase 5 continuation</a></p>
 </li>
 <li>
 <p><a href="GEP-18.html">GEP-18: Integrated Concurrency and Parallel Processing</a> — home for the deferred asynchronous/streaming data sources</p>
