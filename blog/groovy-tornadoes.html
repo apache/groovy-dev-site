@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, tornadoes, tornadovm, jitnn, gpu, metal, jupyter, notebook, tablesaw, ginq, kernel density, data science'/><meta name='description' content='Explore 65 years of US tornado reports in a Groovy notebook with Tablesaw and GINQ, then map where they strike on a GPU with jitNN and TornadoVM.'/><title>The Apache Groovy programming language - Blogs - Analysing tornadoes on TornadoVM with Groovy&reg;</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Analysing tornadoes on TornadoVM with Groovy&reg;</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_profiles' class='anchor-link'>Profiles</a></li><li><a href='#_exploring_with_tablesaw' class='anchor-link'>Exploring with Tablesaw</a></li><li><a href='#_more_tornadoes_or_more_reports' class='anchor-link'>More tornadoes, or more reports?</a></li><li><a href='#_how_often_do_they_strike_in_summer' class='anchor-link'>How often do they strike in summer?</a></li><li><a href='#_where_do_they_strike' class='anchor-link'>Where do they strike?</a></li><li><a href='#_drawing_the_map' class='anchor-link'>Drawing the map</a></li><li><a href='#_stronger_tornadoes_early_and_late' class='anchor-link'>Stronger tornadoes, early and late</a></li><li><a href='#_caveats' class='anchor-link'>Caveats</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-jupyter'>Groovy&reg; Notebooks with groovy-jupyter</a></li><li><a href='./groovy-butterflies'>Butterflies from noise: a diffusion model in Groovy&reg;</a></li><li><a href='./groovy-flink'>Whiskey Clustering with Groovy&reg; and Apache Flink&reg;</a></li><li><a href='./groovy-tornadovm'>Running Groovy on the GPU with TornadoVM</a></li><li><a href='./matrix-calculations-with-groovy-apache'>Matrix calculations with Groovy&reg;, Apache Commons Math, ojAlgo, Nd4j and EJML</a></li><li><a href='./reading-and-writing-csv-files'>Reading and Writing CSV files with Groovy&reg;</a></li><li><a href='./parsing-json-with-groovy'>Parsing JSON with Groovy&reg;</a></li><li><a href='./fizzbuzz-with-groovy-and-emojis'>FizzBuzz with Groovy and Emojis</a></li><li><a href='./zipping-collections-with-groovy'>Zipping Collections with Groovy&reg;</a></li><li><a href='./groovy-list-processing-cheat-sheet'>Groovy&reg; List Processing Cheat Sheet</a></li><li><a href='./fruity-eclipse-collections'>Fruity Eclipse Collections</a></li><li><a href='./groovy-visrec'>Fruity Visual Recognition with Groovy&reg; and JSR 381</a></li><li><a href='./multimodal-universe-with-groovy'>Exploring the Multimodal Universe with Groovy&reg;</a></li><li><a href='./classifying-iris-flowers-with-deep'>Classifying Iris Flowers with Deep Learning, Groovy&reg; and GraalVM</a></li><li><a href='./groovy-dauphine'>Processing Results for the Critérium du Dauphiné</a></li><li><a href='./whiskey-clustering-with-groovy-and'>Whiskey Clustering with Groovy&reg; and Apache Ignite</a></li><li><a href='./comparators-and-sorting-in-groovy'>Comparators and Sorting in Groovy&reg;</a></li><li><a href='./detecting-objects-with-groovy-the'>Detecting objects with Groovy&reg;, the Deep Java Library (DJL), and Apache MXNet</a></li><li><a href='./using-groovy-with-apache-wayang'>Using Groovy&reg; with Apache Wayang and Apache Spark&trade;</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Analysing tornadoes on TornadoVM with Groovy&reg;</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-19 08:00AM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">TornadoVM runs JVM code on GPUs. With a name like that, it deserves some tornado data. In this post we explore 65 years of US tornado reports in a Groovy notebook: Tablesaw to look around, GINQ for a query with a window function, and jitNN on TornadoVM to map where tornadoes strike.</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/tornadoes_card.png" alt="A density map of US tornado reports beside the matrix multiplication that computes it: 5.7 billion pairs in 29 ms on an Apple M4 Pro GPU and 15 to 30 ms on an Intel Arc B390 GPU, against 290 ms and 650 ms on the same machines' CPUs" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>Tablesaw&#8217;s <a href="https://jtablesaw.github.io/tablesaw/tutorial">getting started tutorial</a> uses a dataset
+of US tornado reports from 1950 to 2014, which comes from
+<a href="https://www.spc.noaa.gov/wcm/">NOAA&#8217;s Storm Prediction Center</a>. We&#8217;ll follow the tutorial for a while
+and then go further, picking a different tool for each job:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://jtablesaw.github.io/tablesaw/">Tablesaw</a>, a data frame library, to explore the data</p>
+</li>
+<li>
+<p><a href="https://groovy-lang.org/using-ginq.html">GINQ</a>, Groovy&#8217;s built-in query language, to work out how often
+tornadoes strike in summer</p>
+</li>
+<li>
+<p><a href="https://github.com/beestream-ai/jitNN">jitNN</a>, a tensor and machine learning library built on
+<a href="https://www.tornadovm.org">TornadoVM</a>, to map where they strike, on a GPU if there is one</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Everything runs in one notebook using <a href="groovy-jupyter.html">groovy-jupyter</a>, a Jupyter kernel for Groovy.
+The examples were run with version 0.2.0-SNAPSHOT of the kernel, Groovy 6.0.1 and JDK 25 on an Apple M4 Pro,
+with Tablesaw 0.44.4, jitNN 0.3.0 and TornadoVM 8.3.0. The map needs JDK 22+, and the rest runs
+on JDK 17+. You can run
+<a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/tornadoes.ipynb">the notebook</a> yourself
+<a href="https://mybinder.org/v2/gh/paulk-asert/groovy-jupyter/main?labpath=notebooks%2Ftornadoes.ipynb">on Binder</a>,
+with nothing to install.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_profiles">Profiles</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Our <a href="groovy-jupyter.html">earlier post</a> used <code>@Grab</code> to bring libraries into a notebook.
+That works for any library, but a library often needs more than its jar to be pleasant in a notebook:
+some imports, and a way for its tables to show as tables. A <em>profile</em> does all of that in one line:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">profile 'tablesaw'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Tablesaw 0.44.4: Table and the column classes imported, e.g. Table.read().csv(path)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The data ships alongside the notebook as a gzipped CSV file:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">import java.util.zip.GZIPInputStream
+
+tornadoes = new GZIPInputStream(new FileInputStream('tornadoes_1950-2014.csv.gz')).withStream { Table.read().csv(it) }
+tornadoes.name = 'Tornadoes'
+tornadoes.shape()</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Tornadoes: 59945 rows X 11 cols</pre>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exploring_with_tablesaw">Exploring with Tablesaw</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Tablesaw worked out each column&#8217;s type from the data:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">tornadoes.structure()</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre> Index  |  Column Name  |  Column Type  |
+-----------------------------------------
+     0  |         Date  |   LOCAL_DATE  |
+     1  |         Time  |   LOCAL_TIME  |
+     2  |        State  |       STRING  |
+     3  |     State No  |      INTEGER  |
+     4  |        Scale  |      INTEGER  |
+     5  |     Injuries  |      INTEGER  |
+     6  |   Fatalities  |      INTEGER  |
+     7  |    Start Lat  |       DOUBLE  |
+     8  |    Start Lon  |       DOUBLE  |
+     9  |       Length  |       DOUBLE  |
+    10  |        Width  |      INTEGER  |</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>In the notebook, this and the other tables below are shown as HTML tables. Here we show the plain text form.</p>
+</div>
+<div class="paragraph">
+<p>Let&#8217;s add a month column, drop a column we don&#8217;t need, and look at the deadliest tornadoes:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">tornadoes.addColumns(tornadoes.dateColumn('Date').month().setName('Month'))
+tornadoes.removeColumns('State No')
+tornadoes.sortDescendingOn('Fatalities').first(5)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>    Date     |    Time    |  State  |  Scale  |  Injuries  |  Fatalities  |  Start Lat  |  Start Lon  |  Length  |  Width  |  Month  |
+--------------------------------------------------------------------------------------------------------------------------------------
+ 2011-05-22  |  16:34:00  |     MO  |      5  |      1150  |         158  |    37.0524  |   -94.5932  |   21.62  |   1600  |    MAY  |
+ 1953-06-08  |  19:30:00  |     MI  |      5  |       844  |         116  |       43.1  |     -83.85  |    18.9  |    833  |   JUNE  |
+ 1953-05-11  |  16:10:00  |     TX  |      5  |       597  |         114  |      31.55  |     -97.15  |    20.9  |    583  |    MAY  |
+ 1953-06-09  |  14:25:00  |     MA  |      4  |      1228  |          94  |      42.47  |     -72.17  |    34.9  |    900  |   JUNE  |
+ 1955-05-25  |  22:15:00  |     KS  |      5  |       273  |          80  |         37  |     -97.25  |    48.4  |   1320  |    MAY  |</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first row is the Joplin, Missouri tornado of 2011. Three of the other four struck within a month of each other in 1953.</p>
+</div>
+<div class="paragraph">
+<p>Tablesaw&#8217;s filters are <em>selections</em>. Groovy&#8217;s operator overloading lets us combine them with <code>&amp;</code> and <code>|</code>.
+These are April&#8217;s deadly tornadoes that were over 300 yards wide or travelled more than 10 miles:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">deadly = tornadoes.intColumn('Fatalities').isGreaterThan(0)
+april = tornadoes.dateColumn('Date').isInApril()
+big = tornadoes.intColumn('Width').isGreaterThan(300) | tornadoes.doubleColumn('Length').isGreaterThan(10)
+found = tornadoes.where(deadly &amp; april &amp; big)
+println found.shape()
+found.selectColumns('Date', 'State', 'Scale', 'Fatalities', 'Width', 'Length').first(5)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Tornadoes: 328 rows X 11 cols
+
+    Date     |  State  |  Scale  |  Fatalities  |  Width  |  Length  |
+----------------------------------------------------------------------
+ 1950-04-28  |     OK  |      3  |           1  |    400  |    20.8  |
+ 1951-04-21  |     MS  |      3  |           2  |     10  |    33.5  |
+ 1952-04-04  |     LA  |      2  |           4  |     67  |    20.4  |
+ 1953-04-09  |     IL  |      3  |           3  |    750  |   156.7  |
+ 1953-04-09  |     IL  |      3  |           1  |    750  |      37  |</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>Scale</code> column is the tornado&#8217;s rating on the Fujita scale (the Enhanced Fujita scale from 2007).
+It runs from 0 to 5, with -9 for unknown. Injuries climb steeply at the top of it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">import static tech.tablesaw.aggregate.AggregateFunctions.median
+
+tornadoes.summarize('Injuries', median).by('Scale').sortOn('Scale')</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre> Scale  |  Median [Injuries]  |
+-------------------------------
+    -9  |                  0  |
+     0  |                  0  |
+     1  |                  0  |
+     2  |                  0  |
+     3  |                  1  |
+     4  |                 12  |
+     5  |                107  |</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A cross-tab counts each combination of two columns, with totals. Here are the ten states with the most reports:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">tornadoes.xTabCounts('State', 'Scale')
+    .with { it.where(it.stringColumn('[labels]').isNotEqualTo('Total')) }
+    .sortDescendingOn('total').first(10)</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre> [labels]  |  -9  |   0    |   1    |   2    |   3   |  4   |  5   |  total  |
+------------------------------------------------------------------------------
+       TX  |   2  |  4377  |  2368  |  1172  |  313  |  55  |   6  |   8293  |
+       KS  |  34  |  2259  |   988  |   443  |  189  |  46  |   9  |   3968  |
+       OK  |   0  |  1509  |  1159  |   680  |  199  |  63  |  10  |   3620  |
+       FL  |   2  |  1938  |   912  |   319  |   37  |   3  |   0  |   3211  |
+       NE  |   0  |  1475  |   851  |   307  |   99  |  37  |   2  |   2771  |
+       IA  |   0  |  1019  |   761  |   433  |  116  |  49  |   7  |   2385  |
+       IL  |   0  |  1052  |   743  |   396  |  111  |  32  |   2  |   2336  |
+       MO  |   0  |   798  |   866  |   348  |  113  |  47  |   2  |   2174  |
+       MS  |   6  |   592  |   832  |   424  |  152  |  36  |   9  |   2051  |
+       CO  |   3  |  1322  |   563  |   112  |   22  |   1  |   0  |   2023  |</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Texas leads by a wide margin, but it&#8217;s also by far the largest of these states. Florida and Colorado
+make the list mostly with weak tornadoes. We&#8217;ll come back to both points when we draw the map.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_more_tornadoes_or_more_reports">More tornadoes, or more reports?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Before comparing one period with another, we should check how the number of reports changes over time.
+A Tablesaw table is iterable, so Groovy&#8217;s <code>collect</code> and <code>countBy</code> work on its rows, and
+<code>displayVegaLite</code> charts the result:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">byYear = tornadoes.collect { [year: it.getDate('Date').year, strength: it.getInt('Scale') &gt;= 2 ? '2 and up' : '0, 1 or unknown'] }
+        .countBy { it }.collect { group, n -&gt; group + [reports: n] }
+displayVegaLite(
+    title: 'Tornado reports by year', width: 560, height: 260, data: [values: byYear],
+    mark: [type: 'line', tooltip: true],
+    encoding: [x: [field: 'year', type: 'quantitative', axis: [format: 'd'], scale: [zero: false], title: null],
+               y: [field: 'reports', type: 'quantitative', title: 'Reports'],
+               color: [field: 'strength', type: 'nominal', title: 'Scale']]
+)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/tornadoes_by_year.png" alt="Line chart of tornado reports by year: reports of scale 0, 1 or unknown rise from about 100 in 1950 to over 1,000 a year after 1990, while reports of scale 2 and up stay between about 100 and 400" width="720"></span></p>
+</div>
+<div class="paragraph">
+<p>Reports rose for decades, but nearly all of the rise is in weak tornadoes, which went unnoticed more often
+in the past. So when we compare periods later on, we&#8217;ll use only those of scale 2 and up.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_how_often_do_they_strike_in_summer">How often do they strike in summer?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The tutorial closes with a question: what&#8217;s the average number of days between one summer tornado and the next?
+Summer here runs from 21 June to 21 September.</p>
+</div>
+<div class="paragraph">
+<p>We could stay with Tablesaw, as the tutorial does, but this is a good fit for GINQ. It queries plain Groovy
+collections, and its <code>lag</code> window function finds the previous tornado in the same year.
+A window function&#8217;s result can&#8217;t be used in the <code>where</code> clause of the same query, so the query is nested:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">import java.time.MonthDay
+import static java.time.temporal.ChronoUnit.DAYS
+
+summer = tornadoes.collect { [date: it.getDate('Date'), time: it.getTime('Time')] }
+        .findAll { def day = MonthDay.from(it.date); day &gt;= MonthDay.of(6, 21) &amp;&amp; day &lt; MonthDay.of(9, 22) }
+gaps = GQ {
+    from s in (
+        from t in summer
+        select t.date as date, (lag(t.date) over(partitionby t.date.year orderby t.date, t.time)) as previous
+    )
+    where s.previous != null
+    groupby s.date.year as year
+    orderby year
+    select year, count() as gaps, avg(DAYS.between(s.previous, s.date)) as days
+}.toList()
+gaps.take(5)</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">year</th>
+<th class="tableblock halign-left valign-top">gaps</th>
+<th class="tableblock halign-left valign-top">days</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1950</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">46</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.9782608695652174</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1951</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.1066666666666667</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1952</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.3750000000000000</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1953</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.2133333333333333</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1954</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">124</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.7338709677419355</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p><code>MonthDay</code> is comparable, so Groovy&#8217;s <code>&gt;=</code> and <code>&lt;</code> pick out the summer dates in any year.
+The first tornado of each summer has no previous one, which is what the <code>where</code> clause removes.
+Averaging the yearly figures gives our answer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">"${summer.size()} summer tornadoes, on average ${gaps*.days.average().round(2)} days apart"</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>15878 summer tornadoes, on average 0.47 days apart</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That&#8217;s roughly two a day somewhere in the US, all summer long.
+The tutorial&#8217;s own answer is 0.59 days. Its filter for "in September, before the 22nd" combines the two
+conditions with <em>or</em> where it means <em>and</em>, which lets in the first three weeks of every month: 47,561 tornadoes.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_where_do_they_strike">Where do they strike?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The dataset has the latitude and longitude where each tornado started.
+We could plot them as 60,000 dots, but the dots pile up on each other and hide how many there are.
+A smoother answer is a <em>density map</em>: lay a grid over the country, and let every tornado spread
+a little weight over the grid points around it, most to the nearest and less further out.
+The weight follows a bell curve, a Gaussian. Statisticians call this
+<a href="https://en.wikipedia.org/wiki/Kernel_density_estimation">kernel density estimation</a>.</p>
+</div>
+<div class="paragraph">
+<p>Our grid has a point every tenth of a degree, 400 across and 240 down, so 96,000 grid points.
+With nearly 60,000 tornadoes, that&#8217;s 5.7 billion pairs of grid point and tornado.
+Grouping 60,000 rows was no work for a GPU. This is.</p>
+</div>
+<div class="sect2">
+<h3 id="_one_big_matrix_multiplication">One big matrix multiplication</h3>
+<div class="paragraph">
+<p>A helpful property of the Gaussian is that in two dimensions it&#8217;s the product of two one-dimensional ones.
+The weight that a tornado gives a grid point is its weight for the grid point&#8217;s latitude, times its weight for
+the grid point&#8217;s longitude:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/tornadoes_separable.png" alt="The weight for a grid point and a tornado is a bell curve of the difference in latitude times a bell curve of the difference in longitude. Summed over all tornadoes, the 240 by 400 map is a 240 by 59,826 matrix multiplied by a 59,826 by 400 matrix" width="760"></span></p>
+</div>
+<div class="paragraph">
+<p>So we don&#8217;t need the 5.7 billion pairs individually. We need two much smaller tables: each grid row&#8217;s
+weight for each tornado (240 x 59,826), and each grid column&#8217;s weight for each tornado (400 x 59,826).
+The sum over all the tornadoes of the products is what matrix multiplication does.
+That&#8217;s 38 million calls to <code>exp</code> instead of 5.7 billion, followed by one multiplication of two
+large matrices, a calculation that GPUs excel at.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_finding_a_gpu">Finding a GPU</h3>
+<div class="paragraph">
+<p>The <code>jitnn-gpu</code> profile brings in jitNN, TornadoVM&#8217;s runtime and one of TornadoVM&#8217;s drivers from
+Maven Central. It picks Metal on a Mac, CUDA if it finds an NVIDIA GPU, and otherwise OpenCL, which
+Intel&#8217;s and AMD&#8217;s GPUs use. There is no separate TornadoVM install.
+If there&#8217;s no GPU, as on Binder, the profile says so and leaves jitNN on the CPU:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">profile 'jitnn-gpu'</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>jitNN 0.3.0, backend: TORNADO on Apple M4 Pro (metal)</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_density_map">The density map</h3>
+<div class="paragraph">
+<p>Here is the whole calculation:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">(west, east, south, north) = [-107f, -67f, 25f, 49f]
+(columns, rows) = [400, 240] // a grid point every tenth of a degree
+spread = 0.8f                // the bell curve's standard deviation, in degrees
+longitudes = (0..&lt;columns).collect { west + (it + 0.5) * (east - west) / columns } as float[]
+latitudes = (0..&lt;rows).collect { north - (it + 0.5) * (north - south) / rows } as float[]
+
+// each grid line's weight for each tornado
+bell = { float[] grid, float[] at -&gt;
+    Tensor.of(grid, grid.length, 1).sub(Tensor.of(at, 1, at.length)).mul((1 / spread) as float).square().mul(-0.5f).exp()
+}
+// tornadoes a year in 10,000 square km around each grid point, row by row from the north west
+density = { Table table -&gt;
+    def lat = table.doubleColumn('Start Lat').asDoubleArray() as float[]
+    def lon = table.doubleColumn('Start Lon').asDoubleArray() as float[]
+    def years = table.dateColumn('Date').year().with { it.max() - it.min() + 1 }
+    // no gradients needed, so jitNN reuses each step's memory as soon as it's done with it
+    def total = Grad.inference { bell(latitudes, lat).matmul(bell(longitudes, lon).t()) }.toFloatArray()
+    total.indexed().collect { i, weight -&gt; // a degree is 111.32 km, less for longitudes further north
+        weight / (2 * Math.PI * spread**2) / (111.32**2 * Math.cos(Math.toRadians(latitudes[i.intdiv(columns)]))) * 10_000 / years
+    } as float[]
+}
+
+located = tornadoes.where(tornadoes.doubleColumn('Start Lat').isGreaterThan(0) &amp; tornadoes.doubleColumn('Start Lon').isLessThan(0))
+all = density(located)
+"${located.rowCount()} tornadoes with a location; at most ${all.max().round(1)} a year in 10,000 square km"</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>59826 tornadoes with a location; at most 3.9 a year in 10,000 square km</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>bell</code> closure is where the tensors come in. It makes the grid values a column (240 x 1) and the
+tornadoes' values a row (1 x 59,826). Subtracting one from the other <em>broadcasts</em> them into the full
+240 x 59,826 table of differences, with no loops. The rest of the line is the Gaussian itself:
+divide by the spread, square, halve, negate, and take <code>exp</code>.</p>
+</div>
+<div class="paragraph">
+<p>In <code>density</code>, the single line with <code>matmul</code> produces the map: the latitude table times the transposed
+longitude table gives 240 x 400 sums, one for each grid point.
+The work is done on the GPU, and <code>toFloatArray()</code> brings the 96,000 results back into Groovy.</p>
+</div>
+<div class="paragraph">
+<p>What remains is ordinary Groovy on the CPU. It converts the weights into a figure we can explain:
+tornadoes a year in 10,000 square km, an area a little smaller than Lebanon or Jamaica.
+The Gaussian&#8217;s own constant makes each tornado count exactly once across the grid.
+A square degree covers less ground the further north you go, which the cosine allows for.</p>
+</div>
+<div class="paragraph">
+<p>The data has 119 tornadoes with no location recorded, which shows as a latitude and longitude of zero.
+The <code>located</code> filter removes them.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_gpu_versus_cpu">GPU versus CPU</h3>
+<div class="paragraph">
+<p>How long does the matrix part take? This cell times it five times:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">lat = located.doubleColumn('Start Lat').asDoubleArray() as float[]
+lon = located.doubleColumn('Start Lon').asDoubleArray() as float[]
+times = (1..5).collect {
+    long start = System.nanoTime()
+    Grad.inference { bell(latitudes, lat).matmul(bell(longitudes, lon).t()) }.toFloatArray()
+    (System.nanoTime() - start).intdiv(1_000_000)
+}
+"${(long) lat.length * rows * columns} pairs on ${JitnnRuntime.backend()}: $times ms"</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>5743296000 pairs on TORNADO: [51, 41, 31, 29, 28] ms</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Under 30 ms for 5.7 billion pairs, once it has warmed up. TornadoVM compiles the calculation for the GPU
+the first time it&#8217;s used, and the map above had already paid that cost.</p>
+</div>
+<div class="paragraph">
+<p>For the CPU, we change the profile to <code>profile 'jitnn'</code> and run the notebook again on the same laptop.
+The map comes out the same, and the timing cell shows:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>5743296000 pairs on CPU: [279, 291, 265, 348, 296] ms</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So the GPU is about ten times faster. jitNN&#8217;s CPU backend is no slouch, since it uses Java&#8217;s Vector API,
+and 0.3 seconds would be perfectly fine for one map. The gap matters when the same calculation runs many times,
+or when the grid gets finer. The point of interest for us is that the Groovy code is the same on both.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_on_an_intel_gpu_on_windows">On an Intel GPU, on Windows</h3>
+<div class="paragraph">
+<p>It&#8217;s the same on quite different hardware too. We ran the notebook, unchanged, on a Windows 11 laptop
+with an Intel Core Ultra X7 358H and its built-in Arc B390 GPU. There&#8217;s no NVIDIA GPU, so the profile
+chose OpenCL by itself:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>jitNN 0.3.0, backend: TORNADO on Intel(R) Arc(TM) B390 GPU (opencl)</pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>5743296000 pairs on TORNADO: [21, 16, 15, 15, 15] ms</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>On that laptop&#8217;s CPU, the same cell took around 650 ms. Some GPU sessions settled at 15 ms
+and others nearer 30 ms, so even the slower ones were 20 times faster than the CPU.
+The tables, the GINQ answer and the maps all matched the Mac&#8217;s.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_drawing_the_map">Drawing the map</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We have 96,000 numbers, row by row from the north west, which is just what an image wants.
+The notebook draws the map with plain Java 2D. Here is the core of it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">palette = [0x000004, 0x420A68, 0x932667, 0xDD513A, 0xFCA50A, 0xFCFFA4].collect { new Color(it) }
+shade = { double part -&gt; // 0..1, through the palette
+    def at = part * (palette.size() - 1)
+    def (from, to, mix) = [palette[(int) at], palette[Math.min((int) at + 1, palette.size() - 1)], at % 1]
+    new Color(*['red', 'green', 'blue'].collect { (from[it] + (to[it] - from[it]) * mix) as int }).getRGB()
+}
+drawMap = { String title, float[] values, int width, int height -&gt;
+    def top = values.max()
+    def cells = new BufferedImage(columns, rows, BufferedImage.TYPE_INT_RGB)
+    values.eachWithIndex { value, i -&gt; cells.setRGB(i % columns, i.intdiv(columns), shade(value / top)) }
+    def image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB)
+    image.createGraphics().with {
+        setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BICUBIC)
+        drawImage(cells, 0, 0, width, height, null)
+        ... // city labels and a title
+        dispose()
+    }
+    def png = new ByteArrayOutputStream()
+    ImageIO.write(image, 'png', png)
+    displayPng(png.toByteArray(), (width / 1.5) as int, (height / 1.5) as int)
+}
+drawMap('All tornado reports, 1950–2014', all, 960, 720)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Each grid point becomes one pixel, shaded from black through purple and orange to pale yellow,
+and Java 2D scales the small image up smoothly. A few cities help us find our way, since there are no state borders.
+The kernel&#8217;s <code>displayPng</code> shows the result:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/tornadoes_all.png" alt="Density map of all US tornado reports from 1950 to 2014. The brightest area runs north from Dallas through Oklahoma City, with other bright spots near Denver and around Tampa, and a dark gap over the Appalachians" width="640"></span></p>
+</div>
+<div class="paragraph">
+<p>Tornado Alley runs north from Texas through Oklahoma, as expected. Texas has the most reports, but the map shows
+tornadoes for a given area, and there Oklahoma is ahead. The dark gap in the east is the Appalachians.</p>
+</div>
+<div class="paragraph">
+<p>There are also bright spots near Denver and across Florida. The cross-tab hinted at the reason:
+around two thirds of Colorado&#8217;s reports and three fifths of Florida&#8217;s are scale 0.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_stronger_tornadoes_early_and_late">Stronger tornadoes, early and late</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For our last question, we keep only the stronger tornadoes, scale 2 and up, which we saw were
+reported at a fairly steady rate. Has where they strike changed? We split them at 1980 and
+map each half. The <code>density</code> closure takes any Tablesaw table, so the GPU does the same job twice more:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">strong = located.where(located.intColumn('Scale').isGreaterThanOrEqualTo(2))
+early = strong.where(strong.dateColumn('Date').year().isLessThan(1980))
+late = strong.where(strong.dateColumn('Date').year().isGreaterThanOrEqualTo(1980))
+drawMap("Scale 2 and up, 1950–1979 (${early.rowCount()})", density(early), 960, 720)
+drawMap("Scale 2 and up, 1980–2014 (${late.rowCount()})", density(late), 960, 720)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/tornadoes_early_late.png" alt="Two density maps of tornadoes of scale 2 and up. From 1950 to 1979 the brightest spot is at Oklahoma City. From 1980 to 2014 it is north of Birmingham, Alabama, with Oklahoma dimmer" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>The bright spots near Denver and in Florida have gone, and the hot spot moves from Oklahoma towards
+Alabama and Mississippi. Each map has its own scale, so compare where they are bright, not how bright.</p>
+</div>
+<div class="paragraph">
+<p>Treat this as a hint rather than proof. How tornadoes were spotted and rated changed over these years too,
+and a split at a single year is a blunt tool. It does agree with published research, though:
+<a href="https://www.nature.com/articles/s41612-018-0048-2">Gensini and Brooks (2018)</a> found tornado activity
+since 1979 decreasing over parts of the Great Plains and increasing over the Midwest and Southeast.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_caveats">Caveats</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>The timings are from two laptops, taken in a notebook, and cover one calculation that suits a GPU well.
+They aren&#8217;t a benchmark. We haven&#8217;t run the notebook on an NVIDIA or AMD GPU.</p>
+</li>
+<li>
+<p>The bell curve&#8217;s spread is 0.8 degrees in both directions. A degree of longitude is shorter further north,
+so the smoothing is a little narrower from east to west in Minnesota than in Texas. The figures
+allow for the area, but not for the shape.</p>
+</li>
+<li>
+<p>The spread is our choice. A smaller one gives a more detailed but noisier map, and a larger one a smoother one.</p>
+</li>
+<li>
+<p>Tornadoes are placed where they started. Some travelled a long way: one in our April table covered 156 miles.</p>
+</li>
+<li>
+<p>jitNN is at an early version, and its API may change.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>We used three tools in one notebook, and Groovy made it easy to move between them:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Tablesaw</strong> was the shortest way to look around. It read the CSV, worked out the types, and had
+summaries and cross-tabs ready made. Groovy&#8217;s operators made its filters easier to read.</p>
+</li>
+<li>
+<p><strong>GINQ</strong> needed no library and reads like SQL, window functions included. It works on any collection,
+so it took over from Tablesaw&#8217;s rows without any conversion.</p>
+</li>
+<li>
+<p><strong>jitNN</strong> suited the part that is one big calculation. A few lines of tensor code ran on the GPU through
+TornadoVM, 10 to 20 times faster than on the CPU, on an Apple GPU and an Intel one alike. For the small queries before it, a GPU had nothing to offer.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>And yes, we really did just want to analyse tornadoes on TornadoVM.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/tornadoes.ipynb">The tornadoes notebook</a>, and
+<a href="https://mybinder.org/v2/gh/paulk-asert/groovy-jupyter/main?labpath=notebooks%2Ftornadoes.ipynb">the same on Binder</a></p>
+</li>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-jupyter">groovy-jupyter</a> and its
+<a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/docs/profiles.md">profiles</a></p>
+</li>
+<li>
+<p><a href="https://jtablesaw.github.io/tablesaw/">Tablesaw</a> and its <a href="https://jtablesaw.github.io/tablesaw/tutorial">tutorial</a></p>
+</li>
+<li>
+<p><a href="https://groovy-lang.org/using-ginq.html">GINQ</a></p>
+</li>
+<li>
+<p><a href="https://github.com/beestream-ai/jitNN">jitNN</a> and <a href="https://www.tornadovm.org">TornadoVM</a></p>
+</li>
+<li>
+<p><a href="https://www.spc.noaa.gov/wcm/">NOAA Storm Prediction Center data</a></p>
+</li>
+<li>
+<p><a href="https://www.nature.com/articles/s41612-018-0048-2">Spatial trends in United States tornado frequency</a> (Gensini and Brooks, 2018)</p>
+</li>
+<li>
+<p><a href="groovy-jupyter.html">Groovy Notebooks with groovy-jupyter</a></p>
+</li>
+<li>
+<p><a href="groovy-tornadovm.html">Running Groovy on the GPU with TornadoVM</a></p>
+</li>
+<li>
+<p><a href="groovy-butterflies.html">Butterflies from noise: a diffusion model in Groovy</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
