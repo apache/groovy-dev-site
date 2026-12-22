@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy 6, formal methods, verification, groovy-verify, rattle, design by contract, contracts, Z3, SMT, AI generated code, concurrency'/><meta name='description' content='Two example programs from Anthropic&apos;s Rattle, ported to Groovy contracts and checked by groovy-verify: a bowling scorer and a step of Dekker&apos;s lock.'/><title>The Apache Groovy programming language - Blogs - Strikes, spares and proofs: Rattle&#8217;s examples in Groovy&reg; with groovy-verify</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Strikes, spares and proofs: Rattle&#8217;s examples in Groovy&reg; with groovy-verify</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_bowling_night' class='anchor-link'>Bowling night</a></li><li><a href='#_dekkers_lock_the_first_step' class='anchor-link'>Dekker&#8217;s lock, the first step</a></li><li><a href='#_who_reads_what' class='anchor-link'>Who reads what</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy6-formal-methods'>Groovy 6 features for formal method advocates</a></li><li><a href='./groovy-clearsplit'>ClearSplit: one verified core, three Groovy 6 apps</a></li><li><a href='./groovy-pekko-gpars'>Using Apache Pekko actors and Groovy&reg; 6 actors</a></li><li><a href='./fizzbuzz-with-groovy-and-emojis'>FizzBuzz with Groovy and Emojis</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Strikes, spares and proofs: Rattle&#8217;s examples in Groovy&reg; with groovy-verify</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-22 08:00AM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">Rattle is a new language from Anthropic that proves programs correct all the way down to machine code. We port two of its examples to ordinary Groovy contracts, where the proofs are shallower but the contracts are easy for a person to read and check.</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/rattle_card.png" alt="A bowling scorecard for the Pin Pushers whose tenth frame is a spare with no bonus roll. Below it, a Groovy score method whose contract says a sheet of 21 rolls scores between 0 and 300, proved at compile time, and the same method given only 20 rolls, rejected with a sheet that ends on a spare. groovy-verify offers readable contracts for human review, a second check on AI-written code, and a modern option on the JVM" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/anthropics/rattle">Rattle</a> is a Rust-like language from Anthropic, released as a
+research preview. You state what a function needs and what it promises in <code>requires</code> and <code>ensures</code>
+clauses, and the proofs are written in AnTT, Rattle&#8217;s own proof assistant. Its README describes the goal as
+"end-to-end verification of general-purpose programs, all the way down to their executable&#8217;s bytes running
+on the target processor". The proofs end at a formal model of x86 and Linux.</p>
+</div>
+<div class="paragraph">
+<p>Every proof stops somewhere, and below that point you rely on trust and testing. Rattle&#8217;s proofs go a
+remarkably long way down. Its compiler backend is proved to preserve the meaning of your program, so a bug
+there can&#8217;t quietly undo what you proved about your code.</p>
+</div>
+<div class="paragraph">
+<p><a href="https://github.com/paulk-asert/groovy-verify">groovy-verify</a> stops much higher up, at the Groovy source. It
+is an experimental verifier for a practical subset of Groovy, mostly the statically checked part, and it
+tells you when code falls outside that subset. It reads the standard <code>groovy-contracts</code> annotations and asks
+the Z3 solver to prove them when your code is compiled. Calls into the JDK can be covered too, using
+contracts for common classes that are tested against the real JDK but not proved. Below that, we trust the
+Groovy compiler and the JVM, as nearly all JVM software does. A proof could in principle go further, since
+compilers for other languages have been verified, but that isn&#8217;t what groovy-verify is for.</p>
+</div>
+<div class="paragraph">
+<p>So a proof here tells you about the logic of your code: for every input the contract allows, the result is
+what the contract says.</p>
+</div>
+<div class="paragraph">
+<p>What the two projects share is the reason for doing this at all. Rattle&#8217;s README puts it this way:</p>
+</div>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>We believe formal verification of programs is a critical technology for enabling the correct and
+secure development of software when LLMs write most code.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>We agree, and groovy-verify comes at the same problem from the other end. It has three aims:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Contracts a person can read.</strong> A proof only tells you the code matches its contract. Somebody
+still has to decide whether the contract says the right thing, so it should be short, and written in the
+language the team already uses.</p>
+</li>
+<li>
+<p><strong>A second check on code that an AI agent may have written.</strong> If an agent writes the method body,
+the reviewer reads the contract and the solver checks the body against it.</p>
+</li>
+<li>
+<p><strong>A modern option on the JVM.</strong> Java has long had JML, with tools such as OpenJML and KeY.
+groovy-verify aims for the style of Dafny and Verus: contracts as native annotations, proofs found
+automatically, and failures reported as compile errors with an input that shows the problem.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Rattle&#8217;s small example programs port nicely, and two of them show these aims well. All of the Groovy below
+comes from <a href="https://github.com/paulk-asert/groovy-verify/blob/main/examples/rattle.md">the Rattle examples</a>
+in the groovy-verify repo, where each block is a test case that runs on every build. The Rust originals
+are &copy; Anthropic PBC and used under Rattle&#8217;s Apache 2.0 licence.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_bowling_night">Bowling night</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Rattle&#8217;s
+<a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/first_programs">first programs</a> are ordinary
+Rust programs, with one line added to mark them as Rattle&#8217;s Rust dialect. Each gets a verdict without anyone
+writing a contract or a proof. With no contract, the verdict says only that the program is <em>safe</em>. In
+the words of its README, "it may panic, run forever or print anything".</p>
+</div>
+<div class="paragraph">
+<p>One of them, <code>bowling_night</code>, scores a night of ten-pin bowling for five teams. Here is its scorer:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="rust">fn score(rolls: &amp;[u32]) -&gt; Scorecard {
+    let mut card = Scorecard::default();
+    let mut i = 0;
+    for _ in 0..10 {
+        let frame = match (rolls[i], rolls[i + 1]) {
+            (10, _) =&gt; Frame::Strike,
+            (a, b) if a + b == 10 =&gt; Frame::Spare(a),
+            (a, b) =&gt; Frame::Open(a, b),
+        };
+        card.total += match frame {
+            Frame::Strike =&gt; 10 + rolls[i + 1] + rolls[i + 2],
+            Frame::Spare(_) =&gt; 10 + rolls[i + 2],
+            Frame::Open(a, b) =&gt; a + b,
+        };
+        i += if frame == Frame::Strike { 1 } else { 2 };
+        card.frames.push(frame);
+    }
+    card
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>A strike scores ten plus the next two rolls, and a spare scores ten plus the next one. The last team,
+the Pin Pushers, finish on a spare, and the bonus roll that a spare needs isn&#8217;t on their sheet. So
+<code>rolls[i + 2]</code> reads past the end and the program stops with a panic. Its expected output ends
+right there, before the Pin Pushers get a score. A panic is safe, so the verdict stands. Safety alone
+doesn&#8217;t mean the program does what you wanted.</p>
+</div>
+<div class="sect2">
+<h3 id="_the_groovy_version">The Groovy version</h3>
+<div class="paragraph">
+<p>groovy-verify has no safety-only mode. Every array index is something it must prove is in bounds.
+So the Groovy version needs a precondition, and we may as well state a postcondition too:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">/** Scores ten frames of rolls, padded with zeros to 21. */
+@Requires({ rolls.length &gt;= 21 &amp;&amp; (0..&lt;rolls.length).every { rolls[it] &gt;= 0 &amp;&amp; rolls[it] &lt;= 10 } })
+@Ensures({ result &gt;= 0 &amp;&amp; result &lt;= 300 })
+static int score(int[] rolls) {
+    int total = 0
+    int i = 0
+    int frame = 0
+    @Invariant({ 0 &lt;= frame &amp;&amp; frame &lt;= 10 &amp;&amp; frame &lt;= i &amp;&amp; i &lt;= 2 * frame })
+    @Invariant({ 0 &lt;= total &amp;&amp; total &lt;= 30 * frame })
+    @Decreases({ 10 - frame })
+    while (frame &lt; 10) {
+        if (rolls[i] == 10) {
+            total = total + 10 + rolls[i + 1] + rolls[i + 2]
+            i = i + 1
+        } else if (rolls[i] + rolls[i + 1] == 10) {
+            total = total + 10 + rolls[i + 2]
+            i = i + 2
+        } else {
+            total = total + rolls[i] + rolls[i + 1]
+            i = i + 2
+        }
+        frame = frame + 1
+    }
+    return total
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The class is compiled with <code>@TypeChecked(extensions = 'verification.VerifyChecker')</code>, and it compiles.
+That means Z3 has proved, for every array the precondition allows, that no index goes out of bounds, that
+the loop finishes, and that the result is between 0 and 300.</p>
+</div>
+<div class="paragraph">
+<p>The contract is the part to read carefully, and it is two lines:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><code>@Requires</code>: the sheet has at least 21 rolls, and each roll knocks down between 0 and 10 pins.
+Twenty-one is the most that ten frames can read, so a shorter sheet is padded with zeros.</p>
+</li>
+<li>
+<p><code>@Ensures</code>: the score is between 0 and 300. Every bowler knows a perfect game is 300.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The invariants are the working. The first says a frame uses at most two rolls, so <code>i</code> is at most 18
+when the last frame starts and <code>rolls[i + 2]</code> is at most <code>rolls[20]</code>. The second says each frame adds at
+most 30. A reviewer who trusts the tool doesn&#8217;t need to check them. If an invariant is wrong or too weak,
+the proof fails, and the build with it. It can&#8217;t make a false contract pass.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_one_roll_short">One roll short</h3>
+<div class="paragraph">
+<p>Twenty rolls are enough for ten open frames, so 20 might look like a reasonable minimum:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@Requires({ rolls.length &gt;= 20 &amp;&amp; (0..&lt;rolls.length).every { rolls[it] &gt;= 0 &amp;&amp; rolls[it] &lt;= 10 } })</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With that one change the class no longer compiles. Two reads are flagged, the bonus for a strike and the
+bonus for a spare, and each error comes with a sheet that causes it. Here they are, with the
+<code>counterexample:</code> lines left out as they repeat the same values:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[Static type checking] - Possible IndexOutOfBoundsException: index may be out of bounds
+    obligation: 0 &lt;= (i + 2) &amp;&amp; (i + 2) &lt; rolls.length
+    fails on: score([1, 3, 4, 8, 1, 9, 2, 0, 9, 7, 7, 8, 5, 10, 3, 5, 1, 9, 10, 5] as int[])
+
+[Static type checking] - Possible IndexOutOfBoundsException: index may be out of bounds
+    obligation: 0 &lt;= (i + 2) &amp;&amp; (i + 2) &lt; rolls.length
+    fails on: score([4, 0, 3, 5, 2, 4, 7, 6, 5, 6, 0, 6, 0, 8, 7, 9, 0, 2, 1, 9] as int[])</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first sheet has a strike in the tenth frame and the second ends on a spare, <code>1, 9</code>. That second one
+is the Pin Pushers' bug, found without running anything. The <code>fails on:</code> line is a call you can paste into
+a test.</p>
+</div>
+<div class="paragraph">
+<p>Look closely at those sheets, though, and you&#8217;ll see something odd. The second has a frame of 7 and 6,
+which is thirteen pins from a rack of ten. The solver isn&#8217;t wrong. Our precondition says each <em>roll</em> is
+at most 10 and says nothing about each <em>frame</em>. This is the kind of thing a human review is for.
+The proof is sound, but it is a proof about the contract we wrote, and the counterexamples are a handy way
+to see what that contract really allows. Here the weaker precondition does no harm, since the scorer never
+reads out of bounds and never exceeds 300 even for impossible games. Stating "a complete, legal game"
+exactly is harder, because where each frame starts depends on the frames before it.</p>
+</div>
+<div class="paragraph">
+<p>We can also check that the 300 isn&#8217;t just a loose bound. If we claim 290 instead, with 29 a frame in the
+invariant, the proof fails with a familiar sheet (the error is trimmed again):</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[Static type checking] - Cannot prove loop invariant is preserved by the loop body in score
+    fails on: score([10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 4] as int[])</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_running_it">Running it</h3>
+<div class="paragraph">
+<p>The contracts are ordinary <code>groovy-contracts</code> annotations, so the same class also runs. Here it is
+on the sheets from Rattle&#8217;s <code>main</code>, each padded to 21 rolls:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def sheets = [
+    'Alley Cats'  : [10, 7, 3, 9, 0, 10, 0, 8, 8, 2, 0, 6, 10, 10, 10, 8, 1],
+    'Turkeys'     : [10] * 12,
+    'Slow Rollers': [1, 4, 4, 5, 6, 4, 5, 5, 10, 0, 1, 7, 3, 6, 4, 10, 2, 8, 6],
+    'Pin Pushers' : [8, 1, 10, 6, 2, 7, 3, 4, 4, 9, 0, 10, 5, 3, 2, 6, 9, 1],
+]
+sheets.each { team, rolls -&gt;
+    def padded = (rolls + [0] * 21).take(21) as int[]
+    println "$team: ${Bowling.score(padded)}"
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>Alley Cats: 167
+Turkeys: 300
+Slow Rollers: 133
+Pin Pushers: 110</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The first three match the scores in Rattle&#8217;s expected output, and the Pin Pushers get 110 instead of a
+panic. (Rattle&#8217;s other sheet, the Gutter Gang, has the word "five" for a roll and is skipped before scoring.)</p>
+</div>
+<div class="paragraph">
+<p>The verifier checks <code>score</code> itself. It doesn&#8217;t check a caller it never sees, such as a script or a Java
+class. For those, the contract is still there at runtime. Pass the Pin Pushers' sheet without padding and
+<code>groovy-contracts</code> stops the call at the door:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>org.apache.groovy.contracts.PreconditionViolation: &lt;groovy.contracts.Requires&gt; Bowling.score([int):int
+
+rolls.length &gt;= 21 &amp;&amp; (0..&lt;rolls.length).every { rolls[it] &gt;= 0 &amp;&amp; rolls[it] &lt;= 10 }
+|     |      |     |
+|     18     false false
+[8, 1, 10, 6, 2, 7, 3, 4, 4, 9, 0, 10, 5, 3, 2, 6, 9, 1]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>So one annotation does three jobs: it documents the method, it is proved at compile time, and it guards the
+method at runtime.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_dekkers_lock_the_first_step">Dekker&#8217;s lock, the first step</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The second example is about threads. Rattle&#8217;s
+<a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/dekker"><code>dekker</code></a> program runs the
+first step of Dekker&#8217;s mutual-exclusion algorithm on two real threads. Each thread raises its own flag,
+and then visits a shared counter only if the other thread&#8217;s flag is down:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="rust">/// With only release and acquire, both threads could read 0, and so race.
+#[total]
+fn try_to_visit(own: &amp;Flag, other: &amp;Flag, visits: &amp;Visits, ticket: Ticket)
+    requires { ticket ≡ specs.ticket_for own.now other.now visits.now }
+{
+    let Ticket {} = ticket;
+    own.0.store(1, Ordering::SeqCst);
+    if other.0.load(Ordering::SeqCst) == 0 {
+        unsafe { *visits.0.get() += 1 };
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Rattle proves that once both threads have finished there has been at most one visit. It proves this
+about the threads themselves, including the <code>unsafe</code> write, under its model of x86 memory. The proofs are
+several files of AnTT. This is Rattle doing what it was built for, and groovy-verify can&#8217;t follow it there.</p>
+</div>
+<div class="paragraph">
+<p>What groovy-verify can check is the <em>protocol</em>, as a model. This is how Leino models a lock in
+<a href="https://leino.science/papers/krml260.pdf">Modeling Concurrency in Dafny</a>: describe the whole system&#8217;s state, write an invariant over it, and prove
+one small lemma for each atomic step, saying that the step keeps the invariant. Each thread has a program
+counter: 0 before raising its flag, 1 with the flag raised, 2 after visiting, and 3 after seeing the
+other flag up and leaving.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">static boolean valid(int pcA, int pcB, int flagA, int flagB, int visits) {
+    0 &lt;= pcA &amp;&amp; pcA &lt;= 3 &amp;&amp; 0 &lt;= pcB &amp;&amp; pcB &lt;= 3 &amp;&amp;
+    (flagA == 1) == (pcA &gt;= 1) &amp;&amp; (flagB == 1) == (pcB &gt;= 1) &amp;&amp;
+    visits == (pcA == 2 ? 1 : 0) + (pcB == 2 ? 1 : 0) &amp;&amp;
+    !(pcA == 2 &amp;&amp; pcB == 2)
+}
+
+@Requires({ valid(pcA, pcB, flagA, flagB, visits) })
+@Ensures({ visits &lt;= 1 })
+static void atMostOneVisit(int pcA, int pcB, int flagA, int flagB, int visits) {}
+
+// A raises its flag (B's steps are symmetric).
+@Requires({ valid(pcA, pcB, flagA, flagB, visits) &amp;&amp; pcA == 0 &amp;&amp;
+            pcA2 == 1 &amp;&amp; flagA2 == 1 &amp;&amp; pcB2 == pcB &amp;&amp; flagB2 == flagB &amp;&amp; visits2 == visits })
+@Ensures({ valid(pcA2, pcB2, flagA2, flagB2, visits2) })
+static void raiseA(int pcA, int pcB, int flagA, int flagB, int visits,
+                   int pcA2, int pcB2, int flagA2, int flagB2, int visits2) {}
+
+// A reads B's flag: down, it visits; up, it leaves.
+@Requires({ valid(pcA, pcB, flagA, flagB, visits) &amp;&amp; pcA == 1 &amp;&amp;
+            pcB2 == pcB &amp;&amp; flagA2 == flagA &amp;&amp; flagB2 == flagB &amp;&amp;
+            (flagB == 0 ? (pcA2 == 2 &amp;&amp; visits2 == visits + 1) : (pcA2 == 3 &amp;&amp; visits2 == visits)) })
+@Ensures({ valid(pcA2, pcB2, flagA2, flagB2, visits2) })
+static void checkA(int pcA, int pcB, int flagA, int flagB, int visits,
+                   int pcA2, int pcB2, int flagA2, int flagB2, int visits2) {}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The methods have empty bodies. Each one is a lemma: its <code>@Requires</code> describes a state and one step from
+it, and its <code>@Ensures</code> says the new state is still <code>valid</code>. B&#8217;s two steps are the mirror image, and one
+more lemma says the starting state, both flags down and no visits, is <code>valid</code>. All of them compile, so
+<code>valid</code> holds in every reachable state, and <code>atMostOneVisit</code> says what that buys us.</p>
+</div>
+<div class="paragraph">
+<p>The interesting lemma is <code>checkA</code>. If A sees B&#8217;s flag down, then B hasn&#8217;t raised it, so B hasn&#8217;t visited.
+And when B does look, it will find A&#8217;s flag already up.</p>
+</div>
+<div class="sect2">
+<h3 id="_breaking_it">Breaking it</h3>
+<div class="paragraph">
+<p>A proof is more convincing when a broken version fails. Rattle&#8217;s broken version weakens the memory
+ordering so that both threads can read a stale 0. Our model has no notion of memory ordering, so that
+variant doesn&#8217;t port. The one that does is to swap the two steps, so a thread reads the other&#8217;s flag
+<em>before</em> raising its own. In that model, pc 1 means "saw the other flag down", and the next step raises
+the flag and visits without looking again:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">// A, having seen B's flag down at pc 1, raises its own and visits without looking again.
+@Requires({ valid(pcA, pcB, flagA, flagB, visits) &amp;&amp; pcA == 1 &amp;&amp;
+            pcA2 == 2 &amp;&amp; flagA2 == 1 &amp;&amp; pcB2 == pcB &amp;&amp; flagB2 == flagB &amp;&amp; visits2 == visits + 1 })
+@Ensures({ valid(pcA2, pcB2, flagA2, flagB2, visits2) })
+static void raiseAndVisitA(int pcA, int pcB, int flagA, int flagB, int visits,
+                           int pcA2, int pcB2, int flagA2, int flagB2, int visits2) {}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[Static type checking] - Cannot prove postcondition of raiseAndVisitA holds on this return path
+    ensured: this.valid(pcA2, pcB2, flagA2, flagB2, visits2)
+    counterexample: flagA = 0, flagA2 = 1, flagB = 1, flagB2 = 1, pcA = 1, pcA2 = 2, pcB = 2, pcB2 = 2, visits = 1, visits2 = 2
+    fails on: raiseAndVisitA(1, 2, 0, 1, 1, 2, 2, 1, 1, 2)</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The counterexample reads as a story. B is already visiting (<code>pcB = 2</code>, <code>visits = 1</code>). A looked earlier,
+when B&#8217;s flag was down, and now walks in as well (<code>visits2 = 2</code>).</p>
+</div>
+<div class="paragraph">
+<p>A failed lemma might only mean our invariant was too weak. To rule that out, here is the bad interleaving
+written out as straight-line code, with the claim that there is at most one visit:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">@Ensures({ result &lt;= 1 })
+static int run() {
+    int flagA = 0
+    int flagB = 0
+    int visits = 0
+    boolean aSawDown = flagB == 0      // A checks
+    boolean bSawDown = flagA == 0      // B checks
+    if (bSawDown) { flagB = 1; visits = visits + 1 }   // B raises and visits
+    if (aSawDown) { flagA = 1; visits = visits + 1 }   // A raises and visits
+    return visits
+}</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[Static type checking] - Cannot prove postcondition of run holds on this return path
+    ensured: (result &lt;= 1)
+    fails on: run()</pre>
+</div>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_the_model_doesnt_say">What the model doesn&#8217;t say</h3>
+<div class="paragraph">
+<p>It is worth being plain about the limits here. This proves a model of the protocol, not Groovy code running
+on threads, and nothing checks that the model matches such code. The model assumes each step is atomic
+and that every thread sees every write at once. And it is only Dekker&#8217;s first step: a thread that sees
+the other flag up just leaves, where the full lock would back off and try again. groovy-verify has other
+tools for real concurrent code, described in its
+<a href="https://github.com/paulk-asert/groovy-verify/blob/main/examples/concurrency.md">concurrency examples</a>,
+but none of them reach what Rattle proves for this program.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_who_reads_what">Who reads what</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Put the two tools side by side and the difference is one of depth and of who the reader is.</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 37.5%;">
+<col style="width: 37.5%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Rattle</th>
+<th class="tableblock halign-left valign-top">groovy-verify</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The language</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A new Rust-like language</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A practical subset of Groovy, with the standard <code>groovy-contracts</code> annotations</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Where the proof ends</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A model of x86 and Linux, through verified compiler backends</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Groovy source, as the verifier models it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Who finds the proof</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Written in AnTT, by people or by models</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The Z3 solver, guided by invariants in the code</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What you have to trust</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The AnTT checker, the compiler&#8217;s frontend, and the x86 and Linux model</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The verifier, Z3, the Groovy compiler and the JVM</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The right-hand column trusts a lot more. That is the price of staying inside an everyday language and
+toolchain, and for some software it is too high a price. If you need assurance down to the instructions,
+you need something like Rattle.</p>
+</div>
+<div class="paragraph">
+<p>Much of the software written on the JVM has a different problem. The code arrives quickly, more and more of
+it from AI agents, and the people responsible for it need a way to know what it does without reading every
+line. Contracts give them a smaller thing to read. In the bowling example a reviewer reads two lines, and
+the solver checks the twenty beneath them. If an agent wrote those twenty lines, and the invariants
+too, the review is the same. An agent can also be given the compile errors and asked to try again, since a
+failing call is a clear thing to fix.</p>
+</div>
+<div class="paragraph">
+<p>It doesn&#8217;t remove the need for judgment. The 7-and-6 frame above shows that a contract can pass and still
+say less than you thought. Review moves from "is this code right?" to "is this what we meant?", which is a
+better question for a person to be answering.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-verify/blob/main/examples/rattle.md">The Rattle examples</a> in the groovy-verify repo</p>
+</li>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-verify">groovy-verify</a></p>
+</li>
+<li>
+<p><a href="https://github.com/anthropics/rattle">Rattle</a>, with its
+<a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/first_programs">first programs</a> and
+<a href="https://github.com/anthropics/rattle/tree/main/rattle/tests/programs/dekker">Dekker example</a></p>
+</li>
+<li>
+<p><a href="https://groovy.apache.org/blog/groovy6-formal-methods">Groovy 6 features for formal method advocates</a></p>
+</li>
+<li>
+<p><a href="https://groovy.apache.org/blog/groovy-clearsplit">ClearSplit: one verified core, three Groovy 6 apps</a></p>
+</li>
+<li>
+<p><a href="https://groovy.apache.org/blog/who-tests-the-tests">Who tests the tests?</a></p>
+</li>
+<li>
+<p>K. Rustan M. Leino, <a href="https://leino.science/papers/krml260.pdf">Modeling Concurrency in Dafny</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Versions used: groovy-verify at its current <code>main</code>, built against a Groovy 6.0.2 snapshot, with Z3 4.14.1.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Rattle shows how far verification can go: a contract on a function, and a proof that reaches the bytes
+the processor runs. groovy-verify does a smaller job in a more familiar place. The contracts are
+ordinary Groovy annotations, short enough for a person to review. The solver checks the code against them
+when it is compiled, and when it can&#8217;t, it shows an input that fails. The same annotations then guard the
+code at runtime.</p>
+</div>
+<div class="paragraph">
+<p>Porting two of Rattle&#8217;s examples showed both sides. The bowling scorer gained a contract that anyone who
+has bowled can check, and the missing bonus roll turned up as a compile error. Dekker&#8217;s first step
+could only be proved as a model, where Rattle proves the real threads. Both tools are worth having, and for
+teams on the JVM who want a second check on their code, whoever or whatever wrote it, contracts are a good
+place to start.</p>
+</div>
+<div class="sidebarblock">
+<div class="content">
+<div class="title">Update history</div>
+<div class="paragraph">
+<p><strong>22/Dec/2026</strong>: Initial version</p>
+</div>
+</div>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
