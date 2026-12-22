@@ -312,6 +312,14 @@ steps to do just that:</p>
 <div class="paragraph">
 <p>That brings the typical error down to 2.5 pixels, from 15.7 for the sightings and 5.3 for the filter.</p>
 </div>
+<div class="paragraph">
+<p>Each estimate also comes with a covariance, which says how sure it is. Drawn as a circle that should hold the turnip
+95% of the time, it shows the filter growing surer with every sighting, and the replay surer again, most of all
+in mid-flight, where it has sightings on both sides:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/kalman_confidence.svg" alt="Two charts of the turnip&#8217;s flight with a circle every half second. The live filter&#8217;s circles shrink from about 49 pixels across to 10 as sightings arrive. The smoother&#8217;s are smaller, about 5 pixels across in mid-flight and 10 at either end" width="760"></span></p>
+</div>
 </div>
 </div>
 </div>
@@ -397,7 +405,12 @@ compare it with a sighting. Now the filter takes the corners:</p>
 <p><span class="image"><img src="./img/kalman_unscented.png" alt="Chart of the figure-of-eight track, with the unscented filter&#8217;s track staying close to both loops" width="560"></span></p>
 </div>
 <div class="paragraph">
-<p>On this lap the sightings are typically 11.4 pixels out, the linear filter 7.1 and the unscented filter 5.7.</p>
+<p>On this lap the sightings are typically 11.4 pixels out, the linear filter 7.1 and the unscented filter 5.7.
+Here is the same lap from behind the yellow kart, with both filters chasing it. Each filter makes one estimate a second,
+and its marker glides between them:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/kalman_race.gif" alt="Animation of the yellow kart going round the figure-of-eight, with sightings flashing up around it. The linear filter&#8217;s orange marker swings wide in the turns, while the unscented filter&#8217;s purple marker stays close to the kart. A minimap shows the whole track" width="600"></span></p>
 </div>
 </div>
 <div class="sect2">
