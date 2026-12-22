@@ -108,6 +108,9 @@ compilers for other languages have been verified, but that isn&#8217;t what groo
 what the contract says.</p>
 </div>
 <div class="paragraph">
+<p><span class="image"><img src="./img/rattle_proof_layers.png" alt="Five questions between a contract and a running program. Does the contract say what we meant? You decide, for both tools. Does the code meet the contract? Proved, for both. Is the source read correctly? Trusted and tested, for both. Does the machine code match? Proved for Rattle&#8217;s compiler backend; for groovy-verify, the Groovy compiler and the JVM are trusted. Does the processor behave? Rattle trusts and tests a model of x86 and Linux; groovy-verify trusts the processor, as nearly all software does" width="800"></span></p>
+</div>
+<div class="paragraph">
 <p>What the two projects share is the reason for doing this at all. Rattle&#8217;s README puts it this way:</p>
 </div>
 <div class="quoteblock">
@@ -194,6 +197,7 @@ doesn&#8217;t mean the program does what you wanted.</p>
 <h3 id="_the_groovy_version">The Groovy version</h3>
 <div class="paragraph">
 <p>groovy-verify has no safety-only mode. Every array index is something it must prove is in bounds.
+Plain Rattle, outside its Rust dialect, works the same way.
 So the Groovy version needs a precondition, and we may as well state a postcondition too:</p>
 </div>
 <div class="listingblock">
@@ -292,6 +296,11 @@ reads out of bounds and never exceeds 300 even for impossible games. Stating "a 
 exactly is harder, because where each frame starts depends on the frames before it.</p>
 </div>
 <div class="paragraph">
+<p>The postcondition deserves the same scrutiny. It limits the score but doesn&#8217;t say the score is right: a
+method that always returned 0 would satisfy this contract too. Ruling that out would take a specification
+of bowling scoring itself.</p>
+</div>
+<div class="paragraph">
 <p>We can also check that the 300 isn&#8217;t just a loose bound. If we claim 290 instead, with 29 a frame in the
 invariant, the proof fails with a familiar sheet (the error is trimmed again):</p>
 </div>
@@ -352,6 +361,115 @@ rolls.length &gt;= 21 &amp;&amp; (0..&lt;rolls.length).every { rolls[it] &gt;= 0
 <div class="paragraph">
 <p>So one annotation does three jobs: it documents the method, it is proved at compile time, and it guards the
 method at runtime.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_each_version_claims">What each version claims</h3>
+<div class="paragraph">
+<p>The two bowling programs make different claims, so it helps to line them up:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 42.8571%;">
+<col style="width: 28.5714%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Claim</th>
+<th class="tableblock halign-left valign-top">Rattle&#8217;s <code>bowling_night</code></th>
+<th class="tableblock halign-left valign-top">The Groovy <code>score</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No undefined behavior, such as a bad memory access</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proved</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Left to the JVM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Every index is in bounds</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not claimed, may panic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proved, given 21 rolls</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scoring always finishes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not claimed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proved</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The score is between 0 and 300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not claimed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proved</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The claims hold for the machine code</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Proved, for its x86 and Linux model</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not claimed</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The "not claimed" entries for Rattle are about this example, not about the language. Its example shows what you
+get with nothing written by hand, while ours needed a contract and invariants.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_the_same_contract_in_rattle">The same contract in Rattle</h3>
+<div class="paragraph">
+<p>So what happens if we give Rattle a contract like ours? We moved the scorer into plain Rattle to find out:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="rust">/// Scores ten frames of rolls, padded with zeros to 21.
+#[total]
+pub fn score(rolls: &amp;[u32]) -&gt; u32
+    requires long { 21 ≤ length rolls.now }
+    requires pins { specs.legal rolls.now }
+    ensures most { result ≤ 300 }
+    ensures exact { result ≡ specs.game rolls.now }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p><code>#[total]</code> says the function finishes and doesn&#8217;t panic, and <code>specs.legal</code> says each roll is at most 10.
+The first <code>ensures</code> is our familiar limit. To prove it, Rattle needed the same loop invariant as Groovy, here
+in AnTT with <code>×</code> for "and":</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>loop-frame = λ now. (now.frame ≤ 10) × (now.i ≤ 2 * now.frame) × (now.total ≤ 30 * now.frame);
+loop-frame-measure = λ now. 10 - now.frame;</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>With that, its default tactic did the rest, and a whole program built around the scorer carries the claims
+down to the machine code. As in Groovy, a method that always returns 0 passes this much of the contract, and
+asking for only 20 rolls fails on the same two bonus reads.</p>
+</div>
+<div class="paragraph">
+<p>The second <code>ensures</code> goes further and asks for the exact score. It needs a specification of bowling, which
+is a short recursive definition:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>-- What the next `left` frames score, if the first of them starts at roll i.
+abbrev pub frames : ℕ → List ℕ → ℕ → ℕ
+frames zero _ _ = 0
+frames (suc left) rolls i =
+  cond (eqb (pins rolls i) 10)
+    (10 + pins rolls (i + 1) + pins rolls (i + 2) + frames left rolls (i + 1))
+    (cond (eqb (pins rolls i + pins rolls (i + 1)) 10)
+      (10 + pins rolls (i + 2) + frames left rolls (i + 2))
+      (pins rolls i + pins rolls (i + 1) + frames left rolls (i + 2)))
+
+abbrev pub game : List ℕ → ℕ
+game rolls = frames 10 rolls 0</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>One more line in the invariant and a one-line lemma, and Rattle proves that too. Now the method that always
+returns 0 is rejected. We tried the same exact contract in groovy-verify, and as we wrote it, it falls
+outside the supported subset. The compiler said so, and didn&#8217;t let it through.</p>
 </div>
 </div>
 </div>
@@ -488,6 +606,16 @@ static int run() {
     fails on: run()</pre>
 </div>
 </div>
+<div class="paragraph">
+<p>Here are the two orderings side by side, with the threads taking turns in the same order, A, B, B, A:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/rattle_dekker_race.gif" alt="An animation of threads A and B taking turns in the order A, B, B, A. On the left, each raises its flag and then checks: both flags go up, each thread sees the other&#8217;s flag up and leaves, and visits stays at 0. On the right, each checks and then raises: both see the other&#8217;s flag down, then both raise their flags and visit, and visits reaches 2" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>On the left nobody gets in with this timing, which is safe but not much use. That&#8217;s why the full lock needs
+its back off and retry.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_what_the_model_doesnt_say">What the model doesn&#8217;t say</h3>
@@ -529,13 +657,8 @@ but none of them reach what Rattle proves for this program.</p>
 <td class="tableblock halign-left valign-top"><p class="tableblock">A practical subset of Groovy, with the standard <code>groovy-contracts</code> annotations</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Where the proof ends</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">A model of x86 and Linux, through verified compiler backends</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">The Groovy source, as the verifier models it</p></td>
-</tr>
-<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Who finds the proof</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">Written in AnTT, by people or by models</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Rattle&#8217;s tactics, guided by invariants, with harder proofs written in AnTT</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">The Z3 solver, guided by invariants in the code</p></td>
 </tr>
 <tr>
@@ -596,7 +719,8 @@ better question for a person to be answering.</p>
 </ul>
 </div>
 <div class="paragraph">
-<p>Versions used: groovy-verify at its current <code>main</code>, built against a Groovy 6.0.2 snapshot, with Z3 4.14.1.</p>
+<p>Versions used: groovy-verify at its current <code>main</code>, built against a Groovy 6.0.2 snapshot, with Z3 4.14.1.
+For Rattle, we used an unofficial community build of the compiler at commit <code>3237c1496</code>.</p>
 </div>
 </div>
 </div>
