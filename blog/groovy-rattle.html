@@ -554,6 +554,12 @@ edge of the solver&#8217;s two-second budget: sometimes the error names a failin
 solver could not decide. Either way the class doesn&#8217;t compile.</p>
 </div>
 <div class="paragraph">
+<p>We also let groovy-verify&#8217;s mutation harness loose on both versions. It makes small changes to the scorer,
+such as flipping a test or dropping a line, and asks whether the contract still accepts the result. With the
+300 limit, 32 of 66 changed scorers still compiled, among them one that scores an all-gutter game as 100.
+With the exact contract, none of 134 did.</p>
+</div>
+<div class="paragraph">
 <p>The trust is where it was. Rattle&#8217;s exact verdict covers the machine code. Ours covers the Groovy source.</p>
 </div>
 </div>
@@ -832,7 +838,8 @@ place to start.</p>
 <div class="title">Update history</div>
 <div class="paragraph">
 <p><strong>22/Dec/2026</strong>: Initial version<br>
-<strong>22/Dec/2026</strong>: groovy-verify now proves the exact score; added the Groovy version of that contract. Groovy version updated to Groovy 6.0.2.</p>
+<strong>22/Dec/2026</strong>: groovy-verify now proves the exact score; added the Groovy version of that contract. Groovy version updated to Groovy 6.0.2.<br>
+<strong>22/Dec/2026</strong>: Added the mutation harness&#8217;s count for the two contracts.</p>
 </div>
 </div>
 </div>
