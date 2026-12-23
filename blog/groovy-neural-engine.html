@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, apple silicon, neural engine, npu, core ml, onnx runtime, litert-lm, gemma, langchain4j, jupyter, notebook, local ai, energy'/><meta name='description' content='A dog photo and a Sherlock Holmes story, run from a Groovy notebook on a Mac&apos;s CPU, GPU and Neural Engine, timing each and measuring the energy used.'/><title>The Apache Groovy programming language - Blogs - The case of the idle chip: Groovy&reg; on Apple&#8217;s Neural Engine</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>The case of the idle chip: Groovy&reg; on Apple&#8217;s Neural Engine</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_exhibit_a_a_dog' class='anchor-link'>Exhibit A: a dog</a></li><li><a href='#_the_curious_incident_of_the_chip_that_did_nothing' class='anchor-link'>The curious incident of the chip that did nothing</a></li><li><a href='#_exhibit_b_a_snake' class='anchor-link'>Exhibit B: a snake</a></li><li><a href='#_which_chip_should_get_the_job' class='anchor-link'>Which chip should get the job?</a></li><li><a href='#_caveats' class='anchor-link'>Caveats</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-jupyter'>Groovy&reg; Notebooks with groovy-jupyter</a></li><li><a href='./groovy-tornadoes'>Analysing tornadoes on TornadoVM with Groovy&reg;</a></li><li><a href='./groovy-kalman'>Turnips and turbo moles: Kalman filters with Groovy&reg;, Hipparchus and groovy-jupyter</a></li><li><a href='./groovy-ai'>Exploring AI with Groovy&reg;</a></li><li><a href='./groovy-butterflies'>Butterflies from noise: a diffusion model in Groovy&reg;</a></li><li><a href='./groovy-tornadovm'>Running Groovy on the GPU with TornadoVM</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>The case of the idle chip: Groovy&reg; on Apple&#8217;s Neural Engine</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-23 08:00AM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">Every Apple silicon Mac has a chip built for neural networks, and most local AI tools leave it idle. In this post we put it to work from a Groovy notebook. It names a dog, solves a Sherlock Holmes mystery, and uses less than a tenth of the GPU&#8217;s energy both times. We also catch it quietly skipping work.</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/neural_engine_card.png" alt="Two panels. For a photo of a Samoyed, the CPU uses 166 millijoules, the GPU 57 and the Neural Engine 5. For a Sherlock Holmes story, the GPU takes 11 seconds and 327 joules, and the Neural Engine 6.1 seconds and 24 joules" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>An Apple silicon Mac can run a neural network in three places: the CPU, the GPU and the Neural Engine.
+Most tools for running language models locally use the GPU. Then, on December 17, Google
+<a href="https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/">ran its Gemma 4 model on the Neural Engine</a>
+and reported summarizing a long document 1.5 times faster than on the GPU, with 13.2 times less energy.
+Kudos to Pawel Bulowski, who gave us the idea for this post. His <a href="https://www.linkedin.com/posts/pawel-bulowski-ai-agents_theres-a-chip-in-every-m-series-macbook-activity-7541170806546935810-IAjb">LinkedIn post</a>
+explains neatly why: the Neural Engine is the slower writer, but a much faster reader.</p>
+</div>
+<div class="paragraph">
+<p>Those are big claims for a chip that many of us already own, so let&#8217;s investigate.
+Our earlier posts reached the GPU with <a href="groovy-tornadovm.html">TornadoVM</a> and <a href="groovy-butterflies.html">jitNN</a>, but
+they can&#8217;t help here. They generate code for the GPU, while Apple only opens the
+Neural Engine to programs through its own frameworks, such as Core ML and Core AI. So we&#8217;ll use two libraries that
+sit on top of those: <a href="https://onnxruntime.ai/">ONNX Runtime</a> for the photo and
+<a href="https://github.com/google-ai-edge/LiteRT-LM">LiteRT-LM</a> for the story.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/neural_engine_routes.png" alt="Diagram of the routes from a Groovy notebook to the three chips. The photo goes to ONNX Runtime, which uses the CPU directly, or the CPU, GPU or Neural Engine through Core ML. The story goes through LangChain4j to LiteRT-LM, which reaches the GPU through Metal and the Neural Engine through Core AI" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>The code is from the <a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/neural-engine.ipynb">neural-engine notebook</a>
+in <a href="groovy-jupyter.html">groovy-jupyter</a>. We ran it with Groovy 6.0.2 on an M4 Pro Mac mini with macOS 27.3.1.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exhibit_a_a_dog">Exhibit A: a dog</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Our first model is ResNet-50, a classic image classifier that tells 1,000 kinds of thing apart.
+ONNX Runtime has a Java API, so one <code>@Grab</code> is all the setup we need. Its Core ML support has an
+option, <code>MLComputeUnits</code>, that says which chips may be used:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">open = { File model, Map coreML = null, Map sizes = [N: 1] -&gt;
+    def options = new OrtSession.SessionOptions()
+    options.sessionLogLevel = OrtLoggingLevel.ORT_LOGGING_LEVEL_ERROR
+    sizes.each { name, size -&gt; options.setSymbolicDimensionValue(name, size) }
+    if (coreML) options.addCoreML(coreML.collectEntries { k, v -&gt; [k, v as String] } + [RequireStaticInputShapes: '1'])
+    env.createSession(model.path, options)
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>That makes our line-up of suspects a map:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">racers = [
+    'ONNX Runtime, CPU'    : open(resnet),
+    'Core ML, CPU'         : open(resnet, [ModelFormat: 'NeuralNetwork', MLComputeUnits: 'CPUOnly']),
+    'Core ML, GPU'         : open(resnet, [ModelFormat: 'NeuralNetwork', MLComputeUnits: 'CPUAndGPU']),
+    'Core ML, Neural Engine': open(resnet, [ModelFormat: 'NeuralNetwork', MLComputeUnits: 'CPUAndNeuralEngine']),
+]
+results = racers.collect { name, session -&gt; row(name, session) }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>The <code>row</code> closure, in the notebook, shows each one the same photo over and over for two seconds. For the energy, a small script
+logs the output of Apple&#8217;s <code>powermetrics</code> tool while the notebook runs, and we add up the CPU, GPU and Neural Engine power:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">on</th>
+<th class="tableblock halign-right valign-top">ms each</th>
+<th class="tableblock halign-right valign-top">CPU W</th>
+<th class="tableblock halign-right valign-top">GPU W</th>
+<th class="tableblock halign-right valign-top">Neural Engine W</th>
+<th class="tableblock halign-right valign-top">mJ each</th>
+<th class="tableblock halign-left valign-top">16-bit scores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ONNX Runtime, CPU</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">9.03</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">18.3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">166.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core ML, CPU</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">9.85</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">8.5</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">83.9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core ML, GPU</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4.10</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.8</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">13.1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">56.7</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Core ML, Neural Engine</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1.15</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.7</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3.3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4.8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">true</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>All four agree that the dog is a Samoyed. The Neural Engine gets there 3.6 times faster than the GPU,
+with about a twelfth of the energy.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_curious_incident_of_the_chip_that_did_nothing">The curious incident of the chip that did nothing</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>What&#8217;s that last column for? It&#8217;s our fingerprint test.
+The Neural Engine calculates with 16-bit numbers, while the other three here use 32-bit ones. If all 1,000 scores happen to be
+numbers that fit exactly into 16 bits, we know who did the work. Since JDK 20, that&#8217;s a one-liner:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">all16bit = { session -&gt; scores(session, photoInput).every { Float.float16ToFloat(Float.floatToFloat16(it)) == it } }</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>It earns its keep when we make one innocent-looking change, asking for Core ML&#8217;s newer <code>MLProgram</code> model format:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">fallback = open(resnet, [ModelFormat: 'MLProgram', MLComputeUnits: 'CPUAndNeuralEngine'])
+[row('asked for the Neural Engine', fallback)]</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">on</th>
+<th class="tableblock halign-right valign-top">ms each</th>
+<th class="tableblock halign-right valign-top">CPU W</th>
+<th class="tableblock halign-right valign-top">GPU W</th>
+<th class="tableblock halign-right valign-top">Neural Engine W</th>
+<th class="tableblock halign-right valign-top">mJ each</th>
+<th class="tableblock halign-left valign-top">16-bit scores</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">asked for the Neural Engine</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">8.59</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">6.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">0.0</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">51.8</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">false</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>There&#8217;s no error, and it still sees a Samoyed. But it takes about as long as the CPU, the fingerprint has gone, and the Neural Engine
+drew no power at all. Like the dog that didn&#8217;t bark in the night-time, the clue is what <em>didn&#8217;t</em> happen.</p>
+</div>
+<div class="paragraph">
+<p><code>CPUAndNeuralEngine</code> <em>allows</em> Core ML to use the Neural Engine. It doesn&#8217;t promise that it will.
+The likely reason here is that the newer format keeps the model&#8217;s 32-bit numbers, where the older one lets Core ML shorten them.
+Whatever the cause, the lesson is the same: measure; don&#8217;t trust the setting.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_exhibit_b_a_snake">Exhibit B: a snake</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Now for something wordier. We&#8217;ll give a language model all of Arthur Conan Doyle&#8217;s <em>The Adventure of the Speckled Band</em>,
+9,812 words from <a href="https://www.gutenberg.org/ebooks/1661">Project Gutenberg</a>, and ask whodunit.
+If you haven&#8217;t read it, <strong>spoilers follow</strong> (though you&#8217;ve had since 1892).</p>
+</div>
+<div class="paragraph">
+<p>The model is Gemma 4 E2B. LiteRT-LM&#8217;s command-line tool includes a server that speaks OpenAI&#8217;s
+protocol, so <a href="https://github.com/langchain4j/langchain4j">LangChain4j</a> can talk to it like any other. We run two servers, one for each chip:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">gemma = [GPU: ['gemma-gpu', 9380], 'Neural Engine': ['gemma-ane', 9379]].collectEntries { chip, server -&gt;
+    def (name, port) = server
+    [chip, OpenAiStreamingChatModel.builder().baseUrl("http://localhost:$port/v1").apiKey('none')
+        .modelName(name).temperature(0d).timeout(Duration.ofMinutes(10)).build()]
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This part needs macOS 27, some nightly Python packages and a 6 GB download. The notebook has the steps.
+Be patient with the first question to the Neural Engine, as macOS spends two or three minutes compiling the model for your chip.</p>
+</div>
+<div class="paragraph">
+<p>The notebook&#8217;s <code>ask</code> closure streams the answer, noting when the first word arrives. Then we pose the question:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">prompt = "Here is a story.\n\n$story\n\nIn about 100 words: who did it, how, and how did Holmes work it out?" as String
+answers = gemma.keySet().collectEntries { chip -&gt; [chip, ask(chip, prompt)] }</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">on</th>
+<th class="tableblock halign-right valign-top">tokens read</th>
+<th class="tableblock halign-right valign-top">tokens written</th>
+<th class="tableblock halign-right valign-top">first word (s)</th>
+<th class="tableblock halign-right valign-top">finished (s)</th>
+<th class="tableblock halign-right valign-top">reads/s</th>
+<th class="tableblock halign-right valign-top">writes/s</th>
+<th class="tableblock halign-right valign-top">joules</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GPU</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">14402</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">101</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">9.70</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">11.03</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1484</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">75.3</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">327</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neural Engine</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">14402</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">108</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3.73</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">6.10</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">3860</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">45.1</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">24</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The Neural Engine had finished its whole answer before the GPU had written a word. It took 24 joules against the GPU&#8217;s 327,
+over 13 times less. That&#8217;s close to Google&#8217;s figure, though the two aren&#8217;t measured quite the same way: ours includes the power the
+chip uses when idle, and theirs doesn&#8217;t.</p>
+</div>
+<div class="paragraph">
+<p>Here&#8217;s that run again in real time. The notebook only times the first word and the finish, so the steady speeds in between are our simplification:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/neural_engine_race.gif" alt="Animation of the GPU above the Neural Engine, each reading the story as a stream of blue squares and then writing its answer. The Neural Engine starts writing after 3.7 seconds and finishes after 6.1, using 24 joules, while the GPU is still reading. The GPU starts writing after 9.7 seconds and finishes after 11.0, using 327 joules" width="800"></span></p>
+</div>
+<div class="sect2">
+<h3 id="_but_did_it_solve_the_case">But did it solve the case?</h3>
+<div class="paragraph">
+<p>Here&#8217;s what the Neural Engine deduced:</p>
+</div>
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p>The story concludes with Sherlock Holmes deducing that Dr. Grimesby Roylott&#8217;s death was caused by a venomous snake, likely a swamp adder, which he had trained to enter the room through a small ventilator and descend a rope to bite the victim. Holmes realized the clues—the bell-rope, the milk saucer, the safe, and the dying allusion to a "speckled band"—pointed to this sinister plan. He concluded that the doctor was indirectly responsible for the death by his manipulation of the dangerous animal.</p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p>It has the right culprit, the right snake and most of the right clues. The ending is muddled, though. The snake turned on the doctor after
+Holmes drove it back through the ventilator, and it&#8217;s Holmes who calls himself indirectly responsible. The doctor&#8217;s first victim, his
+stepdaughter Julia, isn&#8217;t mentioned at all.</p>
+</div>
+<div class="paragraph">
+<p>The GPU&#8217;s answer is much the same, muddle included. That&#8217;s down to the small model, not the chip. More Watson than Holmes, perhaps.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_which_chip_should_get_the_job">Which chip should get the job?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Look at the last few columns again. The Neural Engine reads 2.6 times faster than the GPU, but the GPU writes 1.7 times
+faster than the Neural Engine. Our question was nearly all reading, which suited the Neural Engine. How long does an answer need to be before the
+GPU catches up? With both speeds for both chips, that&#8217;s a line of arithmetic:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">speeds = answers.collectEntries { chip, a -&gt; [chip, [reads: a.read / a.wait, writes: (a.wrote - 1) / (a.total - a.wait)]] }
+gpu = speeds.GPU; ane = speeds['Neural Engine']
+crossover = { read -&gt; read * (1 / gpu.reads - 1 / ane.reads) / (1 / ane.writes - 1 / gpu.writes) }
+[500, 4000, 16000, 30000].collect { ['tokens to read': it, 'GPU wins after writing': crossover(it).round() as int] }</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all" style="width: 50%;">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-right valign-top">tokens to read</th>
+<th class="tableblock halign-right valign-top">GPU wins after writing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">23</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock">4000</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">187</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">746</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-right valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-right valign-top"><p class="tableblock">1399</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>For our story, the lines cross at a little under 700 tokens. In the notebook, a slider lets you change the length of the prompt and watch
+the crossing point move:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/neural_engine_crossover.png" alt="Line chart of seconds against tokens written, for a 14,402 token prompt. The Neural Engine starts lower, at about 4 seconds against the GPU&#8217;s 10, but climbs faster, and the lines cross at a little under 700 tokens" width="665"></span></p>
+</div>
+<div class="paragraph">
+<p>Pawel did the same sum with Google&#8217;s numbers for a 16,000 token document, and got about 460 tokens. We get 746 for that length,
+as the GPU took longer to do its reading in our run.</p>
+</div>
+<div class="paragraph">
+<p>This assumes each chip keeps the same speed whatever the length, so treat it as a guide:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Long document, short answer</strong>: the Neural Engine. Think of summarizing, classifying, or pulling facts out of a report.</p>
+</li>
+<li>
+<p><strong>Short question, long answer</strong>: the GPU, if speed is what matters. Think of chatting, or drafting a document.</p>
+</li>
+<li>
+<p><strong>Running on battery, or the GPU is busy</strong>: the Neural Engine is worth a look, even if you wait a little longer.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_caveats">Caveats</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>These are single runs on one Mac. Expect your numbers to differ.</p>
+</li>
+<li>
+<p>The power figures are <code>powermetrics</code> estimates for the CPU, GPU and Neural Engine, and not for the whole computer.</p>
+</li>
+<li>
+<p>The race between chips is also a race between software. A different GPU library might do better, or worse, than the ones here.</p>
+</li>
+<li>
+<p>The packages that run Gemma on the Neural Engine are nightly builds, so details may change.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The idle chip turns out to be rather good at its job. It classified photos 3.6 times faster than the GPU and
+read a detective story 2.6 times faster, using less than a tenth of the energy each time. It&#8217;s not the answer to everything,
+as the GPU is still the faster writer, and it can sit out the work without telling you.</p>
+</div>
+<div class="paragraph">
+<p>From Groovy, none of this took any native code: a <code>@Grab</code> for each library, a map of contenders, and a few closures to
+time them. And when the settings said one thing and the numbers said another, a notebook was a good place to do the detective work.
+If you have an Apple silicon Mac, give it a try, and let us know what your idle chip can do!</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/neural-engine.ipynb">The neural-engine notebook</a>, and
+<a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/ane/watts.sh">the script that logs the power used</a></p>
+</li>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-jupyter">groovy-jupyter</a></p>
+</li>
+<li>
+<p><a href="https://developers.googleblog.com/run-gemma-4-faster-on-desktop-with-new-litert-accelerators/">Run Gemma 4 faster on desktop with new LiteRT accelerators</a></p>
+</li>
+<li>
+<p><a href="https://www.linkedin.com/posts/pawel-bulowski-ai-agents_theres-a-chip-in-every-m-series-macbook-activity-7541170806546935810-IAjb">Pawel Bulowski&#8217;s post</a> on LinkedIn</p>
+</li>
+<li>
+<p><a href="https://onnxruntime.ai/docs/execution-providers/CoreML-ExecutionProvider.html">ONNX Runtime&#8217;s Core ML support</a></p>
+</li>
+<li>
+<p><a href="https://github.com/google-ai-edge/LiteRT-LM">LiteRT-LM</a> and <a href="https://github.com/langchain4j/langchain4j">LangChain4j</a></p>
+</li>
+<li>
+<p><a href="groovy-jupyter.html">Groovy Notebooks with groovy-jupyter</a></p>
+</li>
+<li>
+<p><a href="groovy-tornadovm.html">Running Groovy on the GPU with TornadoVM</a></p>
+</li>
+<li>
+<p><a href="groovy-butterflies.html">Butterflies from noise: a diffusion model in Groovy</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
