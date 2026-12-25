@@ -367,6 +367,13 @@ chip uses when idle, and theirs doesn&#8217;t.</p>
 <div class="paragraph">
 <p><span class="image"><img src="./img/neural_engine_race.gif" alt="Animation of the GPU above the Neural Engine, each reading the story as a stream of blue squares and then writing its answer. The Neural Engine starts writing after 3.7 seconds and finishes after 6.1, using 24 joules, while the GPU is still reading. The GPU starts writing after 9.7 seconds and finishes after 11.0, using 327 joules" width="800"></span></p>
 </div>
+<div class="paragraph">
+<p>You can also catch each chip in the act. These are captures from the small screen on my docking station, taken while running the story again.
+They&#8217;re moments rather than averages, and the GPU is never quite idle, since it&#8217;s also drawing the Mac&#8217;s screen:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/neural_engine_dock.png" alt="Two system monitor cards. With Gemma 4 on the GPU, the GPU is at 99% and the Neural Engine at 0%, drawing 0.0 watts. With Gemma 4 on the Neural Engine, the Neural Engine is at 85%, drawing 1.8 watts, and the GPU is at 12%" width="800"></span></p>
+</div>
 <div class="sect2">
 <h3 id="_but_did_it_solve_the_case">But did it solve the case?</h3>
 <div class="paragraph">
@@ -477,7 +484,8 @@ as the GPU took longer to do its reading in our run.</p>
 <p>The power figures are <code>powermetrics</code> estimates for the CPU, GPU and Neural Engine, and not for the whole computer.</p>
 </li>
 <li>
-<p>The race between chips is also a race between software. A different GPU library might do better, or worse, than the ones here.</p>
+<p>The race between chips is also a race between software. A different GPU library might do better, or worse, than the ones here.
+For the story, the two chips also use different builds of Gemma (2.5 GB for the GPU, 3.2 GB for the Neural Engine), which may be quantized differently.</p>
 </li>
 <li>
 <p>The packages that run Gemma on the Neural Engine are nightly builds, so details may change.</p>
