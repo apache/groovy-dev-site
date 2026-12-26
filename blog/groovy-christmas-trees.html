@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<!--[if lt IE 7]>      <html class="no-js lt-ie9 lt-ie8 lt-ie7"> <![endif]-->
+<!--[if IE 7]>         <html class="no-js lt-ie9 lt-ie8"> <![endif]-->
+<!--[if IE 8]>         <html class="no-js lt-ie9"> <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js"> <!--<![endif]--><head>
+    <meta charset='utf-8'/><meta http-equiv='X-UA-Compatible' content='IE=edge'/><meta name='viewport' content='width=device-width, initial-scale=1'/><meta name='keywords' content='groovy, jitnn, onnx, clip, resnet, zero-shot, image classification, jupyter, groovy-jupyter, machine learning, deep learning, christmas'/><meta name='description' content='Nebulae, worms, crystals and cells that look like Christmas trees, ranked by three judges in Groovy: geometry, CLIP and ResNet-50 run with jitNN.'/><title>The Apache Groovy programming language - Blogs - Which Bit of Science is the Most Christmas Tree? Image Judging with Groovy&reg; and jitNN</title><link href='../img/favicon.ico' type='image/x-ico' rel='icon'/><script src='../js/matomo.js'></script><link rel='stylesheet' type='text/css' href='../css/bootstrap.css'/><link rel='stylesheet' type='text/css' href='../css/fontawesome.min.css'/><link rel='stylesheet' type='text/css' href='../css/brands.min.css'/><link rel='stylesheet' type='text/css' href='../css/regular.min.css'/><link rel='stylesheet' type='text/css' href='../css/solid.min.css'/><link rel='stylesheet' type='text/css' href='../css/style.css'/><link rel='stylesheet' type='text/css' href='../css/modern-design.css'/><link rel='stylesheet' type='text/css' href='../css/prettify.min.css'/>
+</head><body>
+    <div id='fork-me'>
+        <a href='https://github.com/apache/groovy'>
+            <img style='position: fixed; top: 20px; right: -58px; border: 0; z-index: 100; transform: rotate(45deg);' src='../img/horizontal-github-ribbon.png'/>
+        </a>
+    </div><div id='st-container' class='st-container st-effect-9'>
+        <nav class='st-menu st-effect-9' id='menu-12'>
+            <h2 class='icon icon-lab'>Socialize</h2><ul>
+                <li>
+                    <a href='https://groovy-lang.org/mailing-lists.html' class='icon'><span class='fa fa-classic fa-regular fa-envelope'></span> Discuss on the mailing list</a>
+                </li><li>
+                    <a href='https://x.com/ApacheGroovy' class='icon'><span class='fa fa-brands fa-x-twitter'></span> Groovy on X</a>
+                </li><li>
+                    <a href='https://bsky.app/profile/groovy.apache.org' class='icon'><span class='fa fa-brands fa-bluesky'></span> Groovy on Bluesky</a>
+                </li><li>
+                    <a href='https://fosstodon.org/@ApacheGroovy' class='icon'><span class='fa fa-brands fa-mastodon'></span> Groovy on Mastodon</a>
+                </li><li>
+                    <a href='https://www.linkedin.com/company/106402668/' class='icon'><span class='fa fa-brands fa-linkedin'></span> Groovy on LinkedIn</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/events.html' class='icon'><span class='fa fa-classic fa-solid fa-calendar-days'></span> Events and conferences</a>
+                </li><li>
+                    <a href='https://github.com/apache/groovy' class='icon'><span class='fa fa-brands fa-github'></span> Source code on GitHub</a>
+                </li><li>
+                    <a href='https://groovy-lang.org/reporting-issues.html' class='icon'><span class='fa fa-classic fa-solid fa-bug'></span> Report issues in Jira</a>
+                </li><li>
+                    <a href='http://stackoverflow.com/questions/tagged/groovy' class='icon'><span class='fa fa-brands fa-stack-overflow'></span> Stack Overflow questions</a>
+                </li><li>
+                    <a href='http://www.groovycommunity.com/' class='icon'><span class='fa fa-brands fa-slack'></span> Slack Community</a>
+                </li>
+            </ul>
+        </nav><div class='st-pusher'>
+            <div class='st-content'>
+                <div class='st-content-inner'>
+                    <!--[if lt IE 7]>
+                    <p class="browsehappy">You are using an <strong>outdated</strong> browser. Please <a href="http://browsehappy.com/">upgrade your browser</a> to improve your experience.</p>
+                <![endif]--><div><div class='navbar navbar-default navbar-static-top' role='navigation'>
+                            <div class='container'>
+                                <div class='navbar-header'>
+                                    <button type='button' class='navbar-toggle' data-toggle='collapse' data-target='.navbar-collapse'>
+                                        <span class='sr-only'></span><span class='icon-bar'></span><span class='icon-bar'></span><span class='icon-bar'></span>
+                                    </button><a class='navbar-brand' href='../index.html'>
+                                        <i class='fa-classic fa-solid fa-star'></i> Apache Groovy&reg;
+                                    </a>
+                                </div><div class='navbar-collapse collapse'>
+                                    <ul class='nav navbar-nav navbar-right'>
+                                        <li class=''><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li class=''><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li class=''><a href='/download.html'>Download</a></li><li class=''><a href='https://groovy-lang.org/support.html'>Support</a></li><li class=''><a href='/'>Contribute</a></li><li class=''><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li class=''><a href='/blog'>Blog posts</a></li><li class=''><a href='https://groovy.apache.org/events.html'></a></li><li>
+                                            <a data-effect='st-effect-9' class='st-trigger' href='#'>Socialize</a>
+                                        </li><li class=''>
+                                            <a href='../search.html'>
+                                                <i class='fa-classic fa-solid fa-magnifying-glass'></i>
+                                            </a>
+                                        </li><li>
+                                            <button id='theme-switcher' class='theme-switcher' type='button' title='Toggle theme' aria-label='Toggle theme'>
+                                                <span class='theme-icon'></span>
+                                            </button>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div><div id='content' class='page-1'><div class='row'><div class='row-fluid'><div class='col-lg-3'><ul class='nav-sidebar'><li><a href='./'>Blog index</a></li><li class='active'><a href='#doc'>Which Bit of Science is the Most Christmas Tree? Image Judging with Groovy&reg; and jitNN</a></li><li><a href='#_introduction' class='anchor-link'>Introduction</a></li><li><a href='#_the_entrants' class='anchor-link'>The entrants</a></li><li><a href='#_judge_1_geometry' class='anchor-link'>Judge 1: geometry</a></li><li><a href='#_judge_2_clip' class='anchor-link'>Judge 2: CLIP</a></li><li><a href='#_judge_3_resnet_50' class='anchor-link'>Judge 3: ResNet-50</a></li><li><a href='#_the_leaderboard' class='anchor-link'>The leaderboard</a></li><li><a href='#_which_way_is_up' class='anchor-link'>Which way is up?</a></li><li><a href='#_things_to_know' class='anchor-link'>Things to know</a></li><li><a href='#_conclusion' class='anchor-link'>Conclusion</a></li><li><a href='#_further_information' class='anchor-link'>Further information</a></li><li><a href='#_picture_credits' class='anchor-link'>Picture credits</a></li></ul><br/><ul class='nav-sidebar'><li style='padding: 0.35em 0.625em; background-color: #eee'><span>Related posts</span></li><li><a href='./groovy-visrec'>Fruity Visual Recognition with Groovy&reg; and JSR 381</a></li><li><a href='./groovy-jupyter'>Groovy&reg; Notebooks with groovy-jupyter</a></li><li><a href='./groovy-butterflies'>Butterflies from noise: a diffusion model in Groovy&reg;</a></li><li><a href='./groovy-tornadoes'>Analysing tornadoes on TornadoVM with Groovy&reg;</a></li><li><a href='./classifying-iris-flowers-with-deep'>Classifying Iris Flowers with Deep Learning, Groovy&reg; and GraalVM</a></li><li><a href='./detecting-objects-with-groovy-the'>Detecting objects with Groovy&reg;, the Deep Java Library (DJL), and Apache MXNet</a></li><li><a href='./groovy-neural-engine'>The case of the idle chip: Groovy&reg; on Apple&#8217;s Neural Engine</a></li><li><a href='./groovy-text-similarity'>Groovy&reg; Text Similarity</a></li><li><a href='./groovy-kalman'>Turnips and turbo moles: Kalman filters with Groovy&reg;, Hipparchus and groovy-jupyter</a></li><li><a href='./deep-learning-and-eclipse-collections'>Deep Learning and Eclipse Collections</a></li></ul></div><div class='col-lg-8 col-lg-pull-0'><a name='doc'></a><h1>Which Bit of Science is the Most Christmas Tree? Image Judging with Groovy&reg; and jitNN</h1><p><div style='display:flex;padding:0.2ex'><span>Author:&nbsp;</span>
+<a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><img style="border-radius:50%;height:48px;width:auto" src="img/paulk-asert.png" alt="Paul King"></a>
+<div style="display:grid;align-items:center;margin:0.1ex;padding:0ex">
+  <div><a href="https://github.com/paulk-asert/" target="_blank" rel="noopener noreferrer"><span>Paul King</span></a></div>
+  <div><small><i>PMC Member</i></small></div>
+</div>
+        </div><br/><span>Published: 2026-12-26 08:00AM</span></p><hr/><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="quoteblock">
+<blockquote>
+<div class="paragraph">
+<p><span class="blue">Every December, science finds Christmas trees in unlikely places. In this post, three judges written in Groovy rank them: one that measures triangles and greenness, and two neural networks, CLIP and ResNet-50, imported from ONNX files and run with jitNN.</span></p>
+</div>
+</blockquote>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/christmas_trees_hero.png" alt="Which bit of science is the most Christmas tree? Three of the entrants, NASA&#8217;s Christmas Tree Cluster, fluorescent cells in the shape of a tree and a child&#8217;s drawing, beside a leaderboard of ranks from three judges: geometry, CLIP and ResNet-50. The cells rank 3, 5 and 2 and the cluster 10, 13 and 16" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>Search for science that looks like a Christmas tree and you&#8217;ll find plenty: the
+<a href="https://chandra.harvard.edu/photo/2023/ngc2264/">Christmas Tree Cluster</a> of young stars, Christmas tree worms on
+coral reefs, the branching <a href="https://en.wikipedia.org/wiki/Lichtenberg_figure">Lichtenberg figures</a> left by an
+electrical discharge in acrylic, crystals that grow as dendrites, and an award-winning
+<a href="https://focalplane.biologists.com/2023/01/18/scottish-microscopy-societys-christmas-cracker-winner/">microscope image of cells</a>
+by Dr Jamie Whitelaw called <em>Cells Actin like a Xmas Tree</em>.</p>
+</div>
+<div class="paragraph">
+<p>They can&#8217;t all be the most like a Christmas tree, so we hold a contest. Each entrant is a picture, and three
+judges score it:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>Geometry</strong> uses no machine learning. It measures what a child would draw: a green triangle with baubles.</p>
+</li>
+<li>
+<p><a href="https://github.com/openai/CLIP"><strong>CLIP</strong></a> puts pictures and sentences in the same space, so we can ask how close
+a picture is to the words "a Christmas tree".</p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/1512.03385"><strong>ResNet-50</strong></a> names 1,000 kinds of thing. A Christmas tree isn&#8217;t one of them,
+so we ask how close a picture is to photos of real trees.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Both networks are published as <a href="https://onnx.ai/">ONNX</a> files.
+<a href="https://github.com/beestream-ai/jitNN">jitNN</a>, which we used in the
+<a href="groovy-jupyter.html">groovy-jupyter</a> and <a href="groovy-butterflies.html">butterflies</a> posts, imports them and runs them on its
+own kernels, here on the CPU.</p>
+</div>
+<div class="paragraph">
+<p>The code is a
+<a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/christmas-trees.ipynb">notebook</a> for
+<a href="groovy-jupyter.html">groovy-jupyter</a>, which you can run to enter pictures of your own.
+The examples were run with Groovy 6.0.2, jitNN 0.3.0 and JDK 25.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_entrants">The entrants</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>There are nine science entrants and eight controls to keep the judges honest: a real Christmas tree, an
+undecorated spruce, a traffic cone, romanesco, broccoli, a child&#8217;s drawing of a tree and a plain green triangle.
+The pictures are downloaded from their sources when the notebook runs, and credited at the end of this post.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/christmas_trees_entrants.png" alt="Seventeen pictures in a grid: two views of the NGC 2264 star cluster, Christmas tree worms, Lichtenberg figures, dendrites, an oil-well valve assembly, fluorescent cells in the shape of a tree, a real Christmas tree, a spruce, a traffic cone, romanesco, broccoli, a drawing of a tree, a green triangle and a computer-grown dendrite" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>Three entrants are made in the notebook. One of them is science: a <em>dendrite</em> is a crystal that grows in
+branches, as frost does on a window.
+<a href="https://en.wikipedia.org/wiki/Diffusion-limited_aggregation">Diffusion-limited aggregation</a> grows one in a few lines.
+Start with a seed, let particles wander at random, and have each stick where it first touches the crystal:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">stuck[n - 1][n.intdiv(2)] = true            // the seed, in the middle of the bottom edge
+for (p in 1..particles) {
+    int x = random.nextInt(n), y = highest - 5    // release each particle just above the crystal
+    while (true) {
+        switch (random.nextInt(4)) {
+            case 0: x++; break
+            case 1: x--; break
+            case 2: y++; break
+            default: y--
+        }
+        x = (x + n) % n
+        y = Math.min(n - 1, Math.max(highest - 10, y))
+        if ([[1, 0], [-1, 0], [0, 1], [0, -1]].any { dx, dy -&gt; x + dx in 0..&lt;n &amp;&amp; y + dy in 0..&lt;n &amp;&amp; stuck[y + dy][x + dx] }) {
+            stuck[y][x] = true
+            highest = Math.min(highest, y)
+            break
+        }
+    }
+}</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Tips catch more particles than hollows do, so the tips grow and branch. The result is the last picture above.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_judge_1_geometry">Judge 1: geometry</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>The first judge finds its subject by taking away the background. It takes the median colour around the
+picture&#8217;s edge as the background, and keeps every pixel that differs enough from it, where "enough" is the threshold
+from <a href="https://en.wikipedia.org/wiki/Otsu%27s_method">Otsu&#8217;s method</a>. Then it takes five measurements, each from 0 to 1:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">WEIGHTS = [triangle: 0.30, taper: 0.20, symmetry: 0.15, green: 0.20, baubles: 0.15]</code></pre>
+</div>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><strong>triangle</strong>: how much the subject&#8217;s silhouette overlaps the triangle that fills its bounding box, point up</p>
+</li>
+<li>
+<p><strong>taper</strong>: whether rows get wider going down</p>
+</li>
+<li>
+<p><strong>symmetry</strong>: how much the silhouette overlaps its mirror image</p>
+</li>
+<li>
+<p><strong>green</strong>: the share of the subject that is green</p>
+</li>
+<li>
+<p><strong>baubles</strong>: the share that is bright and not green. A tenth is plenty, and much more isn&#8217;t a tree.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Each is a few lines of counting pixels. The colours, for example:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">def c = new Color(sq.getRGB(x, y))
+def (hue, saturation, brightness) = Color.RGBtoHSB(c.red, c.green, c.blue, null)
+if (hue &gt;= 0.19f &amp;&amp; hue &lt;= 0.47f &amp;&amp; saturation &gt; 0.2f) green++
+else if (saturation &gt; 0.4f &amp;&amp; brightness &gt; 0.4f) bright++</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>Here are the top five and the bottom two of the seventeen:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Entrant</th>
+<th class="tableblock halign-left valign-top">Score</th>
+<th class="tableblock halign-left valign-top">Triangle</th>
+<th class="tableblock halign-left valign-top">Taper</th>
+<th class="tableblock halign-left valign-top">Symmetry</th>
+<th class="tableblock halign-left valign-top">Green</th>
+<th class="tableblock halign-left valign-top">Baubles</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Green triangle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.85</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.99</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.00</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Child&#8217;s drawing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.80</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.74</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.58</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.96</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.90</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.91</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.73</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.71</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.72</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.65</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.66</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.95</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manganese dendrites</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.58</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.66</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.87</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.89</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.04</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.44</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Home-grown dendrite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.51</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.51</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.36</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.00</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NGC 2264 (ESO)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.20</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.37</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.62</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.00</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.19</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.26</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.00</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.44</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.01</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.30</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The triangle and the drawing lead, as they should, and the cells are the best of the science: green, tapered,
+and about a tenth magenta nuclei. The real Christmas tree is last. This is what the judge took each subject to be, with
+the rest greyed out and the ideal triangle in white:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/christmas_trees_seen.png" alt="The seventeen pictures with their backgrounds greyed out and a white triangle over each subject. The drawing, the triangle and the cells fill their triangles; the photo of the real tree keeps only scraps of curtain and carpet" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>A subject on a plain background comes out cleanly. A tree photographed in a room doesn&#8217;t. The edge of that
+photo is curtains and carpet, there is no single background colour to take away, and the judge ends up measuring
+the room. Finding the tree in a photo takes a judge that has seen photos.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_judge_2_clip">Judge 2: CLIP</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>CLIP was trained on 400 million pictures with their captions. It has two halves. One turns a picture into 512
+numbers and the other turns a sentence into 512 numbers, such that a picture and a caption that belong together
+point the same way. Nobody has to train it on Christmas trees. We give it the words.</p>
+</div>
+<div class="paragraph">
+<p>We use the ViT-B/32 model from <a href="https://huggingface.co/Xenova/clip-vit-base-patch32">Xenova&#8217;s ONNX export</a>,
+in its half-precision version, which is 300 MB for the two halves. jitNN&#8217;s <code>OnnxSession</code> loads each:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">clipVision = OnnxSession.load(Path.of("$clipDir/vision_model_fp16.onnx"))
+clipText = OnnxSession.load(Path.of("$clipDir/text_model_fp16.onnx"))</code></pre>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_a_tokenizer_in_twenty_lines">A tokenizer in twenty lines</h3>
+<div class="paragraph">
+<p>The text half takes token numbers, not words. CLIP&#8217;s tokenizer is a
+<a href="https://en.wikipedia.org/wiki/Byte-pair_encoding">byte-pair encoding</a>: lower-case the text, split it into words,
+split each word into letters with an end-of-word marker on the last, then keep joining the pair of neighbours
+that comes earliest in the model&#8217;s list of merges. The model&#8217;s <code>vocab.json</code> gives the number of each piece
+that results:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">vocab = new JsonSlurper().parse(new File(clipDir, 'vocab.json'))
+merges = [:]
+new File(clipDir, 'merges.txt').readLines().drop(1).findAll().eachWithIndex { line, rank -&gt; merges[line.tokenize(' ')] = rank }
+
+pieces = { String word -&gt;
+    List&lt;String&gt; parts = word.toList()
+    parts[-1] += '&lt;/w&gt;'
+    while (parts.size() &gt; 1) {
+        def at = (0..&lt;parts.size() - 1).min { merges[parts[it, it + 1]] ?: Integer.MAX_VALUE }
+        if (!merges.containsKey(parts[at, at + 1])) break
+        parts = parts.take(at) + [parts[at] + parts[at + 1]] + parts.drop(at + 2)
+    }
+    parts
+}.memoize()
+
+START = 49406
+END = 49407
+tokenize = { String text -&gt;
+    def words = text.toLowerCase().findAll(/'s|'t|'re|'ve|'m|'ll|'d|\p{L}+|\p{N}|[^\s\p{L}\p{N}]+/)
+    [START] + words.collectMany { pieces(it).collect { vocab[it] } } + [END]
+}
+
+pieces('christmas') + pieces('lichtenberg') + [tokenize('a photo of a Christmas tree')]</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>[christmas&lt;/w&gt;, lich, tenberg&lt;/w&gt;, [49406, 320, 1125, 539, 320, 1677, 2677, 49407]]</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>"christmas" is common enough to be one piece. "lichtenberg" takes two.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_pictures_and_words">Pictures and words</h3>
+<div class="paragraph">
+<p>A sentence is padded to CLIP&#8217;s 77 tokens. A picture is scaled to fit a 224-pixel square and becomes a tensor
+of shape [1, 3 colours, 224, 224]. Both results are scaled to length 1, so the dot product of two of them is
+the cosine of the angle between them:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">clipImage = { BufferedImage img -&gt;
+    unit(clipVision.run(pixel_values: pixels(img, [0.4815f, 0.4578f, 0.4082f], [0.2686f, 0.2613f, 0.2758f])).image_embeds.toFloatArray())
+}
+clipWords = { String text -&gt;
+    def tokens = tokenize(text)
+    unit(clipText.run(input_ids: Tensor.of((tokens + [END] * (77 - tokens.size())) as int[], 1, 77)).text_embeds.toFloatArray())
+}
+
+['a Christmas tree', 'a decorated Christmas tree', 'a pine tree', 'a traffic cone', 'a tax return'].collect {
+    [words: it, 'cosine with the drawing': cosine(clipImage(pictures.drawing), clipWords(it)).round(3)]
+}</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 60%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Words</th>
+<th class="tableblock halign-left valign-top">Cosine with the drawing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.298</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a decorated Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.293</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a pine tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.277</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a traffic cone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.196</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a tax return</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.199</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>CLIP&#8217;s cosines live in a narrow band, so 0.3 is a strong match and 0.2 is no match. The order is what matters.
+The judge&#8217;s score is the cosine with the average of three ways of saying Christmas tree.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="_what_does_clip_think_it_is_looking_at">What does CLIP think it is looking at?</h3>
+<div class="paragraph">
+<p>CLIP chooses between captions by multiplying the cosines by 100 and applying softmax, which turns them into
+probabilities. So we can offer it "a Christmas tree" alongside honest descriptions of the entrants, and
+see which it believes:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">honest = ['a telescope image of a nebula and stars', 'a microscope image of cells', 'a marine worm on a coral reef',
+          'an electrical discharge pattern in acrylic', 'a crystal', 'industrial pipes and valves', 'a traffic cone',
+          'a vegetable', 'a geometric shape', 'a forest tree', 'a fractal']
+captions = [(treeWords): 'a Christmas tree'] + honest.collectEntries { [clipWords(it), it] }
+
+entrants.collect { e -&gt;
+    def logits = captions.collectEntries { vector, words -&gt; [words, 100 * cosine(seenByClip[e.id], vector)] }
+    double max = logits.values().max(), total = logits.values().sum { Math.exp(it - max) }
+    def best = logits.max { it.value }.key
+    [entrant: e.id, 'cosine with tree': scores[e.id].clip.round(3), 'CLIP says': best,
+     'tree %': (100 * Math.exp(logits['a Christmas tree'] - max) / total).round()]
+}.sort { -it.'cosine with tree' }</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 11.1111%;">
+<col style="width: 44.4444%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Entrant</th>
+<th class="tableblock halign-left valign-top">Cosine</th>
+<th class="tableblock halign-left valign-top">CLIP says</th>
+<th class="tableblock halign-left valign-top">Tree %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Child&#8217;s drawing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.297</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">99</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Home-grown dendrite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.296</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a forest tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">42</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Green triangle</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.289</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a geometric shape</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.273</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">64</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NGC 2264 (ESO)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.254</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a telescope image of a nebula and stars</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Silver dendrite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.254</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a crystal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manganese dendrites</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.248</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an electrical discharge pattern in acrylic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lichtenberg figures in a cube</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.247</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an electrical discharge pattern in acrylic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Lichtenberg figure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.241</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">an electrical discharge pattern in acrylic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Traffic cone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.241</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a traffic cone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Spruce</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.235</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a forest tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NGC 2264 (NASA)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.230</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a telescope image of a nebula and stars</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Romanesco</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.227</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a fractal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Broccoli</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.220</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a vegetable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Christmas tree worms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.211</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">a marine worm on a coral reef</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Oil-well "Christmas tree"</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.211</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">industrial pipes and valves</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>CLIP knows what nearly everything is. A nebula is a nebula, however it is coloured in. Its one mistake is
+fair: manganese dendrites and Lichtenberg figures do look alike. And one science entrant gets past it.
+Offered "a microscope image of cells", CLIP prefers "a Christmas tree" for Dr Whitelaw&#8217;s cells.</p>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_judge_3_resnet_50">Judge 3: ResNet-50</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>ResNet-50 is a classifier. A picture goes in and 1,000 scores come out, one for each kind of thing in the
+<a href="https://www.image-net.org/">ImageNet</a> competition. We take it from the
+<a href="https://github.com/onnx/models">ONNX model zoo</a>. First, a look through its classes:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">[christmas: classes.findAll { it =~ /(?i)christmas/ }, trees: classes.findAll { it =~ /(?i)\b(tree|fir|spruce|pine|conifer)\b/ }]</code></pre>
+</div>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre>{christmas=[Christmas stocking], trees=[tree frog]}</pre>
+</div>
+</div>
+<div class="paragraph">
+<p>ImageNet has a Christmas stocking and no Christmas tree. Its only tree is a frog. Asked directly, ResNet-50 can
+only pick the nearest of its 1,000 things:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Entrant</th>
+<th class="tableblock halign-left valign-top">ResNet-50 says</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">NGC 2264 (NASA)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nematode 62%, traffic light 10%, oscilloscope 5%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Christmas tree worms</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">sea anemone 57%, anemone fish 9%, hermit crab 6%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Silver dendrite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">broom 40%, swab 18%, jellyfish 10%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cells</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">buckeye 37%, pot 8%, vase 4%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Real Christmas tree</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">window shade 54%, studio couch 4%, altar 3%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Traffic cone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">slug 69%, snail 14%, mongoose 2%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Broccoli</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">broccoli 86%, custard apple 5%, cauliflower 5%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Child&#8217;s drawing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pinwheel 73%, wall clock 3%, rule 2%</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Home-grown dendrite</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">digital clock 96%, digital watch 2%, odometer 1%</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The guesses are wrong but not silly. They are what each picture most resembles among the things ResNet-50 has
+names for, and it does know its vegetables.</p>
+</div>
+<div class="sect2">
+<h3 id="_taking_the_head_off">Taking the head off</h3>
+<div class="paragraph">
+<p>ResNet-50 knows more than its 1,000 names. The network ends with one layer that turns 2,048 <em>features</em> into the
+1,000 scores, and those features describe a picture well enough to tell 1,000 things apart.
+An ONNX model is a list of operations, each naming its inputs and outputs. jitNN&#8217;s <code>OnnxModel</code> lets us read it:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">resnetModel = OnnxModel.load(Path.of("$resnetDir/resnet50-v1-7.onnx"))
+graph = resnetModel.graph()
+graph.nodes().takeRight(3).collect { [operation: it.opType(), inputs: it.inputs().join(', '), outputs: it.outputs().join(', ')] }</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operation</th>
+<th class="tableblock halign-left valign-top">Inputs</th>
+<th class="tableblock halign-left valign-top">Outputs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GlobalAveragePool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">resnetv17_stage4_activation2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">resnetv17_pool1_fwd</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flatten</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">resnetv17_pool1_fwd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">flatten_473</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Gemm</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">flatten_473, resnetv17_dense0_weight, resnetv17_dense0_bias</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">resnetv17_dense0_fwd</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>The last operation, <code>Gemm</code>, is the classifier. A copy of the graph without it, which names the classifier&#8217;s
+input as its output, gives us the features:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">classifier = graph.nodes().last()
+features = new OnnxModel.ValueInfo(classifier.input(0), OnnxModel.FLOAT, [1, 2048] as long[])
+headless = new OnnxModel.Graph(graph.name(), graph.nodes().init(), graph.initializers(), graph.inputs(), [features])
+resnetFeatures = OnnxSession.of(OnnxModel.of(headless, ['': resnetModel.opset('')]), false)</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>This judge can&#8217;t be given words, so it gets examples: five photos of real Christmas trees, in rooms, with
+lights and presents.</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/christmas_trees_references.png" alt="Five photos of decorated Christmas trees indoors" width="640"></span></p>
+</div>
+<div class="paragraph">
+<p>Its score for an entrant is the average cosine between the entrant&#8217;s features and theirs:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">treeFeatures = references.collect { resnetImage(pictures[it.id]) }
+entrants.each { e -&gt;
+    def seen = resnetImage(pictures[e.id])
+    scores[e.id].resnet = treeFeatures.sum { cosine(seen, it) } / treeFeatures.size()
+}</code></pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_the_leaderboard">The leaderboard</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Three judges have three scales, so we compare ranks, with 1 for the entrant a judge thinks most like a Christmas
+tree. The chart is in order of the average rank:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/christmas_trees_ranks.png" alt="A grid of ranks by judge. The child&#8217;s drawing ranks 2, 2 and 4; the cells 3, 5 and 2; manganese dendrites 4, 8 and 5; the green triangle 1, 4 and 13; the real Christmas tree 17, 1 and 1; and NASA&#8217;s Christmas Tree Cluster comes last with 10, 13 and 16" width="640"></span></p>
+</div>
+<div class="paragraph">
+<p>The cells are the best of the science. They come second only to the drawing, and are the only science entrant
+in every judge&#8217;s top five. The Christmas Tree Cluster, the most famous tree here, comes last.</p>
+</div>
+<div class="paragraph">
+<p>The judges themselves hardly agree. <a href="https://en.wikipedia.org/wiki/Spearman%27s_rank_correlation_coefficient">Spearman&#8217;s rank correlation</a>
+is 1 when two judges put the entrants in the same order and 0 when their orders are unrelated:</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="prettyprint highlight"><code data-lang="groovy">spearman = { String a, String b -&gt;
+    int n = entrants.size()
+    1 - 6 * entrants.sum { (ranks[a][it.id] - ranks[b][it.id]) ** 2 } / (n * (n * n - 1))
+}</code></pre>
+</div>
+</div>
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 66.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Judges</th>
+<th class="tableblock halign-left valign-top">Spearman</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">geometry and CLIP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.20</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">geometry and ResNet-50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">-0.05</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CLIP and ResNet-50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.16</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>Each judge has its own idea of a Christmas tree: a shape and a colour, a caption, a room in December.
+The oil-well "Christmas tree" (the name for the stack of valves on a wellhead) is third for ResNet-50, perhaps
+because it too is a tall thing standing in a room. The home-grown dendrite is third for CLIP and last for ResNet-50,
+which thinks it is a digital clock.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_which_way_is_up">Which way is up?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>NASA&#8217;s caption for the Christmas Tree Cluster owns up to some help: "This image has been rotated clockwise by
+160 degrees from the astronomer&#8217;s standard of North pointing upward, so that it appears like the top of the tree
+is toward the top of the image." Our other picture of the cluster, from the European Southern Observatory, has
+north up. Did the turn help the judges as it helps us? We turn a few entrants through a full circle, and
+ask CLIP every 15 degrees:</p>
+</div>
+<div class="paragraph">
+<p><span class="image"><img src="./img/christmas_trees_turning.png" alt="Line chart of CLIP&#8217;s Christmas tree score against rotation for five entrants. The triangle and the cells peak sharply at zero degrees; the real tree stays high throughout; the two NGC 2264 pictures wander with no peak" width="800"></span></p>
+</div>
+<div class="paragraph">
+<p>The triangle and the cells have a right way up. Their scores are highest as entered and fall away within 30
+degrees. That peak is what the shape of a tree is worth to CLIP. The real tree does well at any angle, as lights
+and baubles say Christmas whichever way they hang.</p>
+</div>
+<div class="paragraph">
+<p>The two pictures of NGC 2264 have no peak. Their scores wander by a few hundredths as they turn, and NASA&#8217;s does
+no better the way it was released (0.228) than upside down (0.252). Turning the picture helps us to see a tree.
+CLIP sees a nebula either way.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_things_to_know">Things to know</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p>jitNN needs JDK 22 or later. In the notebook, <code>profile 'jitnn'</code> sets it up, and <code>jitnn-onnx</code> is one more <code>@Grab</code>.</p>
+</li>
+<li>
+<p>jitNN has a tokenizer for BERT and GPT-2 style models, but it doesn&#8217;t read CLIP&#8217;s <code>tokenizer.json</code>,
+which is why we wrote our own.</p>
+</li>
+<li>
+<p>The half-precision CLIP files gave every entrant the same rank as the full-precision ones, at half the download.</p>
+</li>
+<li>
+<p>On an M4 Pro, on the CPU, CLIP takes about 130 ms per picture and ResNet-50 about 30 ms.</p>
+</li>
+<li>
+<p>The scores depend on choices we made: the weights of the geometry judge, the wording of the captions, and
+which five trees ResNet-50 compares with. The notebook is there for changing them.</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_conclusion">Conclusion</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A few closures of pixel counting, a twenty-line tokenizer and two ONNX files gave us three judges with three
+different ideas of a Christmas tree. Importing a published model with jitNN took one line each, and taking the
+classifier off ResNet-50 took four.
+As for the contest, the stars, the worms and the lightning all lose to a dish of mouse cells.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_further_information">Further information</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://github.com/paulk-asert/groovy-jupyter/blob/main/notebooks/christmas-trees.ipynb">The notebook</a></p>
+</li>
+<li>
+<p><a href="https://github.com/beestream-ai/jitNN">jitNN</a></p>
+</li>
+<li>
+<p><a href="https://github.com/openai/CLIP">CLIP</a> and <a href="https://arxiv.org/abs/2103.00020">its paper</a></p>
+</li>
+<li>
+<p><a href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a>, the ResNet paper</p>
+</li>
+<li>
+<p><a href="groovy-jupyter.html">Groovy Notebooks with groovy-jupyter</a></p>
+</li>
+<li>
+<p><a href="groovy-visrec.html">Fruity Visual Recognition with Groovy and JSR 381</a></p>
+</li>
+<li>
+<p><a href="groovy-butterflies.html">The butterflies post</a>, which trains a model with jitNN</p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_picture_credits">Picture credits</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="https://scottishmicroscopygroup.org.uk/sms-home/competitions/2022-image-competition-christmas-cracker"><em>Cells Actin like a Xmas Tree</em></a>: image credit Jamie Whitelaw. Winner of the Scottish Microscopy Society 2022 Christmas Cracker Image Competition.</p>
+</li>
+<li>
+<p>Christmas Tree Cluster, NGC 2264: X-ray: NASA/CXC/SAO; Optical: T.A. Rector (NRAO/AUI/NSF and NOIRLab/NSF/AURA)
+and B.A. Wolpa (NOIRLab/NSF/AURA); Infrared: NASA/NSF/IPAC/CalTech/Univ. of Massachusetts; Image Processing:
+NASA/CXC/SAO/L. Frattare &amp; J. Major.</p>
+</li>
+<li>
+<p><a href="https://commons.wikimedia.org/wiki/File:NGC_2264_and_the_Christmas_Tree_cluster*_(eso0848a).jpg">NGC 2264, north up</a>: ESO,
+<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</li>
+<li>
+<p><a href="https://commons.wikimedia.org/wiki/File:Sanc0491_-<em>Flickr</em>-_NOAA_Photo_Library.jpg">Christmas tree worms</a>: G. P. Schmahl, NOAA, public domain.</p>
+</li>
+<li>
+<p>Lichtenberg figures, <a href="https://commons.wikimedia.org/wiki/File:Lichtenberg_figure_in_block_of_Plexiglas.jpg">in a block</a>
+and <a href="https://commons.wikimedia.org/wiki/File:PlanePair2.jpg">in a cube</a>: Bert Hickman, capturedlightning.com.</p>
+</li>
+<li>
+<p><a href="https://commons.wikimedia.org/wiki/File:Dendrites01.jpg">Manganese dendrites</a>: Mark A. Wilson, College of Wooster, public domain.</p>
+</li>
+<li>
+<p><a href="https://commons.wikimedia.org/wiki/File:Silver_dendrite_(bom00019).jpg">Silver dendrite</a>: US Bureau of Mines / USGS, public domain.</p>
+</li>
+<li>
+<p><a href="https://commons.wikimedia.org/wiki/File:Christmas_tree_-%5FHouston_Museum_of_Natural_Science%5F-_DSC01350.JPG">Oil-well "Christmas tree"</a>: Daderot, CC0.</p>
+</li>
+<li>
+<p>Real Christmas trees: Fairy Duff, Rakoon and old_s (CC0); Juliancolton, David and Deb Haaland (public domain).</p>
+</li>
+<li>
+<p>Spruce: Imagii, CC0. Traffic cone: Alfatih bin Mohd Amri, CC0. Romanesco: Jon Sullivan, public domain. Broccoli: Alabama Extension, CC0.</p>
+</li>
+</ul>
+</div>
+</div>
+</div></div></div></div></div><footer id='footer'>
+                            <div class='row'>
+                                <div class='colset-3-footer'>
+                                    <div class='col-1'>
+                                        <h1>Groovy</h1><ul>
+                                            <li><a href='https://groovy-lang.org/learn.html'>Learn</a></li><li><a href='https://groovy-lang.org/documentation.html'>Documentation</a></li><li><a href='/download.html'>Download</a></li><li><a href='https://groovy-lang.org/support.html'>Support</a></li><li><a href='/'>Contribute</a></li><li><a href='https://groovy-lang.org/ecosystem.html'>Ecosystem</a></li><li><a href='/blog'>Blog posts</a></li><li><a href='https://groovy.apache.org/events.html'></a></li>
+                                        </ul>
+                                    </div><div class='col-2'>
+                                        <h1>About</h1><ul>
+                                            <li><a href='https://github.com/apache/groovy'>Source code</a></li><li><a href='https://groovy-lang.org/security.html'>Security</a></li><li><a href='https://groovy-lang.org/learn.html#books'>Books</a></li><li><a href='https://groovy-lang.org/thanks.html'>Thanks</a></li><li><a href='http://www.apache.org/foundation/sponsorship.html'>Sponsorship</a></li><li><a href='https://groovy-lang.org/faq.html'>FAQ</a></li><li><a href='https://groovy-lang.org/search.html'>Search</a></li>
+                                        </ul>
+                                    </div><div class='col-3'>
+                                        <h1>Socialize</h1><ul>
+                                            <li><a href='https://groovy-lang.org/mailing-lists.html'>Discuss on the mailing list</a></li><li><a href='https://x.com/ApacheGroovy'>Groovy on X</a></li><li><a href='https://bsky.app/profile/groovy.apache.org'>Groovy on Bluesky</a></li><li><a href='https://fosstodon.org/@ApacheGroovy'>Groovy on Mastodon</a></li><li><a href='https://www.linkedin.com/company/106402668/'>Groovy on LinkedIn</a></li><li><a href='https://groovy-lang.org/events.html'>Events and conferences</a></li><li><a href='https://github.com/apache/groovy'>Source code on GitHub</a></li><li><a href='https://groovy-lang.org/reporting-issues.html'>Report issues in Jira</a></li><li><a href='http://stackoverflow.com/questions/tagged/groovy'>Stack Overflow questions</a></li><li><a href='http://www.groovycommunity.com/'>Slack Community</a></li>
+                                        </ul>
+                                    </div><div class='col-right'>
+                                        <p>
+                                            The Groovy programming language is supported by the <a href='https://www.apache.org'>Apache Software Foundation</a> and the Groovy community.
+                                        </p><div text-align='right'>
+                                            <img src='https://www.apache.org/img/asf_logo.png' title='The Apache Software Foundation' alt='The Apache Software Foundation' style='width:60%'/>
+                                        </div><p>Apache, Apache Groovy, Groovy, and the ASF logo are registered trademarks of The Apache Software Foundation.</p>
+                                    </div>
+                                </div><div class='clearfix'>&copy; 2003-2026 The Apache Software Foundation &mdash; Groovy is Open Source: <a href='https://www.apache.org/licenses/LICENSE-2.0.html'>Apache 2</a> <a href='https://www.apache.org/licenses/'>License</a>, <a href='https://privacy.apache.org/policies/privacy-policy-public.html'>privacy policy</a>.</div>
+                            </div>
+                        </footer></div>
+                </div>
+            </div>
+        </div>
+    </div><script src='../js/vendor/jquery-1.10.2.min.js' defer></script><script src='../js/vendor/classie.js' defer></script><script src='../js/vendor/bootstrap.js' defer></script><script src='../js/vendor/sidebarEffects.js' defer></script><script src='../js/vendor/modernizr-2.6.2.min.js' defer></script><script src='../js/plugins.js' defer></script><script src='../js/theme-switcher.js' defer></script><script src='../js/vendor/prettify.min.js'></script><script>document.addEventListener('DOMContentLoaded',prettyPrint)</script>
+</body></html>
